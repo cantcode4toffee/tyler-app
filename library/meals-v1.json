@@ -1,0 +1,6392 @@
+{
+ "v": 1,
+ "updated": "2026-11-26",
+ "items": [
+  {
+   "id": "d-spaghetti-bolognese",
+   "title": "Spaghetti bolognese",
+   "description": "Rich beef and tomato ragu over spaghetti, the family weeknight favourite.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g beef mince",
+    "2 rashers bacon",
+    "1 onion",
+    "1 carrot",
+    "2 garlic cloves",
+    "2 tins chopped tomatoes",
+    "1 beef stock cube",
+    "1 tbsp tomato purée",
+    "350 g spaghetti",
+    "grated Parmesan"
+   ],
+   "tags": [
+    "classic",
+    "pasta",
+    "beef",
+    "kids",
+    "freezer"
+   ],
+   "time_mins": 90,
+   "serves": 6,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/pasta/family-spaghetti-bolognese/"
+  },
+  {
+   "id": "d-cottage-pie",
+   "title": "Cottage pie",
+   "description": "Beef mince in rich gravy under a golden mash topping.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g beef mince",
+    "1 onion",
+    "2 carrots",
+    "1 tbsp tomato purée",
+    "1 tbsp Worcestershire sauce",
+    "400 ml beef stock",
+    "900 g potatoes",
+    "knob of butter",
+    "grated cheddar"
+   ],
+   "tags": [
+    "classic",
+    "beef",
+    "comfort",
+    "freezer"
+   ],
+   "time_mins": 90,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/classic-cottage-pie.html"
+  },
+  {
+   "id": "d-shepherds-pie",
+   "title": "Shepherd's pie",
+   "description": "Lamb mince and vegetables in a savoury gravy topped with fluffy mash.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g lamb mince",
+    "1 onion",
+    "2 carrots",
+    "1 celery stick",
+    "1 tbsp tomato purée",
+    "1 tbsp plain flour",
+    "400 ml lamb or beef stock",
+    "1 tbsp Worcestershire sauce",
+    "900 g potatoes",
+    "butter and milk"
+   ],
+   "tags": [
+    "classic",
+    "lamb",
+    "comfort",
+    "freezer"
+   ],
+   "time_mins": 80,
+   "serves": 4,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/meat-and-poultry/classic-shepherds-pie/"
+  },
+  {
+   "id": "d-chilli-con-carne",
+   "title": "Chilli con carne",
+   "description": "Smoky, mildly spicy beef and kidney bean chilli, great with rice.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g beef mince",
+    "1 onion",
+    "1 red pepper",
+    "2 garlic cloves",
+    "2 tsp ground cumin",
+    "2 tsp smoked paprika",
+    "1 tsp chilli powder",
+    "400 g tin chopped tomatoes",
+    "400 g tin kidney beans",
+    "rice to serve"
+   ],
+   "tags": [
+    "classic",
+    "beef",
+    "spicy",
+    "batch",
+    "freezer"
+   ],
+   "time_mins": 60,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/beef/good-old-chilli-con-carne/"
+  },
+  {
+   "id": "d-lasagne",
+   "title": "Lasagne",
+   "description": "Layers of meaty ragu, white sauce and pasta sheets baked until bubbling.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "350 g beef mince",
+    "1 onion",
+    "2 garlic cloves",
+    "2 tins chopped tomatoes",
+    "1 tbsp tomato purée",
+    "9 lasagne sheets",
+    "500 ml white sauce",
+    "100 g grated cheddar or Parmesan",
+    "dried oregano"
+   ],
+   "tags": [
+    "classic",
+    "pasta",
+    "beef",
+    "comfort",
+    "freezer"
+   ],
+   "time_mins": 150,
+   "serves": 6,
+   "source_name": "Sainsbury's Magazine",
+   "source_url": "https://www.sainsburysmagazine.co.uk/recipes/mains/classic-lasagne"
+  },
+  {
+   "id": "d-chicken-fajitas",
+   "title": "Chicken fajitas",
+   "description": "Smoky peppers and chicken in warm wraps; everyone builds their own.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g chicken breast",
+    "3 peppers",
+    "1 onion",
+    "1 tbsp fajita seasoning",
+    "8 tortilla wraps",
+    "soured cream",
+    "grated cheese",
+    "lime"
+   ],
+   "tags": [
+    "quick",
+    "kids",
+    "chicken"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/family/chicken-fajitas/"
+  },
+  {
+   "id": "d-chicken-tikka-masala",
+   "title": "Chicken tikka masala",
+   "description": "Mild, creamy tomato curry with tender spiced chicken; the national favourite.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "600 g chicken breast",
+    "3 tbsp tikka masala paste",
+    "1 onion",
+    "2 garlic cloves",
+    "400 g tin chopped tomatoes",
+    "150 ml double cream or yoghurt",
+    "fresh coriander",
+    "basmati rice",
+    "naan breads"
+   ],
+   "tags": [
+    "classic",
+    "chicken",
+    "rice",
+    "freezer"
+   ],
+   "time_mins": 45,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/chicken-tikka-masala.html"
+  },
+  {
+   "id": "d-chicken-noodle-stir-fry",
+   "title": "Chicken noodle stir-fry",
+   "description": "Speedy chicken, noodles and green veg tossed in a savoury sauce.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "2 chicken breasts",
+    "200 g egg noodles",
+    "1 head broccoli",
+    "1 red pepper",
+    "2 garlic cloves",
+    "3 tbsp black bean or hoisin sauce",
+    "2 tbsp soy sauce",
+    "spring onions"
+   ],
+   "tags": [
+    "quick",
+    "chicken",
+    "kids"
+   ],
+   "time_mins": 20,
+   "serves": 2,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/chicken/quick-and-easy-chicken-noodle-stir-fry/"
+  },
+  {
+   "id": "d-chicken-kievs",
+   "title": "Chicken kievs",
+   "description": "Crispy crumbed chicken breasts with a garlic butter centre.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "4 chicken breasts",
+    "100 g soft butter",
+    "3 garlic cloves",
+    "small bunch parsley",
+    "50 g plain flour",
+    "2 eggs",
+    "100 g breadcrumbs",
+    "oven chips and peas to serve"
+   ],
+   "tags": [
+    "classic",
+    "chicken",
+    "kids",
+    "comfort"
+   ],
+   "time_mins": 60,
+   "serves": 4,
+   "source_name": "Delicious magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/chicken-kievs/"
+  },
+  {
+   "id": "d-sausage-and-mash",
+   "title": "Sausages and mash with onion gravy",
+   "description": "Pork sausages, buttery mash and a rich onion gravy.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "8 pork sausages",
+    "1 kg potatoes",
+    "knob of butter and splash of milk",
+    "2 onions",
+    "1 tbsp plain flour",
+    "400 ml beef stock",
+    "1 tsp Worcestershire sauce",
+    "peas"
+   ],
+   "tags": [
+    "classic",
+    "pork",
+    "comfort",
+    "budget"
+   ],
+   "time_mins": 40,
+   "serves": 4,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/meat-and-poultry/sausages-and-mash-with-quick-onion-gravy/"
+  },
+  {
+   "id": "d-spaghetti-and-meatballs",
+   "title": "Spaghetti and meatballs",
+   "description": "Juicy beef meatballs simmered in a garlicky tomato sauce.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g beef mince",
+    "1 egg",
+    "50 g breadcrumbs",
+    "1 onion",
+    "3 garlic cloves",
+    "2 tins chopped tomatoes",
+    "1 tbsp tomato purée",
+    "350 g spaghetti",
+    "Parmesan"
+   ],
+   "tags": [
+    "classic",
+    "pasta",
+    "beef",
+    "kids"
+   ],
+   "time_mins": 50,
+   "serves": 4,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/meat-and-poultry/spaghetti-and-meatballs/"
+  },
+  {
+   "id": "d-roast-chicken-dinner",
+   "title": "Roast chicken dinner",
+   "description": "Whole roast chicken with potatoes, veg and gravy for the whole family.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "1.5 kg whole chicken",
+    "1 kg potatoes",
+    "4 carrots",
+    "2 leeks",
+    "1 small cabbage",
+    "1 lemon",
+    "gravy granules or stock",
+    "olive oil"
+   ],
+   "tags": [
+    "classic",
+    "chicken",
+    "comfort",
+    "budget"
+   ],
+   "time_mins": 110,
+   "serves": 6,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/roast-dinner/"
+  },
+  {
+   "id": "d-sausage-root-veg-traybake",
+   "title": "Sausage and root veg traybake",
+   "description": "Sausages roasted on one tray with sweet roots and a honey mustard glaze.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "8 Cumberland sausages",
+    "2 parsnips",
+    "1 small butternut squash",
+    "3 carrots",
+    "1 red onion",
+    "fresh sage",
+    "2 tbsp honey",
+    "1 tbsp wholegrain mustard"
+   ],
+   "tags": [
+    "pork",
+    "comfort",
+    "budget",
+    "classic"
+   ],
+   "time_mins": 80,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/sausage-sage-and-root-veg-traybake.html"
+  },
+  {
+   "id": "d-toad-in-the-hole",
+   "title": "Toad in the hole",
+   "description": "Sausages baked in crisp, puffy Yorkshire pudding batter with gravy.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "8 pork sausages",
+    "140 g plain flour",
+    "3 eggs",
+    "300 ml milk",
+    "2 tbsp oil",
+    "1 tsp mustard",
+    "onion gravy",
+    "peas or greens"
+   ],
+   "tags": [
+    "classic",
+    "pork",
+    "comfort",
+    "eggs",
+    "budget"
+   ],
+   "time_mins": 50,
+   "serves": 4,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/meat-and-poultry/toad-in-the-hole/"
+  },
+  {
+   "id": "d-chicken-mushroom-pie",
+   "title": "Chicken and mushroom pie",
+   "description": "Creamy chicken and mushroom filling under a puff pastry lid.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g chicken thigh",
+    "250 g mushrooms",
+    "1 onion",
+    "2 tbsp plain flour",
+    "300 ml chicken stock",
+    "100 g soft cheese",
+    "small bunch parsley",
+    "1 sheet ready-rolled puff pastry",
+    "1 egg to glaze"
+   ],
+   "tags": [
+    "classic",
+    "chicken",
+    "comfort",
+    "freezer"
+   ],
+   "time_mins": 55,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/chicken-and-mushroom-pie.html"
+  },
+  {
+   "id": "d-beef-burgers",
+   "title": "Homemade beef burgers",
+   "description": "Juicy herby beef patties in buns with all the trimmings.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g beef mince",
+    "1 egg",
+    "1 small onion",
+    "1 tsp dried mixed herbs",
+    "4 burger buns",
+    "cheese slices",
+    "lettuce and tomato",
+    "burger sauce"
+   ],
+   "tags": [
+    "classic",
+    "beef",
+    "kids",
+    "quick"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/classic-homemade-burger.html"
+  },
+  {
+   "id": "d-sausage-pasta-bake",
+   "title": "Sausage pasta bake",
+   "description": "Sausage meatballs and rigatoni in tomato sauce with a cheesy crumb top.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "6 pork sausages",
+    "300 g rigatoni",
+    "2 tins chopped tomatoes",
+    "1 onion",
+    "2 garlic cloves",
+    "100 g mozzarella",
+    "breadcrumbs and Parmesan",
+    "dried oregano"
+   ],
+   "tags": [
+    "pasta",
+    "pork",
+    "kids",
+    "comfort",
+    "freezer"
+   ],
+   "time_mins": 60,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/pasta/sausage-pasta-bake/"
+  },
+  {
+   "id": "d-spaghetti-carbonara",
+   "title": "Spaghetti carbonara",
+   "description": "Silky egg and cheese sauce with crisp bacon, ready in minutes.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "200 g spaghetti",
+    "150 g bacon or pancetta",
+    "2 eggs",
+    "40 g Parmesan",
+    "1 garlic clove",
+    "black pepper"
+   ],
+   "tags": [
+    "quick",
+    "pasta",
+    "classic",
+    "eggs"
+   ],
+   "time_mins": 20,
+   "serves": 2,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/pasta/easy-carbonara/"
+  },
+  {
+   "id": "d-chicken-enchiladas",
+   "title": "Chicken enchiladas",
+   "description": "Rolled tortillas filled with spiced chicken, baked under tomato sauce and cheese.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "400 g cooked chicken",
+    "1 pepper",
+    "400 g tin black beans",
+    "1 tbsp paprika",
+    "8 tortillas",
+    "500 ml tomato passata",
+    "150 g grated mozzarella or cheddar",
+    "soured cream"
+   ],
+   "tags": [
+    "chicken",
+    "comfort",
+    "kids",
+    "spicy"
+   ],
+   "time_mins": 50,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/chicken-enchiladas.html"
+  },
+  {
+   "id": "d-chicken-quesadillas",
+   "title": "Chicken quesadillas",
+   "description": "Crisp tortillas packed with melted cheese, chicken and peppers.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "250 g cooked chicken",
+    "1 red pepper",
+    "1 red onion",
+    "4 flour tortillas",
+    "150 g grated cheddar or Gruyère",
+    "soured cream",
+    "salsa"
+   ],
+   "tags": [
+    "quick",
+    "chicken",
+    "kids"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/quick-and-easy/chicken-quesadillas/"
+  },
+  {
+   "id": "d-chicken-chorizo-rice",
+   "title": "Chicken and chorizo rice",
+   "description": "One-pot Spanish-style rice with chicken, chorizo and peppers.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "6 chicken thighs",
+    "100 g chorizo",
+    "1 onion",
+    "2 peppers",
+    "250 g paella or long-grain rice",
+    "1 tsp smoked paprika",
+    "750 ml chicken stock",
+    "peas"
+   ],
+   "tags": [
+    "one-pot",
+    "chicken",
+    "rice",
+    "pork"
+   ],
+   "time_mins": 55,
+   "serves": 4,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/meat-and-poultry/one-pot-spanish-rice-with-chicken-and-chorizo/"
+  },
+  {
+   "id": "d-slow-cooker-beef-stew",
+   "title": "Slow cooker beef stew",
+   "description": "Tender beef and vegetables slow-cooked in rich gravy.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "750 g braising steak",
+    "2 carrots",
+    "2 onions",
+    "2 celery sticks",
+    "300 g potatoes",
+    "1 tbsp tomato purée",
+    "500 ml beef stock",
+    "2 tbsp plain flour",
+    "bay leaf"
+   ],
+   "tags": [
+    "slow-cooker",
+    "beef",
+    "comfort",
+    "batch",
+    "freezer"
+   ],
+   "time_mins": 270,
+   "serves": 6,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/meat-and-poultry/slow-cooker-beef-stew/"
+  },
+  {
+   "id": "d-sausage-casserole",
+   "title": "Sausage casserole",
+   "description": "Sausages and veg in a sweet-savoury tomato sauce; all in one pot.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "8 sausages",
+    "1 red onion",
+    "2 peppers",
+    "2 tins chopped tomatoes",
+    "1 tbsp honey",
+    "1 tbsp mustard",
+    "300 ml chicken stock",
+    "savoy cabbage",
+    "mash to serve"
+   ],
+   "tags": [
+    "one-pot",
+    "pork",
+    "comfort",
+    "budget",
+    "freezer"
+   ],
+   "time_mins": 60,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/simple-sausage-casserole.html"
+  },
+  {
+   "id": "d-pulled-pork",
+   "title": "Slow cooker pulled pork",
+   "description": "Shreddable spiced pork shoulder piled into soft buns with slaw.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "1.5 kg boneless pork shoulder",
+    "2 tbsp smoked paprika",
+    "1 tbsp mustard",
+    "2 tbsp tomato purée",
+    "2 tbsp cider vinegar",
+    "brown sugar",
+    "brioche buns",
+    "coleslaw"
+   ],
+   "tags": [
+    "slow-cooker",
+    "pork",
+    "batch",
+    "freezer"
+   ],
+   "time_mins": 500,
+   "serves": 8,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/meat-and-poultry/slow-cooker-pulled-pork/"
+  },
+  {
+   "id": "d-sticky-bbq-ribs",
+   "title": "Sticky barbecue ribs",
+   "description": "Fall-off-the-bone pork ribs in a sweet, sticky barbecue glaze.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "1.5 kg pork ribs",
+    "4 tbsp ketchup",
+    "2 tbsp black treacle or dark sugar",
+    "2 tbsp Worcestershire sauce",
+    "2 tbsp vinegar",
+    "1 tsp smoked paprika",
+    "corn on the cob",
+    "coleslaw"
+   ],
+   "tags": [
+    "pork",
+    "classic",
+    "comfort"
+   ],
+   "time_mins": 150,
+   "serves": 4,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/meat-and-poultry/barbecue-style-pork-ribs/"
+  },
+  {
+   "id": "d-lancashire-hotpot",
+   "title": "Lancashire hotpot",
+   "description": "Lamb and onions slow-baked under a lid of sliced potatoes.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "800 g lamb neck or shoulder",
+    "2 onions",
+    "2 carrots",
+    "1 tbsp plain flour",
+    "400 ml lamb or beef stock",
+    "fresh thyme",
+    "1 kg potatoes",
+    "knob of butter"
+   ],
+   "tags": [
+    "classic",
+    "lamb",
+    "comfort",
+    "one-pot"
+   ],
+   "time_mins": 150,
+   "serves": 4,
+   "source_name": "Delicious magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/lancashire-hotpot/"
+  },
+  {
+   "id": "d-cider-pork-apples-mash",
+   "title": "Pork chops with apples and mustard mash",
+   "description": "Pan-cooked pork chops with apples in a mild sauce and mustardy mash.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "4 pork loin chops",
+    "2 apples",
+    "1 onion",
+    "fresh sage",
+    "150 ml apple cider or juice",
+    "1 kg potatoes",
+    "1 tbsp wholegrain mustard",
+    "butter"
+   ],
+   "tags": [
+    "pork",
+    "comfort",
+    "classic"
+   ],
+   "time_mins": 50,
+   "serves": 4,
+   "source_name": "Delicious magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/cider-pork-with-apples-and-mustard-mash/"
+  },
+  {
+   "id": "d-chicken-korma",
+   "title": "Creamy chicken korma",
+   "description": "Mild, creamy and nutty chicken curry that children usually love.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g chicken breast",
+    "2 tbsp korma paste",
+    "1 onion",
+    "2 garlic cloves",
+    "200 ml coconut milk or cream",
+    "50 g ground almonds",
+    "1 tbsp mango chutney",
+    "basmati rice"
+   ],
+   "tags": [
+    "chicken",
+    "rice",
+    "kids",
+    "comfort"
+   ],
+   "time_mins": 40,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/chicken/creamy-chicken-korma/"
+  },
+  {
+   "id": "d-chicken-katsu-curry",
+   "title": "Chicken katsu curry",
+   "description": "Crisp crumbed chicken with a sweet, mild curry sauce and rice.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "4 chicken breasts",
+    "50 g plain flour",
+    "1 egg",
+    "100 g panko breadcrumbs",
+    "1 onion",
+    "2 tbsp mild curry powder",
+    "350 ml chicken stock",
+    "1 tbsp soy sauce",
+    "sticky rice"
+   ],
+   "tags": [
+    "chicken",
+    "rice",
+    "kids",
+    "comfort"
+   ],
+   "time_mins": 50,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/chicken/chicken-katsu-curry/"
+  },
+  {
+   "id": "d-sweet-and-sour-chicken",
+   "title": "Sweet and sour chicken",
+   "description": "Chicken, peppers and pineapple in a tangy sauce, served over rice.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g chicken breast",
+    "1 onion",
+    "1 red pepper",
+    "227 g tin pineapple chunks",
+    "2 tbsp ketchup",
+    "2 tbsp soy sauce",
+    "2 tbsp vinegar",
+    "1 tbsp sugar",
+    "rice"
+   ],
+   "tags": [
+    "chicken",
+    "rice",
+    "kids",
+    "quick",
+    "healthy"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/sweet-and-sour-chicken/"
+  },
+  {
+   "id": "d-beef-stroganoff",
+   "title": "Beef stroganoff",
+   "description": "Steak strips and mushrooms in a paprika and soured cream sauce.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "400 g rump or sirloin steak",
+    "250 g mushrooms",
+    "1 onion",
+    "1 tsp smoked paprika",
+    "200 ml beef stock",
+    "150 ml soured cream",
+    "1 tsp mustard",
+    "rice or pasta"
+   ],
+   "tags": [
+    "quick",
+    "beef",
+    "rice"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/speedy-beef-stroganoff.html"
+  },
+  {
+   "id": "d-chicken-nuggets",
+   "title": "Homemade chicken nuggets",
+   "description": "Baked crumb-coated chicken bites, a kid-pleasing swap for the frozen kind.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g chicken breast",
+    "1 egg",
+    "150 ml natural yoghurt",
+    "1 tsp smoked paprika",
+    "80 g wholemeal breadcrumbs",
+    "30 g Parmesan",
+    "oven chips and peas"
+   ],
+   "tags": [
+    "kids",
+    "chicken",
+    "quick",
+    "air-fryer"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/chicken/proper-chicken-nuggets/"
+  },
+  {
+   "id": "d-chicken-leek-pie",
+   "title": "Chicken and leek pie",
+   "description": "Creamy chicken and leeks with tarragon under puff pastry.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g chicken breast",
+    "3 leeks",
+    "300 ml milk",
+    "30 g butter",
+    "30 g plain flour",
+    "1 tbsp Dijon mustard",
+    "50 ml cream",
+    "350 g puff pastry",
+    "1 egg to glaze"
+   ],
+   "tags": [
+    "classic",
+    "chicken",
+    "comfort"
+   ],
+   "time_mins": 75,
+   "serves": 4,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/meat-and-poultry/chicken-and-leek-puff-pie/"
+  },
+  {
+   "id": "d-steak-pie",
+   "title": "Steak pie",
+   "description": "Slow-cooked beef in rich gravy under a golden pastry lid.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "800 g braising steak",
+    "2 onions",
+    "2 tbsp plain flour",
+    "500 ml beef stock",
+    "1 tbsp Worcestershire sauce",
+    "1 tbsp tomato purée",
+    "320 g puff pastry",
+    "1 egg to glaze",
+    "mash and veg"
+   ],
+   "tags": [
+    "classic",
+    "beef",
+    "comfort"
+   ],
+   "time_mins": 180,
+   "serves": 6,
+   "source_name": "Delicious magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/steak-pie/"
+  },
+  {
+   "id": "d-bacon-mac-and-cheese",
+   "title": "Bacon macaroni cheese",
+   "description": "Creamy cheddar macaroni with crisp streaky bacon.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "250 g macaroni",
+    "6 rashers streaky bacon",
+    "40 g butter",
+    "40 g plain flour",
+    "600 ml milk",
+    "200 g grated cheddar",
+    "1 tsp mustard",
+    "breadcrumbs"
+   ],
+   "tags": [
+    "pasta",
+    "comfort",
+    "kids",
+    "pork"
+   ],
+   "time_mins": 40,
+   "serves": 4,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/one-pots/mac-n-cheese-with-bacon/"
+  },
+  {
+   "id": "d-chicken-bacon-pasta-bake",
+   "title": "Chicken and bacon pasta bake",
+   "description": "Creamy baked pasta with chicken, smoky bacon and a cheesy top.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g pasta",
+    "2 chicken breasts",
+    "6 rashers smoked bacon",
+    "200 g crème fraîche",
+    "1 tbsp Dijon mustard",
+    "1 onion",
+    "100 g grated cheddar",
+    "peas"
+   ],
+   "tags": [
+    "pasta",
+    "chicken",
+    "comfort",
+    "kids"
+   ],
+   "time_mins": 75,
+   "serves": 4,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/family/chicken-and-bacon-pasta-bake/"
+  },
+  {
+   "id": "d-beef-tacos",
+   "title": "Beef tacos",
+   "description": "Spiced beef mince in taco shells with salsa, lettuce and cheese.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g beef mince",
+    "1 onion",
+    "2 tsp ground cumin",
+    "1 tsp paprika",
+    "1 tbsp tomato purée",
+    "8 taco shells",
+    "shredded lettuce",
+    "grated cheddar",
+    "soured cream",
+    "salsa"
+   ],
+   "tags": [
+    "quick",
+    "beef",
+    "kids",
+    "spicy"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Delicious magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/cheats-beef-tacos/"
+  },
+  {
+   "id": "d-hot-dogs",
+   "title": "Hot dogs with caramelised onions",
+   "description": "Sausages in soft rolls piled with sweet onions and mustard.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "8 pork sausages",
+    "3 red onions",
+    "1 tsp sugar",
+    "1 tbsp mustard",
+    "8 soft rolls",
+    "grated cheese",
+    "ketchup"
+   ],
+   "tags": [
+    "kids",
+    "pork",
+    "budget",
+    "quick"
+   ],
+   "time_mins": 40,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/caramelised-onion-hot-dogs.html"
+  },
+  {
+   "id": "d-roast-beef-yorkshires",
+   "title": "Roast beef with Yorkshire puddings",
+   "description": "Sunday roast beef with crisp Yorkshires, roast potatoes and gravy.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "1.5 kg beef joint",
+    "140 g plain flour",
+    "4 eggs",
+    "200 ml milk",
+    "1 kg potatoes",
+    "carrots and greens",
+    "beef stock for gravy",
+    "horseradish"
+   ],
+   "tags": [
+    "classic",
+    "beef",
+    "comfort",
+    "eggs"
+   ],
+   "time_mins": 150,
+   "serves": 6,
+   "source_name": "Sainsbury's Magazine",
+   "source_url": "https://www.sainsburysmagazine.co.uk/recipes/mains/roast-beef-and-yorkshire-puddings"
+  },
+  {
+   "id": "d-roast-pork-crackling",
+   "title": "Roast pork with crackling",
+   "description": "Sunday roast pork with crisp crackling, apple sauce and roast potatoes.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "2 kg pork shoulder or loin with skin",
+    "sea salt",
+    "1 kg potatoes",
+    "2 onions",
+    "apple sauce",
+    "green veg",
+    "gravy"
+   ],
+   "tags": [
+    "classic",
+    "pork",
+    "comfort"
+   ],
+   "time_mins": 180,
+   "serves": 6,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/roast-pork-with-crackling.html"
+  },
+  {
+   "id": "d-honey-mustard-chicken-traybake",
+   "title": "Honey mustard chicken traybake",
+   "description": "Chicken and potatoes roasted in one tin with a sweet mustard glaze.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "8 chicken thighs",
+    "600 g baby potatoes",
+    "2 tbsp honey",
+    "2 tbsp wholegrain mustard",
+    "1 lemon",
+    "2 corn on the cob",
+    "olive oil",
+    "green beans"
+   ],
+   "tags": [
+    "chicken",
+    "budget",
+    "comfort"
+   ],
+   "time_mins": 45,
+   "serves": 4,
+   "source_name": "Waitrose",
+   "source_url": "https://www.waitrose.com/ecom/recipe/honey-mustard-chicken-traybake"
+  },
+  {
+   "id": "d-beef-burritos",
+   "title": "Beef burritos",
+   "description": "Spiced beef and bean filling rolled in tortillas with melted cheese.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g beef mince",
+    "1 onion",
+    "1 tbsp fajita or taco seasoning",
+    "400 g tin kidney beans",
+    "400 g tin chopped tomatoes",
+    "6 large tortillas",
+    "150 g grated cheddar",
+    "soured cream"
+   ],
+   "tags": [
+    "beef",
+    "kids",
+    "comfort",
+    "spicy"
+   ],
+   "time_mins": 40,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/beef-burritos.html"
+  },
+  {
+   "id": "d-chicken-fried-rice",
+   "title": "Chicken fried rice",
+   "description": "Quick egg fried rice with chicken and peas; ideal for leftover rice.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "2 chicken breasts",
+    "300 g cooked rice",
+    "2 eggs",
+    "100 g frozen peas",
+    "4 spring onions",
+    "2 tbsp soy sauce",
+    "1 tbsp oil",
+    "1 garlic clove"
+   ],
+   "tags": [
+    "quick",
+    "chicken",
+    "rice",
+    "eggs",
+    "kids"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/quick-and-easy/chicken-fried-rice/"
+  },
+  {
+   "id": "d-chicken-chorizo-jambalaya",
+   "title": "Chicken and chorizo jambalaya",
+   "description": "One-pot Cajun rice with chicken, chorizo and peppers.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "4 chicken thighs",
+    "100 g chorizo",
+    "1 onion",
+    "1 pepper",
+    "2 celery sticks",
+    "1 tbsp Cajun seasoning",
+    "250 g long-grain rice",
+    "400 g tin chopped tomatoes",
+    "500 ml chicken stock"
+   ],
+   "tags": [
+    "one-pot",
+    "chicken",
+    "rice",
+    "spicy"
+   ],
+   "time_mins": 50,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/chicken-and-chorizo-jambalaya.html"
+  },
+  {
+   "id": "d-lamb-koftas",
+   "title": "Lamb koftas with flatbreads",
+   "description": "Spiced lamb mince koftas in flatbreads with pickled cabbage and yoghurt.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g lamb mince",
+    "2 tsp harissa or ras el hanout",
+    "small bunch mint",
+    "1 garlic clove",
+    "4 flatbreads",
+    "red cabbage",
+    "natural yoghurt",
+    "cucumber"
+   ],
+   "tags": [
+    "quick",
+    "lamb",
+    "kids",
+    "spicy"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/lamb/lamb-kofta-flatbreads/"
+  },
+  {
+   "id": "d-moussaka",
+   "title": "Moussaka",
+   "description": "Layers of lamb ragu, aubergine and creamy cheese-topped béchamel.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g lamb mince",
+    "2 aubergines",
+    "1 onion",
+    "400 g tin chopped tomatoes",
+    "1 tsp cinnamon",
+    "50 g butter",
+    "50 g plain flour",
+    "500 ml milk",
+    "1 egg",
+    "grated cheese"
+   ],
+   "tags": [
+    "lamb",
+    "comfort",
+    "classic"
+   ],
+   "time_mins": 120,
+   "serves": 4,
+   "source_name": "Delicious magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/classic-moussaka/"
+  },
+  {
+   "id": "d-lamb-rogan-josh",
+   "title": "Lamb rogan josh",
+   "description": "Gently spiced lamb and tomato curry, quick with paste.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "600 g diced lamb",
+    "3 tbsp rogan josh paste",
+    "1 onion",
+    "227 g tin tomatoes",
+    "200 ml lamb or chicken stock",
+    "3 tbsp natural yoghurt",
+    "fresh coriander",
+    "rice"
+   ],
+   "tags": [
+    "lamb",
+    "spicy",
+    "rice",
+    "comfort"
+   ],
+   "time_mins": 90,
+   "serves": 4,
+   "source_name": "Delicious magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/quick-lamb-rogan-josh/"
+  },
+  {
+   "id": "d-roast-leg-of-lamb",
+   "title": "Roast leg of lamb",
+   "description": "Sunday roast lamb studded with garlic and rosemary.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "2.5 kg leg of lamb",
+    "6 garlic cloves",
+    "small bunch rosemary",
+    "2 onions",
+    "2 carrots",
+    "1 kg potatoes",
+    "mint sauce",
+    "gravy"
+   ],
+   "tags": [
+    "classic",
+    "lamb",
+    "comfort"
+   ],
+   "time_mins": 180,
+   "serves": 6,
+   "source_name": "Sainsbury's Magazine",
+   "source_url": "https://www.sainsburysmagazine.co.uk/recipes/mains/roast-leg-of-lamb-with-garlic-and-rosemary"
+  },
+  {
+   "id": "d-gammon-egg-chips",
+   "title": "Gammon, egg and chips",
+   "description": "Pub classic of glazed gammon, fried eggs and oven chips.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "4 gammon steaks",
+    "4 eggs",
+    "800 g potatoes for chips",
+    "1 tbsp honey or mustard glaze",
+    "olive oil",
+    "peas",
+    "ketchup"
+   ],
+   "tags": [
+    "classic",
+    "pork",
+    "eggs",
+    "comfort",
+    "quick"
+   ],
+   "time_mins": 45,
+   "serves": 4,
+   "source_name": "Delicious magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/ham-egg-and-chips/"
+  },
+  {
+   "id": "d-chicken-satay-rice",
+   "title": "Chicken satay with rice",
+   "description": "Chicken in a creamy peanut sauce with rice and cucumber.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g chicken breast",
+    "3 tbsp peanut butter",
+    "2 tbsp soy sauce",
+    "1 tbsp sweet chilli sauce",
+    "1 lime",
+    "250 g rice",
+    "cucumber",
+    "spring onions"
+   ],
+   "tags": [
+    "chicken",
+    "rice",
+    "quick",
+    "kids"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/meat-and-poultry/chicken-satay-with-rice/"
+  },
+  {
+   "id": "d-chicken-dumpling-casserole",
+   "title": "Chicken casserole with dumplings",
+   "description": "Creamy Dijon chicken stew topped with fluffy herb dumplings.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "8 chicken thighs",
+    "2 leeks",
+    "2 carrots",
+    "1 tbsp Dijon mustard",
+    "400 ml chicken stock",
+    "100 ml cream",
+    "150 g self-raising flour",
+    "75 g butter or suet",
+    "fresh parsley"
+   ],
+   "tags": [
+    "chicken",
+    "comfort",
+    "one-pot",
+    "classic"
+   ],
+   "time_mins": 75,
+   "serves": 4,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/meat-and-poultry/dijon-chicken-casserole-with-buttery-herb-dumplings/"
+  },
+  {
+   "id": "d-chicken-parmigiana",
+   "title": "Chicken parmigiana",
+   "description": "Crumbed chicken under tomato sauce and melted mozzarella, with spaghetti.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "4 chicken breasts",
+    "1 egg",
+    "100 g breadcrumbs",
+    "2 tins chopped tomatoes",
+    "2 garlic cloves",
+    "125 g mozzarella",
+    "grated Parmesan",
+    "300 g spaghetti"
+   ],
+   "tags": [
+    "chicken",
+    "pasta",
+    "comfort",
+    "kids"
+   ],
+   "time_mins": 50,
+   "serves": 4,
+   "source_name": "Delicious magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/chicken-parmigiana/"
+  },
+  {
+   "id": "d-thai-green-chicken-curry",
+   "title": "Thai green chicken curry",
+   "description": "Fragrant coconut curry with chicken and green veg, ready fast.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g chicken breast",
+    "2 tbsp Thai green curry paste",
+    "400 ml tin coconut milk",
+    "100 g green beans",
+    "1 pepper",
+    "1 tbsp fish sauce",
+    "1 lime",
+    "jasmine rice"
+   ],
+   "tags": [
+    "quick",
+    "chicken",
+    "rice",
+    "spicy"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/quick-and-easy/thai-green-curry/"
+  },
+  {
+   "id": "d-beef-broccoli-stir-fry",
+   "title": "Beef and broccoli stir-fry",
+   "description": "Quick-seared steak and broccoli in a sesame and soy sauce.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "350 g sirloin steak",
+    "1 head broccoli",
+    "2 garlic cloves",
+    "thumb of ginger",
+    "3 tbsp soy sauce",
+    "1 tsp sesame oil",
+    "1 tsp honey",
+    "noodles or rice"
+   ],
+   "tags": [
+    "quick",
+    "beef",
+    "healthy",
+    "rice"
+   ],
+   "time_mins": 20,
+   "serves": 2,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/beef/beef-and-broccoli-stir-fry"
+  },
+  {
+   "id": "d-beef-stew-dumplings",
+   "title": "Beef stew and dumplings",
+   "description": "Hearty braised beef and veg crowned with fluffy dumplings.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "600 g braising steak",
+    "2 carrots",
+    "1 onion",
+    "1 swede or parsnip",
+    "600 ml beef stock",
+    "1 tbsp tomato purée",
+    "150 g self-raising flour",
+    "75 g suet or butter",
+    "parsley"
+   ],
+   "tags": [
+    "classic",
+    "beef",
+    "comfort",
+    "budget",
+    "batch"
+   ],
+   "time_mins": 150,
+   "serves": 4,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/super-stew-and-dumplings/"
+  },
+  {
+   "id": "d-pepperoni-pizza",
+   "title": "Homemade pepperoni pizza",
+   "description": "Quick homemade pizza with tomato sauce, mozzarella and pepperoni.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g self-raising flour",
+    "250 g natural yoghurt",
+    "4 tbsp tomato passata",
+    "125 g mozzarella",
+    "80 g pepperoni",
+    "dried oregano",
+    "olive oil"
+   ],
+   "tags": [
+    "kids",
+    "quick",
+    "comfort"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/pepperoni-pizza.html"
+  },
+  {
+   "id": "d-sausage-meatballs-noodles",
+   "title": "Sausage meatballs with noodles",
+   "description": "Sausagemeat meatballs and udon in a sweet, gingery sauce.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "6 pork sausages",
+    "300 g udon noodles",
+    "1 pak choi",
+    "2 garlic cloves",
+    "thumb of ginger",
+    "3 tbsp soy sauce",
+    "1 tbsp sriracha",
+    "spring onions"
+   ],
+   "tags": [
+    "quick",
+    "pork",
+    "kids"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Delicious magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/sausage-meatballs-with-noodles/"
+  },
+  {
+   "id": "d-mince-and-onion-pie",
+   "title": "Minced beef and onion pie",
+   "description": "Classic beef mince and onion in gravy under a pastry lid.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g beef mince",
+    "2 onions",
+    "2 garlic cloves",
+    "400 ml beef stock",
+    "1 tbsp Worcestershire sauce",
+    "1 tbsp dark soy sauce",
+    "1 tbsp plain flour",
+    "1 sheet puff or shortcrust pastry",
+    "1 egg to glaze"
+   ],
+   "tags": [
+    "classic",
+    "beef",
+    "comfort",
+    "freezer",
+    "budget"
+   ],
+   "time_mins": 75,
+   "serves": 4,
+   "source_name": "Delicious magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/minced-beef-and-onion-pie/"
+  },
+  {
+   "id": "d-slow-cooker-chicken-curry",
+   "title": "Slow cooker chicken curry",
+   "description": "Tender chicken in a mild coconut curry sauce that cooks itself.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "8 chicken thighs",
+    "2 onions",
+    "3 garlic cloves",
+    "2 tbsp curry powder or paste",
+    "400 g tin chopped tomatoes",
+    "400 ml tin coconut milk",
+    "300 g potatoes",
+    "rice"
+   ],
+   "tags": [
+    "slow-cooker",
+    "chicken",
+    "rice",
+    "batch",
+    "freezer"
+   ],
+   "time_mins": 270,
+   "serves": 4,
+   "source_name": "Delicious magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/slow-cooker-chicken-curry/"
+  },
+  {
+   "id": "d-sloppy-joes",
+   "title": "Sloppy joes",
+   "description": "Saucy sweet-and-smoky beef mince piled into toasted burger buns.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g beef mince",
+    "1 onion",
+    "1 red pepper",
+    "6 tbsp BBQ sauce",
+    "2 tbsp tomato purée",
+    "1 tbsp mustard",
+    "6 burger buns",
+    "grated cheese"
+   ],
+   "tags": [
+    "kids",
+    "beef",
+    "quick"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/beef/sloppy-joe/"
+  },
+  {
+   "id": "d-beef-nachos",
+   "title": "Loaded beef nachos",
+   "description": "Tortilla chips piled with spiced beef, cheese and jalapeños.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g beef mince",
+    "1 tsp ground cumin",
+    "1 tsp chilli flakes",
+    "200 g tortilla chips",
+    "200 g grated cheddar",
+    "salsa",
+    "soured cream",
+    "jalapeños",
+    "spring onions"
+   ],
+   "tags": [
+    "quick",
+    "beef",
+    "kids",
+    "spicy"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Delicious magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/beef-nachos/"
+  },
+  {
+   "id": "d-pork-schnitzel",
+   "title": "Pork schnitzel",
+   "description": "Thin, crisp breaded pork cutlets with lemon.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "4 pork loin steaks",
+    "50 g plain flour",
+    "2 eggs and a splash of milk",
+    "120 g breadcrumbs",
+    "oil for frying",
+    "1 lemon",
+    "potatoes and salad"
+   ],
+   "tags": [
+    "pork",
+    "kids",
+    "quick",
+    "classic"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/pork-schnitzel.html"
+  },
+  {
+   "id": "d-ham-leek-mac-cheese",
+   "title": "Ham and leek macaroni cheese",
+   "description": "Baked cheesy macaroni with sweet leeks and chunks of ham.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "250 g macaroni",
+    "2 leeks",
+    "200 g cooked ham",
+    "40 g butter",
+    "40 g plain flour",
+    "600 ml milk",
+    "150 g grated cheddar",
+    "breadcrumbs"
+   ],
+   "tags": [
+    "pasta",
+    "pork",
+    "comfort",
+    "kids"
+   ],
+   "time_mins": 60,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/leftover-ham-and-leek-mac-and-cheese.html"
+  },
+  {
+   "id": "d-chicken-mushroom-stroganoff",
+   "title": "Chicken and mushroom stroganoff",
+   "description": "Chicken and mushrooms in a lemony soured cream sauce, over rice.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "400 g chicken breast",
+    "250 g mushrooms",
+    "1 onion",
+    "1 tsp smoked paprika",
+    "150 ml chicken stock",
+    "150 ml soured cream",
+    "1 lemon",
+    "rice"
+   ],
+   "tags": [
+    "quick",
+    "chicken",
+    "rice"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/chicken/chicken-mushroom-stroganoff-with-quick-red-onion-pickle/"
+  },
+  {
+   "id": "d-one-pot-chicken-rice",
+   "title": "One-pot chicken and rice",
+   "description": "Chicken and spiced rice cooked together in a single pot.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "4 chicken thighs",
+    "2 chicken drumsticks",
+    "1 onion",
+    "250 g long-grain rice",
+    "1 tsp ground cumin",
+    "1 tsp ground coriander",
+    "600 ml chicken stock",
+    "handful of dates or raisins"
+   ],
+   "tags": [
+    "one-pot",
+    "chicken",
+    "rice",
+    "budget"
+   ],
+   "time_mins": 45,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/chicken/all-in-one-rice-amp-chicken/"
+  },
+  {
+   "id": "d-pork-noodle-stir-fry",
+   "title": "Pork noodle stir-fry",
+   "description": "Sticky ginger pork strips with peppers, mangetout and noodles.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "400 g pork loin strips",
+    "1 red pepper",
+    "100 g mangetout",
+    "200 g egg noodles",
+    "thumb of ginger",
+    "3 tbsp soy sauce",
+    "1 tbsp honey",
+    "spring onions"
+   ],
+   "tags": [
+    "quick",
+    "pork",
+    "kids"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/stir-fried-pork-with-noodles.html"
+  },
+  {
+   "id": "d-chicken-caesar-wraps",
+   "title": "Chicken Caesar wraps",
+   "description": "Crispy chicken, lettuce and Caesar dressing rolled in tortillas.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "400 g crumbed chicken pieces or nuggets",
+    "4 tortilla wraps",
+    "1 romaine lettuce",
+    "Caesar dressing",
+    "Parmesan",
+    "pickled red onion",
+    "sweet potato wedges"
+   ],
+   "tags": [
+    "quick",
+    "chicken",
+    "kids",
+    "lunchbox"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/crispy-chicken-caesar-wraps.html"
+  },
+  {
+   "id": "d-steak-and-chips",
+   "title": "Steak and chips with peppercorn sauce",
+   "description": "Pan-fried rump steak, chips and a creamy peppercorn sauce.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "2 rump steaks",
+    "600 g potatoes for chips",
+    "1 shallot",
+    "1 tbsp crushed peppercorns",
+    "100 ml beef stock",
+    "100 ml double cream",
+    "watercress",
+    "oil"
+   ],
+   "tags": [
+    "classic",
+    "beef",
+    "quick",
+    "comfort"
+   ],
+   "time_mins": 35,
+   "serves": 2,
+   "source_name": "Olive",
+   "source_url": "https://www.olivemagazine.com/recipes/quick-and-easy/steak-with-creamy-peppercorn-sauce/"
+  },
+  {
+   "id": "d-chicken-leek-pea-pasta-bake",
+   "title": "Chicken, leek and pea pasta bake",
+   "description": "Creamy ricotta pasta bake with chicken, leeks and peas.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g penne",
+    "2 chicken breasts",
+    "2 leeks",
+    "150 g frozen peas",
+    "250 g ricotta",
+    "200 ml milk",
+    "1 garlic clove",
+    "grated Parmesan"
+   ],
+   "tags": [
+    "pasta",
+    "chicken",
+    "comfort",
+    "kids"
+   ],
+   "time_mins": 50,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/pasta/chicken-leek-pea-pasta-bake/"
+  },
+  {
+   "id": "d-bacon-sweetcorn-spaghetti",
+   "title": "Creamy bacon and sweetcorn spaghetti",
+   "description": "Quick creamy pasta with smoky bacon and sweet corn, a child pleaser.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g spaghetti",
+    "6 rashers bacon",
+    "200 g tinned or frozen sweetcorn",
+    "1 garlic clove",
+    "150 ml cream or cream cheese",
+    "grated Parmesan",
+    "parsley"
+   ],
+   "tags": [
+    "quick",
+    "pasta",
+    "kids",
+    "pork"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/creamy-corn-and-bacon-spaghetti.html"
+  },
+  {
+   "id": "d-cheeseburger-nacho-bake",
+   "title": "Cheeseburger nacho bake",
+   "description": "Burger-spiced beef under melted cheese on tortilla chips, with pickles.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g beef mince",
+    "1 onion",
+    "2 tbsp ketchup",
+    "1 tbsp mustard",
+    "200 g tortilla chips",
+    "200 g grated cheddar",
+    "gherkins",
+    "tomato",
+    "lettuce"
+   ],
+   "tags": [
+    "beef",
+    "kids",
+    "comfort",
+    "quick"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Sainsbury's Magazine",
+   "source_url": "https://www.sainsburysmagazine.co.uk/recipes/mains/cheeseburger-nacho-bake"
+  },
+  {
+   "id": "d-chicken-chorizo-cacciatore",
+   "title": "Chicken and chorizo cacciatore",
+   "description": "Chicken and chorizo stewed in tomato and peppers, great with mash or pasta.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "6 chicken thighs",
+    "100 g chorizo",
+    "1 onion",
+    "1 pepper",
+    "2 garlic cloves",
+    "400 g tin chopped tomatoes",
+    "1 tbsp tomato purée",
+    "100 g olives",
+    "pasta or mash to serve"
+   ],
+   "tags": [
+    "chicken",
+    "one-pot",
+    "comfort",
+    "pork"
+   ],
+   "time_mins": 60,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/chicken-and-chorizo-cacciatore.html"
+  },
+  {
+   "id": "d-pork-ricotta-meatballs-tagliatelle",
+   "title": "Pork and ricotta meatballs with tagliatelle",
+   "description": "Soft pork meatballs with ricotta in tomato sauce over ribbon pasta.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "400 g pork mince",
+    "100 g ricotta",
+    "1 egg",
+    "30 g Parmesan",
+    "1 tin chopped tomatoes",
+    "2 garlic cloves",
+    "300 g tagliatelle",
+    "basil"
+   ],
+   "tags": [
+    "pasta",
+    "pork",
+    "comfort",
+    "kids"
+   ],
+   "time_mins": 50,
+   "serves": 4,
+   "source_name": "Delicious magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/pork-ricotta-meatballs-tagliatelle/"
+  },
+  {
+   "id": "d-bubble-squeak-sausages-gravy",
+   "title": "Bubble and squeak with sausages and gravy",
+   "description": "Fried potato and cabbage cakes with sausages and onion gravy.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "8 sausages",
+    "500 g leftover mash or boiled potatoes",
+    "200 g cabbage or sprouts",
+    "1 onion",
+    "2 tbsp plain flour",
+    "300 ml beef stock",
+    "butter",
+    "oil"
+   ],
+   "tags": [
+    "pork",
+    "comfort",
+    "budget",
+    "classic"
+   ],
+   "time_mins": 45,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/pork/bubble-and-squeak-with-sausages-and-onion-gravy/"
+  },
+  {
+   "id": "d-veggie-chilli",
+   "title": "Veggie chilli",
+   "description": "Beans and veg in a smoky tomato sauce; spoon over rice or into a baked potato.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "1 onion",
+    "2 peppers",
+    "1 courgette",
+    "2 tins kidney or mixed beans",
+    "1 tin chopped tomatoes",
+    "1 tbsp chilli powder",
+    "1 tsp cumin",
+    "rice to serve"
+   ],
+   "tags": [
+    "vegetarian",
+    "batch",
+    "budget",
+    "freezer"
+   ],
+   "time_mins": 40,
+   "serves": 4,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/tasty-vegetarian-chilli/"
+  },
+  {
+   "id": "d-red-lentil-dhal",
+   "title": "Red lentil dhal",
+   "description": "Soft, mild spiced lentils that cost pennies; scoop up with naan or rice.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "250 g red lentils",
+    "1 onion",
+    "2 garlic cloves",
+    "1 tbsp curry powder",
+    "1 tin chopped tomatoes",
+    "750 ml veg stock",
+    "handful spinach",
+    "rice or naan"
+   ],
+   "tags": [
+    "vegan",
+    "budget",
+    "one-pot",
+    "healthy"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/panjabi-dhal/"
+  },
+  {
+   "id": "d-baked-bean-burgers",
+   "title": "Bean burgers",
+   "description": "Easy patties from baked beans and breadcrumbs, pan-fried and piled into buns.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "2 tins baked beans",
+    "100 g breadcrumbs",
+    "1 onion",
+    "1 tsp smoked paprika",
+    "1 egg",
+    "4 burger buns",
+    "lettuce and tomato",
+    "oil for frying"
+   ],
+   "tags": [
+    "vegetarian",
+    "kids",
+    "budget"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://www.tesco.com/recipes/en-GB/recipe/baked-bean-burgers"
+  },
+  {
+   "id": "d-halloumi-veg-traybake",
+   "title": "Halloumi and veg traybake",
+   "description": "Roasted Mediterranean veg with golden halloumi, all from one tray.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "250 g halloumi",
+    "2 peppers",
+    "1 courgette",
+    "1 red onion",
+    "250 g cherry tomatoes",
+    "2 tbsp olive oil",
+    "1 tsp dried oregano",
+    "crusty bread"
+   ],
+   "tags": [
+    "vegetarian",
+    "one-pot",
+    "healthy"
+   ],
+   "time_mins": 40,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://olivemagazine.com/recipes/vegetarian/halloumi-and-mediterranean-veg-traybake"
+  },
+  {
+   "id": "d-veggie-lasagne",
+   "title": "Veggie lasagne",
+   "description": "Layers of roasted veg and tomato sauce under bubbling white sauce and cheese.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "2 courgettes",
+    "2 peppers",
+    "1 aubergine",
+    "2 tins chopped tomatoes",
+    "9 lasagne sheets",
+    "500 ml white sauce",
+    "100 g grated cheese",
+    "1 tsp mixed herbs"
+   ],
+   "tags": [
+    "vegetarian",
+    "comfort",
+    "pasta",
+    "freezer"
+   ],
+   "time_mins": 90,
+   "serves": 6,
+   "source_name": "BBC Good Food Middle East",
+   "source_url": "https://www.bbcgoodfoodme.com/recipes/veggie-lasagne-0/"
+  },
+  {
+   "id": "d-mac-and-cheese",
+   "title": "Macaroni cheese",
+   "description": "Creamy cheddar sauce over soft pasta with a crisp top; a kids' favourite.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g macaroni",
+    "50 g butter",
+    "50 g plain flour",
+    "600 ml milk",
+    "200 g mature cheddar",
+    "1 tsp mustard",
+    "handful breadcrumbs"
+   ],
+   "tags": [
+    "vegetarian",
+    "kids",
+    "comfort",
+    "pasta",
+    "classic"
+   ],
+   "time_mins": 40,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://www.tesco.com/recipes/en-GB/recipe/macaroni-cheese"
+  },
+  {
+   "id": "d-courgette-tomato-frittata",
+   "title": "Courgette and tomato frittata",
+   "description": "A thick veg omelette finished under the grill; good hot or cold.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "6 eggs",
+    "2 courgettes",
+    "2 tomatoes",
+    "1 onion",
+    "2 tbsp milk",
+    "50 g grated cheese",
+    "1 tbsp oil",
+    "salad to serve"
+   ],
+   "tags": [
+    "vegetarian",
+    "eggs",
+    "budget",
+    "quick"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/courgette-and-tomato-vegetable-frittata/"
+  },
+  {
+   "id": "d-cheesy-stuffed-peppers",
+   "title": "Cheesy stuffed peppers",
+   "description": "Peppers filled with rice, tomato and melting cheese, baked until soft.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "4 peppers",
+    "250 g cooked rice",
+    "1 tin chopped tomatoes",
+    "4 spring onions",
+    "150 g Greek-style salad cheese",
+    "1 tsp dried herbs",
+    "green salad"
+   ],
+   "tags": [
+    "vegetarian",
+    "rice",
+    "healthy"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/cheesy-stuffed-peppers.html"
+  },
+  {
+   "id": "d-mushroom-risotto",
+   "title": "Mushroom risotto",
+   "description": "Creamy rice with browned mushrooms and parmesan; worth the stirring.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g risotto rice",
+    "400 g mushrooms",
+    "1 onion",
+    "1 litre hot veg stock",
+    "2 garlic cloves",
+    "50 g parmesan",
+    "knob of butter",
+    "fresh thyme"
+   ],
+   "tags": [
+    "vegetarian",
+    "rice",
+    "comfort",
+    "classic"
+   ],
+   "time_mins": 45,
+   "serves": 4,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/mushroom-risotto/"
+  },
+  {
+   "id": "d-tomato-gnocchi-bake",
+   "title": "Tomato and mozzarella gnocchi bake",
+   "description": "Soft gnocchi in a fresh tomato sauce, grilled with melted mozzarella.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "2 x 500 g packs gnocchi",
+    "1 jar passata",
+    "250 g cherry tomatoes",
+    "2 garlic cloves",
+    "handful basil",
+    "2 mozzarella balls",
+    "1 tbsp olive oil"
+   ],
+   "tags": [
+    "vegetarian",
+    "quick",
+    "kids",
+    "comfort"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/gnocchi-bake-with-tomatoes-basil-and-mozzarella.html"
+  },
+  {
+   "id": "d-chickpea-coconut-curry",
+   "title": "Chickpea coconut curry",
+   "description": "Storecupboard curry with chickpeas, coconut milk and peas, ready in 30 minutes.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "2 tins chickpeas",
+    "1 tin coconut milk",
+    "1 onion",
+    "2 tbsp curry paste",
+    "1 tin chopped tomatoes",
+    "150 g frozen peas",
+    "rice or naan",
+    "lime wedges"
+   ],
+   "tags": [
+    "vegan",
+    "quick",
+    "budget",
+    "one-pot"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/chickpea-coconut-curry.html"
+  },
+  {
+   "id": "d-sweet-potato-black-bean-tacos",
+   "title": "Sweet potato and black bean tacos",
+   "description": "Roasted spiced sweet potato and beans in warm tortillas with yogurt and salsa.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "2 sweet potatoes",
+    "1 tin black beans",
+    "1 tsp smoked paprika",
+    "8 small tortillas",
+    "1 lime",
+    "150 g yogurt",
+    "handful coriander",
+    "1 tomato"
+   ],
+   "tags": [
+    "vegetarian",
+    "healthy",
+    "kids"
+   ],
+   "time_mins": 45,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/vegetarian/sweet-potato-and-black-bean-tacos/"
+  },
+  {
+   "id": "d-spinach-ricotta-stuffed-shells",
+   "title": "Spinach and ricotta stuffed shells",
+   "description": "Big pasta shells filled with ricotta and spinach, baked in tomato sauce.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "24 jumbo pasta shells",
+    "250 g ricotta",
+    "200 g spinach",
+    "1 jar tomato sauce",
+    "50 g parmesan",
+    "1 lemon zest",
+    "pinch nutmeg"
+   ],
+   "tags": [
+    "vegetarian",
+    "pasta",
+    "comfort"
+   ],
+   "time_mins": 50,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/vegetarian/baked-spinach-and-ricotta-stuffed-shells/"
+  },
+  {
+   "id": "d-lentil-sweet-potato-shepherds-pie",
+   "title": "Lentil and sweet potato shepherd's pie",
+   "description": "A meat-free pie of saucy lentils topped with golden sweet potato mash.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "2 tins green lentils",
+    "500 g sweet potatoes",
+    "1 onion",
+    "1 carrot",
+    "1 tin chopped tomatoes",
+    "1 tbsp Worcestershire-style sauce",
+    "1 tsp mixed herbs"
+   ],
+   "tags": [
+    "vegan",
+    "comfort",
+    "budget",
+    "freezer"
+   ],
+   "time_mins": 45,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/lentil-and-sweet-potato-shepherds-pie.html"
+  },
+  {
+   "id": "d-creamy-tomato-pasta",
+   "title": "Creamy tomato pasta",
+   "description": "Quick roasted-tomato sauce with a swirl of cream cheese; a hit with fussy eaters.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g pasta",
+    "500 g cherry tomatoes",
+    "2 garlic cloves",
+    "100 g cream cheese",
+    "handful basil",
+    "parmesan to serve",
+    "1 tbsp olive oil"
+   ],
+   "tags": [
+    "vegetarian",
+    "quick",
+    "kids",
+    "pasta"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/vegetarian/creamy-tomato-pasta/"
+  },
+  {
+   "id": "d-paneer-tikka-masala",
+   "title": "Paneer tikka masala",
+   "description": "Griddled paneer in a creamy tomato and spice sauce, with rice or naan.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "225 g paneer",
+    "1 onion",
+    "2 tbsp tikka paste",
+    "1 jar passata",
+    "100 g peas",
+    "3 tbsp Greek yogurt",
+    "rice or naan"
+   ],
+   "tags": [
+    "vegetarian",
+    "spicy",
+    "rice",
+    "comfort"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/paneer-tikka-masala.html"
+  },
+  {
+   "id": "d-vegetable-pad-thai",
+   "title": "Vegetable pad Thai",
+   "description": "Rice noodles tossed with veg, egg and a sweet-sour tamarind sauce.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "200 g rice noodles",
+    "2 eggs",
+    "1 carrot",
+    "100 g beansprouts",
+    "4 spring onions",
+    "2 tbsp tamarind paste",
+    "2 tbsp soy sauce",
+    "handful peanuts",
+    "1 lime"
+   ],
+   "tags": [
+    "vegetarian",
+    "quick",
+    "eggs"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/vegetable-pad-thai.html"
+  },
+  {
+   "id": "d-veggie-fried-rice",
+   "title": "Veggie fried rice",
+   "description": "Leftover rice stir-fried with egg, peas and veg; a fast fridge-raid supper.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g cooked rice",
+    "2 eggs",
+    "150 g frozen peas",
+    "1 carrot",
+    "4 spring onions",
+    "2 tbsp soy sauce",
+    "1 tbsp sesame oil",
+    "1 tbsp oil"
+   ],
+   "tags": [
+    "vegetarian",
+    "quick",
+    "rice",
+    "eggs",
+    "budget"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/rice/veggie-fried-rice/"
+  },
+  {
+   "id": "d-puy-lentil-bolognese",
+   "title": "Lentil bolognese",
+   "description": "Hearty lentil ragu on spaghetti; veg-packed and a good meat-free swap.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "250 g puy lentils",
+    "1 onion",
+    "2 carrots",
+    "2 garlic cloves",
+    "2 tins chopped tomatoes",
+    "1 tbsp tomato purée",
+    "350 g spaghetti",
+    "parmesan to serve"
+   ],
+   "tags": [
+    "vegetarian",
+    "pasta",
+    "kids",
+    "batch"
+   ],
+   "time_mins": 45,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/family/puy-lentil-bolognese/"
+  },
+  {
+   "id": "d-bean-quesadillas",
+   "title": "Cheesy bean quesadillas",
+   "description": "Crisp tortillas stuffed with smoky mashed beans and melted cheddar.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "1 tin mixed beans",
+    "8 tortilla wraps",
+    "150 g grated cheddar",
+    "1 tbsp tomato purée",
+    "1 tsp smoked paprika",
+    "soured cream",
+    "guacamole"
+   ],
+   "tags": [
+    "vegetarian",
+    "quick",
+    "kids",
+    "budget"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Waitrose",
+   "source_url": "https://www.waitrose.com/ecom/recipe/smoky-bean-cheese-quesadillas"
+  },
+  {
+   "id": "d-aubergine-parmigiana",
+   "title": "Aubergine parmigiana",
+   "description": "Baked aubergine layered with tomato sauce, mozzarella and a crisp parmesan top.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "3 aubergines",
+    "2 jars passata",
+    "2 mozzarella balls",
+    "50 g parmesan",
+    "handful basil",
+    "60 g breadcrumbs",
+    "olive oil"
+   ],
+   "tags": [
+    "vegetarian",
+    "comfort",
+    "classic"
+   ],
+   "time_mins": 70,
+   "serves": 4,
+   "source_name": "Waitrose",
+   "source_url": "https://www.waitrose.com/ecom/recipe/aubergine-parmigiana"
+  },
+  {
+   "id": "d-falafel-burgers",
+   "title": "Falafel burgers",
+   "description": "Crunchy chickpea patties in toasted buns with salad and tahini mayo.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "2 tins chickpeas",
+    "1 onion",
+    "handful parsley",
+    "2 tsp cumin",
+    "2 tbsp flour",
+    "4 burger buns",
+    "lettuce",
+    "tahini and mayo"
+   ],
+   "tags": [
+    "vegetarian",
+    "kids",
+    "budget"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/falafel-burger.html"
+  },
+  {
+   "id": "d-tofu-veg-stir-fry",
+   "title": "Tofu and veg stir-fry",
+   "description": "Crispy tofu and quick-cooked veg in a savoury soy sauce, served with rice.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "280 g firm tofu",
+    "1 broccoli head",
+    "1 pepper",
+    "2 carrots",
+    "3 tbsp soy sauce",
+    "1 tbsp honey or maple syrup",
+    "2 garlic cloves",
+    "rice to serve"
+   ],
+   "tags": [
+    "vegetarian",
+    "quick",
+    "healthy",
+    "rice"
+   ],
+   "time_mins": 25,
+   "serves": 2,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/vegetables/simple-veggie-tofu-stir-fry/"
+  },
+  {
+   "id": "d-cauliflower-cheese-pasta-bake",
+   "title": "Cauliflower cheese pasta bake",
+   "description": "Roasted cauliflower and penne in cheese sauce with a crumb topping.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "1 cauliflower",
+    "300 g penne",
+    "50 g butter",
+    "50 g flour",
+    "600 ml milk",
+    "200 g cheddar",
+    "handful breadcrumbs"
+   ],
+   "tags": [
+    "vegetarian",
+    "pasta",
+    "comfort",
+    "kids"
+   ],
+   "time_mins": 50,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/cauliflower-cheese-pasta-bake.html"
+  },
+  {
+   "id": "d-mushroom-stroganoff",
+   "title": "Mushroom stroganoff",
+   "description": "Creamy paprika mushrooms over rice; ready in about 40 minutes.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g mushrooms",
+    "1 onion",
+    "2 garlic cloves",
+    "1 tbsp smoked paprika",
+    "150 ml soured cream",
+    "1 tbsp tomato purée",
+    "basmati rice",
+    "chopped parsley"
+   ],
+   "tags": [
+    "vegetarian",
+    "rice",
+    "comfort"
+   ],
+   "time_mins": 40,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/vegetarian/mushroom-stroganoff/"
+  },
+  {
+   "id": "d-butternut-squash-risotto",
+   "title": "Butternut squash risotto",
+   "description": "Sweet squash and sage stirred through creamy risotto rice.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "1 butternut squash",
+    "300 g risotto rice",
+    "1 onion",
+    "1 litre veg stock",
+    "handful sage",
+    "50 g parmesan",
+    "1 tbsp olive oil"
+   ],
+   "tags": [
+    "vegetarian",
+    "rice",
+    "comfort",
+    "one-pot"
+   ],
+   "time_mins": 45,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/one-pots/butternut-and-sage-risotto/"
+  },
+  {
+   "id": "d-leek-white-bean-stew",
+   "title": "Spicy leek and white bean stew",
+   "description": "A warming one-pot of leeks and cannellini beans with a little harissa heat.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "3 leeks",
+    "2 tins cannellini beans",
+    "2 garlic cloves",
+    "1 tbsp harissa",
+    "500 ml veg stock",
+    "1 tin chopped tomatoes",
+    "crusty bread"
+   ],
+   "tags": [
+    "vegan",
+    "one-pot",
+    "budget",
+    "healthy"
+   ],
+   "time_mins": 40,
+   "serves": 4,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/spicy-leek-and-white-bean-stew/"
+  },
+  {
+   "id": "d-sweet-potato-spinach-curry",
+   "title": "Sweet potato and spinach curry",
+   "description": "Mild, creamy coconut curry with soft sweet potato and wilted spinach.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "800 g sweet potatoes",
+    "1 tin coconut milk",
+    "125 g baby spinach",
+    "2 tbsp mild curry paste",
+    "1 onion",
+    "1 tbsp maple syrup",
+    "rice to serve"
+   ],
+   "tags": [
+    "vegan",
+    "one-pot",
+    "rice",
+    "healthy"
+   ],
+   "time_mins": 40,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/sweet-potato-and-spinach-curry.html"
+  },
+  {
+   "id": "d-green-pesto-spaghetti",
+   "title": "Green pesto spaghetti",
+   "description": "Spaghetti in a blitzed pea and herb pesto; on the table in 15 minutes.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g spaghetti",
+    "150 g frozen peas",
+    "4 spring onions",
+    "handful basil",
+    "1 garlic clove",
+    "1 lemon",
+    "pecorino or parmesan"
+   ],
+   "tags": [
+    "vegetarian",
+    "quick",
+    "pasta",
+    "kids"
+   ],
+   "time_mins": 15,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/green-pesto-spaghetti.html"
+  },
+  {
+   "id": "d-ratatouille-pasta-bake",
+   "title": "Ratatouille pasta bake",
+   "description": "Roasted Mediterranean veg stirred through pasta, topped with cheese.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g pasta",
+    "1 aubergine",
+    "2 courgettes",
+    "2 peppers",
+    "1 tin chopped tomatoes",
+    "100 g mozzarella or cheddar",
+    "1 tsp dried herbs"
+   ],
+   "tags": [
+    "vegetarian",
+    "pasta",
+    "freezer"
+   ],
+   "time_mins": 50,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/ratatouille-pasta-bake.html"
+  },
+  {
+   "id": "d-roasted-veg-couscous",
+   "title": "Roasted veg and couscous",
+   "description": "Tray-roasted veg tossed through fluffy couscous; simple and filling.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "2 courgettes",
+    "2 peppers",
+    "1 red onion",
+    "200 g couscous",
+    "300 ml hot veg stock",
+    "2 tbsp olive oil",
+    "1 lemon",
+    "feta (optional)"
+   ],
+   "tags": [
+    "vegetarian",
+    "healthy",
+    "budget",
+    "one-pot"
+   ],
+   "time_mins": 40,
+   "serves": 4,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/roasted-veg-and-couscous/"
+  },
+  {
+   "id": "d-fish-pie",
+   "title": "Fish pie",
+   "description": "Fish and peas in a creamy sauce under a cheesy mash topping.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g mixed fish (fish pie mix)",
+    "800 g potatoes",
+    "300 ml milk",
+    "30 g butter",
+    "30 g flour",
+    "100 g frozen peas",
+    "50 g grated cheese"
+   ],
+   "tags": [
+    "fish",
+    "comfort",
+    "classic",
+    "kids"
+   ],
+   "time_mins": 60,
+   "serves": 4,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/fabulous-fish-pie/"
+  },
+  {
+   "id": "d-fish-fingers-and-chips",
+   "title": "Homemade fish fingers and chips",
+   "description": "Crumbed white fish strips with oven chips and a quick tartare sauce.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "4 white fish fillets",
+    "2 eggs",
+    "100 g breadcrumbs",
+    "800 g potatoes",
+    "2 tbsp flour",
+    "mayonnaise",
+    "gherkins and capers",
+    "lemon"
+   ],
+   "tags": [
+    "fish",
+    "kids",
+    "classic"
+   ],
+   "time_mins": 45,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/fish-recipes/fish-fingers-chips-easy-tartare-sauce/"
+  },
+  {
+   "id": "d-cod-goujons-chips",
+   "title": "Cod goujons and chips",
+   "description": "Lemony crumb-coated cod strips with oven chips; kids dip them in anything.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "600 g cod fillets",
+    "100 g breadcrumbs",
+    "1 lemon",
+    "1 tsp thyme",
+    "1 tsp paprika",
+    "50 g butter",
+    "800 g potatoes",
+    "peas"
+   ],
+   "tags": [
+    "fish",
+    "kids",
+    "classic"
+   ],
+   "time_mins": 45,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/lemon-and-thyme-cod-goujons-and-chips.html"
+  },
+  {
+   "id": "d-salmon-broccoli-traybake",
+   "title": "Salmon and broccoli traybake",
+   "description": "Salmon, baby potatoes and broccoli roasted together with a mustard yogurt sauce.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "4 salmon fillets",
+    "500 g baby potatoes",
+    "1 broccoli head",
+    "100 g peas",
+    "2 tbsp wholegrain mustard",
+    "4 tbsp Greek yogurt",
+    "1 tbsp olive oil"
+   ],
+   "tags": [
+    "fish",
+    "healthy",
+    "one-pot",
+    "quick"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/salmon-broccoli-traybake-mustard-sauce/"
+  },
+  {
+   "id": "d-salmon-fishcakes",
+   "title": "Salmon fishcakes",
+   "description": "Golden potato and salmon cakes with lemon; make ahead and fry when needed.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g potatoes",
+    "400 g salmon fillet",
+    "handful parsley",
+    "1 lemon",
+    "2 tbsp flour",
+    "1 egg",
+    "oil for frying",
+    "peas to serve"
+   ],
+   "tags": [
+    "fish",
+    "kids",
+    "freezer"
+   ],
+   "time_mins": 50,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/fish/fish-cakes/"
+  },
+  {
+   "id": "d-prawn-noodle-stir-fry",
+   "title": "Prawn noodle stir-fry",
+   "description": "Prawns, pak choi and straight-to-wok noodles in a garlicky chilli-soy sauce.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g raw or cooked prawns",
+    "2 pak choi",
+    "300 g straight-to-wok noodles",
+    "3 tbsp soy sauce",
+    "2 tbsp sriracha",
+    "2 garlic cloves",
+    "1 tbsp oil"
+   ],
+   "tags": [
+    "fish",
+    "quick",
+    "spicy"
+   ],
+   "time_mins": 15,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/one-pot-prawn-and-noodle-stir-fry.html"
+  },
+  {
+   "id": "d-tuna-pasta-bake",
+   "title": "Tuna pasta bake",
+   "description": "Cheesy tuna and sweetcorn pasta with broccoli, grilled until golden.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g penne",
+    "2 tins tuna",
+    "150 g sweetcorn",
+    "1 broccoli head",
+    "500 ml cheese sauce",
+    "100 g grated cheddar"
+   ],
+   "tags": [
+    "fish",
+    "pasta",
+    "kids",
+    "budget",
+    "comfort"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/tuna-pasta-bake.html"
+  },
+  {
+   "id": "d-kedgeree",
+   "title": "Kedgeree",
+   "description": "Mild curried rice with smoked haddock and boiled eggs; good brunch or supper.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "350 g smoked haddock",
+    "250 g basmati rice",
+    "3 eggs",
+    "1 onion",
+    "1 tbsp curry powder",
+    "100 g peas",
+    "lemon and parsley"
+   ],
+   "tags": [
+    "fish",
+    "rice",
+    "eggs",
+    "classic"
+   ],
+   "time_mins": 40,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/kedgeree.html"
+  },
+  {
+   "id": "d-herb-crusted-cod",
+   "title": "Herb-crusted baked cod",
+   "description": "Cod fillets topped with a herby crumb crust and baked until crisp.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "4 cod fillets",
+    "4 tbsp cream cheese",
+    "60 g breadcrumbs",
+    "handful parsley and chives",
+    "1 lemon",
+    "new potatoes",
+    "green beans"
+   ],
+   "tags": [
+    "fish",
+    "healthy",
+    "quick"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/herb-crusted-baked-cod.html"
+  },
+  {
+   "id": "d-quick-fish-tacos",
+   "title": "Quick fish tacos",
+   "description": "Spiced pan-fried cod in taco shells with fresh salsa and guacamole.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "400 g cod or white fish",
+    "1 tsp cumin",
+    "1 tsp ground coriander",
+    "8 taco shells",
+    "2 tomatoes",
+    "1 lime",
+    "guacamole",
+    "lettuce"
+   ],
+   "tags": [
+    "fish",
+    "quick",
+    "kids"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/quick-fish-tacos.html"
+  },
+  {
+   "id": "d-salmon-pea-tagliatelle",
+   "title": "Salmon and pea tagliatelle",
+   "description": "Creamy pasta with flaked salmon, peas and fresh herbs in about 20 minutes.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "350 g tagliatelle",
+    "400 g salmon fillet",
+    "200 g frozen peas",
+    "150 ml double cream",
+    "1 shallot",
+    "parsley and mint",
+    "1 lemon"
+   ],
+   "tags": [
+    "fish",
+    "pasta",
+    "quick"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/salmon-and-pea-tagliatelle-2/"
+  },
+  {
+   "id": "d-coconut-fish-curry",
+   "title": "Coconut fish curry",
+   "description": "Mild white fish and spinach in a fragrant coconut sauce, served with rice.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g white fish fillets",
+    "1 tin coconut milk",
+    "2 tbsp curry paste",
+    "1 onion",
+    "100 g spinach",
+    "2 garlic cloves",
+    "basmati rice"
+   ],
+   "tags": [
+    "fish",
+    "rice",
+    "one-pot",
+    "healthy"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/coconut-fish-curry.html"
+  },
+  {
+   "id": "d-tuna-fishcakes",
+   "title": "Tuna fishcakes",
+   "description": "Budget cakes of tinned tuna, potato and peas, pan-fried until crisp.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "3 tins tuna",
+    "600 g potatoes",
+    "100 g peas",
+    "4 spring onions",
+    "1 egg",
+    "50 g breadcrumbs",
+    "oil for frying",
+    "lemon"
+   ],
+   "tags": [
+    "fish",
+    "budget",
+    "kids",
+    "freezer"
+   ],
+   "time_mins": 40,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/tuna-fishcakes.html"
+  },
+  {
+   "id": "d-smoked-haddock-chowder",
+   "title": "Smoked haddock and sweetcorn chowder",
+   "description": "A thick, creamy potato soup with smoky fish and sweet corn.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g smoked haddock",
+    "2 potatoes",
+    "1 leek",
+    "1 tin sweetcorn",
+    "500 ml milk",
+    "300 ml stock",
+    "1 tbsp butter"
+   ],
+   "tags": [
+    "fish",
+    "soup",
+    "comfort",
+    "one-pot"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/smoked-haddock-and-sweetcorn-chowder/"
+  },
+  {
+   "id": "d-prawn-linguine",
+   "title": "Prawn and chilli linguine",
+   "description": "Garlicky prawns with spring greens and a little chilli tossed through linguine.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g linguine",
+    "250 g raw prawns",
+    "200 g spring greens",
+    "2 garlic cloves",
+    "1 red chilli",
+    "1 lemon",
+    "3 tbsp olive oil"
+   ],
+   "tags": [
+    "fish",
+    "pasta",
+    "quick"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/fish-and-seafood/linguine-with-prawns-spring-greens-and-chilli/"
+  },
+  {
+   "id": "d-honey-soy-salmon",
+   "title": "Honey and soy salmon",
+   "description": "Sticky glazed salmon with brown rice, broccoli and quick-pickled cucumber.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "2 salmon fillets",
+    "2 tbsp soy sauce",
+    "1 tbsp honey",
+    "1 lime",
+    "150 g brown rice",
+    "tenderstem broccoli",
+    "1 cucumber",
+    "sesame seeds"
+   ],
+   "tags": [
+    "fish",
+    "healthy",
+    "rice",
+    "quick"
+   ],
+   "time_mins": 35,
+   "serves": 2,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/salmon/sticky-honey-soy-salmon/"
+  },
+  {
+   "id": "d-chicken-teriyaki-rice-bowl",
+   "title": "Chicken teriyaki rice bowl",
+   "description": "Glazed chicken on sushi rice with slaw and edamame.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g chicken thighs",
+    "4 tbsp teriyaki sauce",
+    "250 g sushi rice",
+    "150 g red cabbage",
+    "1 beetroot",
+    "100 g edamame",
+    "sesame seeds"
+   ],
+   "tags": [
+    "chicken",
+    "rice",
+    "healthy"
+   ],
+   "time_mins": 45,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/scotts-chicken-teriyaki-rice-bowl-with-beetroot-and-cabbage-slaw.html"
+  },
+  {
+   "id": "d-chicken-ramen",
+   "title": "Chicken ramen",
+   "description": "Quick broth with griddled chicken, egg noodles and greens.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "2 chicken breasts",
+    "1 litre chicken stock",
+    "200 g egg noodles",
+    "2 pak choi",
+    "2 tbsp soy sauce",
+    "1 thumb ginger",
+    "2 soft-boiled eggs",
+    "spring onions"
+   ],
+   "tags": [
+    "chicken",
+    "soup",
+    "quick"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/quick-and-easy/chargrilled-chicken-ramen/"
+  },
+  {
+   "id": "d-jambalaya",
+   "title": "Jambalaya",
+   "description": "Spicy one-pot rice with chicken, sausage and peppers in the Cajun style.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g chicken",
+    "150 g chorizo or smoked sausage",
+    "300 g long-grain rice",
+    "1 onion",
+    "2 peppers",
+    "1 tin chopped tomatoes",
+    "2 tbsp Cajun seasoning",
+    "600 ml stock"
+   ],
+   "tags": [
+    "chicken",
+    "rice",
+    "one-pot",
+    "spicy"
+   ],
+   "time_mins": 45,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/family/jambalaya/"
+  },
+  {
+   "id": "d-chicken-prawn-chorizo-paella",
+   "title": "Chicken, prawn and chorizo paella",
+   "description": "A one-pan Spanish rice dish with smoky chorizo, chicken and prawns.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g paella rice",
+    "150 g chorizo",
+    "2 chicken thighs",
+    "150 g raw prawns",
+    "1 litre chicken stock",
+    "1 tsp smoked paprika",
+    "100 g peas",
+    "1 onion"
+   ],
+   "tags": [
+    "chicken",
+    "fish",
+    "rice",
+    "one-pot"
+   ],
+   "time_mins": 55,
+   "serves": 4,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/chicken-prawn-and-chorizo-paella/"
+  },
+  {
+   "id": "d-chicken-tagine-apricots",
+   "title": "Chicken tagine with apricots",
+   "description": "Gently spiced chicken with sweet apricots and honey; serve with couscous.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "8 chicken thighs",
+    "10 dried apricots",
+    "1 onion",
+    "2 tsp ras el hanout or cinnamon and cumin",
+    "1 tbsp honey",
+    "1 lemon",
+    "400 ml stock",
+    "couscous"
+   ],
+   "tags": [
+    "chicken",
+    "one-pot",
+    "comfort"
+   ],
+   "time_mins": 50,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/chicken-tagine-with-apricots.html"
+  },
+  {
+   "id": "d-chicken-gyros",
+   "title": "Chicken gyros",
+   "description": "Lemony grilled chicken in warm pittas with tzatziki and salad.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "4 chicken breasts",
+    "1 lemon",
+    "2 tsp dried oregano",
+    "2 garlic cloves",
+    "4 pitta breads",
+    "tzatziki",
+    "tomato, onion and lettuce"
+   ],
+   "tags": [
+    "chicken",
+    "kids",
+    "quick"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/meat-and-poultry/chicken-gyros/"
+  },
+  {
+   "id": "d-veggie-chilli-nachos",
+   "title": "Loaded veggie nachos",
+   "description": "Tray of tortilla chips piled with spiced veg, beans and melted cheese.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "200 g tortilla chips",
+    "2 peppers",
+    "1 red onion",
+    "1 tin kidney beans",
+    "2 tsp fajita seasoning",
+    "150 g grated cheese",
+    "soured cream",
+    "avocado"
+   ],
+   "tags": [
+    "vegetarian",
+    "kids",
+    "comfort"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/loaded-veggie-chilli-nachos.html"
+  },
+  {
+   "id": "d-chicken-burritos",
+   "title": "Chicken burritos",
+   "description": "Wraps stuffed with spiced chicken, black beans and rice; build your own.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "400 g chicken thighs",
+    "1 tbsp cumin and paprika mix",
+    "1 tin black beans",
+    "200 g cooked rice",
+    "4 large tortillas",
+    "grated cheese",
+    "salsa and soured cream"
+   ],
+   "tags": [
+    "chicken",
+    "rice",
+    "kids",
+    "quick"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/build-your-own-chicken-burrito.html"
+  },
+  {
+   "id": "d-pulled-pork-tacos",
+   "title": "Slow cooker pulled pork tacos",
+   "description": "Chipotle pork shoulder slow-cooked until it shreds, piled into tortillas.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "1 kg pork shoulder",
+    "2 tbsp chipotle paste",
+    "1 orange juice",
+    "2 tbsp cider vinegar",
+    "1 tsp oregano",
+    "12 mini tortillas",
+    "pickled red onion",
+    "coriander"
+   ],
+   "tags": [
+    "pork",
+    "slow-cooker",
+    "spicy",
+    "batch"
+   ],
+   "time_mins": 300,
+   "serves": 6,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/slow-cooker-pulled-pork-tacos.html"
+  },
+  {
+   "id": "d-beef-pho",
+   "title": "Quick beef pho",
+   "description": "Fragrant Vietnamese-style noodle soup with thin steak, lime and herbs.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g steak",
+    "1 litre beef stock",
+    "200 g rice noodles",
+    "1 star anise",
+    "1 thumb ginger",
+    "2 tbsp fish sauce",
+    "beansprouts",
+    "lime and herbs"
+   ],
+   "tags": [
+    "beef",
+    "soup",
+    "quick"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/quick-beef-pho.html"
+  },
+  {
+   "id": "d-chicken-biryani-traybake",
+   "title": "Chicken biryani traybake",
+   "description": "Spiced chicken and rice baked in one tin with carrots and stock.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "8 chicken drumsticks",
+    "300 g basmati rice",
+    "2 carrots",
+    "3 tbsp biryani paste",
+    "500 ml chicken stock",
+    "1 onion",
+    "coriander",
+    "yogurt"
+   ],
+   "tags": [
+    "chicken",
+    "rice",
+    "one-pot",
+    "spicy"
+   ],
+   "time_mins": 75,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/chicken-biryani-traybake.html"
+  },
+  {
+   "id": "d-beef-bulgogi-bowl",
+   "title": "Beef bulgogi bowls",
+   "description": "Soy, garlic and sesame beef over rice with quick veg.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "400 g thin-sliced steak",
+    "3 tbsp soy sauce",
+    "1 tbsp sesame oil",
+    "2 garlic cloves",
+    "1 tbsp brown sugar",
+    "2 carrots",
+    "4 spring onions",
+    "cooked rice"
+   ],
+   "tags": [
+    "beef",
+    "rice",
+    "quick"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/beef-bulgogi.html"
+  },
+  {
+   "id": "d-sweet-sour-pork",
+   "title": "Sweet and sour pork",
+   "description": "Stir-fried pork with pineapple, peppers and a tangy red sauce.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g pork fillet",
+    "1 tin pineapple chunks",
+    "2 peppers",
+    "1 carrot",
+    "3 tbsp ketchup",
+    "2 tbsp soy sauce",
+    "2 tbsp vinegar",
+    "rice to serve"
+   ],
+   "tags": [
+    "pork",
+    "rice",
+    "kids"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/sweet-and-sour-pork-stir-fry.html"
+  },
+  {
+   "id": "d-chicken-satay-noodles",
+   "title": "Chicken satay noodles",
+   "description": "Egg noodles and chicken in a peanut butter sauce with crunchy veg.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "400 g chicken thighs",
+    "200 g egg noodles",
+    "4 tbsp peanut butter",
+    "2 tbsp soy sauce",
+    "1 lime",
+    "1 pepper",
+    "handful coriander"
+   ],
+   "tags": [
+    "chicken",
+    "quick",
+    "kids"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/quick-and-easy/chicken-satay-noodles/"
+  },
+  {
+   "id": "d-jerk-chicken-coconut-rice",
+   "title": "Jerk chicken with coconut rice",
+   "description": "Spicy jerk-marinated chicken beside creamy coconut rice and peas.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "8 chicken thighs",
+    "3 tbsp jerk seasoning",
+    "250 g long-grain rice",
+    "1 tin coconut milk",
+    "1 tin kidney beans",
+    "100 g peas",
+    "1 lime"
+   ],
+   "tags": [
+    "chicken",
+    "rice",
+    "spicy"
+   ],
+   "time_mins": 55,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/jerk-chicken-with-coconut-rice.html"
+  },
+  {
+   "id": "d-minestrone",
+   "title": "Big-batch minestrone",
+   "description": "Veg, beans and small pasta in tomato broth; makes lots to freeze.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "2 carrots",
+    "2 celery sticks",
+    "1 onion",
+    "1 courgette",
+    "1 tin cannellini beans",
+    "1 tin chopped tomatoes",
+    "1.2 litres veg stock",
+    "100 g small pasta"
+   ],
+   "tags": [
+    "vegan",
+    "soup",
+    "batch",
+    "freezer",
+    "healthy"
+   ],
+   "time_mins": 45,
+   "serves": 6,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/vegan-minestrone-soup/"
+  },
+  {
+   "id": "d-lentil-herb-soup",
+   "title": "Lentil and herb soup",
+   "description": "A thick, spiced lentil soup that freezes well; big bowl with bread.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "250 g red lentils",
+    "1 onion",
+    "2 carrots",
+    "2 garlic cloves",
+    "1 tsp cumin",
+    "1 litre veg stock",
+    "handful coriander",
+    "1 lemon"
+   ],
+   "tags": [
+    "vegan",
+    "soup",
+    "batch",
+    "freezer",
+    "budget"
+   ],
+   "time_mins": 40,
+   "serves": 6,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/lentil-and-herb-soup/"
+  },
+  {
+   "id": "d-lamb-souvlaki-flatbreads",
+   "title": "Lamb souvlaki flatbreads",
+   "description": "Yogurt-marinated lamb skewers in warm flatbreads with tzatziki.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "500 g diced lamb",
+    "150 g yogurt",
+    "1 lemon",
+    "1 tsp dried thyme",
+    "4 flatbreads",
+    "tzatziki",
+    "cucumber and tomato",
+    "red onion"
+   ],
+   "tags": [
+    "lamb",
+    "kids"
+   ],
+   "time_mins": 40,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/meat-and-poultry/lamb-souvlaki-and-flatbreads/"
+  },
+  {
+   "id": "d-thai-red-prawn-curry",
+   "title": "Thai red prawn curry",
+   "description": "Quick coconut curry with prawns and pak choi, ready in 20 minutes.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g raw king prawns",
+    "2 tbsp red curry paste",
+    "1 tin coconut milk",
+    "2 pak choi",
+    "1 lime",
+    "1 tbsp fish sauce",
+    "basmati rice"
+   ],
+   "tags": [
+    "fish",
+    "spicy",
+    "quick",
+    "rice"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/quick-thai-red-prawn-curry/"
+  },
+  {
+   "id": "d-slow-cooker-beef-curry",
+   "title": "Slow cooker beef curry",
+   "description": "Braising beef in curry paste and coconut milk until meltingly soft.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "800 g braising beef",
+    "3 tbsp curry paste",
+    "1 tin coconut milk",
+    "1 onion",
+    "2 potatoes",
+    "2 garlic cloves",
+    "rice or naan"
+   ],
+   "tags": [
+    "beef",
+    "slow-cooker",
+    "batch",
+    "freezer",
+    "spicy"
+   ],
+   "time_mins": 240,
+   "serves": 6,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/beef/slow-cooker-beef-curry"
+  },
+  {
+   "id": "d-prawn-egg-fried-rice",
+   "title": "Prawn egg-fried rice",
+   "description": "Quick egg-fried rice with prawns and peas; cheaper than takeaway.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g cooked rice",
+    "200 g prawns",
+    "2 eggs",
+    "100 g frozen peas",
+    "4 spring onions",
+    "2 tbsp soy sauce",
+    "1 tbsp oil"
+   ],
+   "tags": [
+    "fish",
+    "rice",
+    "quick",
+    "eggs"
+   ],
+   "time_mins": 15,
+   "serves": 4,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/prawn-egg-fried-rice/"
+  },
+  {
+   "id": "d-beef-black-bean-stir-fry",
+   "title": "Beef and black bean stir-fry",
+   "description": "Tender steak strips and crunchy veg in a savoury black bean sauce.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "350 g steak",
+    "1 pepper",
+    "1 red onion",
+    "150 g tenderstem broccoli",
+    "4 tbsp black bean sauce",
+    "1 tbsp cornflour",
+    "rice or noodles"
+   ],
+   "tags": [
+    "beef",
+    "quick",
+    "rice"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/stir-fried-beef-black-bean-sauce/"
+  },
+  {
+   "id": "d-root-veg-thai-red-curry",
+   "title": "Root veg Thai red curry",
+   "description": "Sweet potato and swede in a vegan coconut curry; a batch-friendly one-pot.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "1 sweet potato",
+    "1 small swede",
+    "2 tbsp red curry paste",
+    "1 tin light coconut milk",
+    "1 onion",
+    "150 g green beans",
+    "1 lime",
+    "rice to serve"
+   ],
+   "tags": [
+    "vegan",
+    "one-pot",
+    "batch",
+    "rice"
+   ],
+   "time_mins": 60,
+   "serves": 6,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://www.tesco.com/recipes/en-GB/recipe/root-veg-thai-red-curry"
+  },
+  {
+   "id": "d-teriyaki-beef-noodles",
+   "title": "Teriyaki beef noodles",
+   "description": "Steak strips, egg noodles and crisp veg in a sticky teriyaki sauce.",
+   "meals": [
+    "dinner"
+   ],
+   "ingredients": [
+    "300 g sirloin or frying steak",
+    "250 g egg noodles",
+    "1 carrot",
+    "100 g mangetout",
+    "4 tbsp teriyaki sauce",
+    "1 tbsp oil"
+   ],
+   "tags": [
+    "beef",
+    "quick"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/quick-and-easy/teriyaki-beef-noodles/"
+  },
+  {
+   "id": "l-tomato-feta-pasta-salad",
+   "title": "Tomato and feta pasta salad",
+   "description": "Cold pasta with tomatoes, cucumber, basil and feta; make it the night before.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "300 g pasta shapes",
+    "250 g cherry tomatoes",
+    "1/2 cucumber",
+    "100 g feta",
+    "small bunch basil",
+    "3 tbsp olive oil",
+    "1 tbsp red wine vinegar"
+   ],
+   "tags": [
+    "vegetarian",
+    "pasta",
+    "lunchbox",
+    "quick"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/pasta/quick-and-easy-pasta-salad/"
+  },
+  {
+   "id": "l-cheesy-pea-pasta-salad",
+   "title": "Cheesy pea pasta salad",
+   "description": "Pasta twists, peas and cheese in a light dressing that travels well in a lunchbox.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "200 g pasta",
+    "100 g frozen peas",
+    "100 g cheddar, cubed",
+    "cherry tomatoes",
+    "2 tbsp mayonnaise",
+    "2 tbsp natural yoghurt",
+    "sweetcorn"
+   ],
+   "tags": [
+    "vegetarian",
+    "pasta",
+    "lunchbox",
+    "kids"
+   ],
+   "time_mins": 25,
+   "serves": 2,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/cheesy-pea-pasta-salad.html"
+  },
+  {
+   "id": "l-chicken-pasta-salad",
+   "title": "Chicken pasta salad",
+   "description": "Pasta, chicken, tomato and peas with a basil sauce instead of mayo; an easy kids' packed lunch.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "200 g pasta",
+    "2 cooked chicken breasts",
+    "150 g cherry tomatoes",
+    "100 g peas",
+    "fresh basil",
+    "2 tbsp olive oil",
+    "1 tbsp tomato purée"
+   ],
+   "tags": [
+    "chicken",
+    "pasta",
+    "lunchbox",
+    "kids"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/chicken-pasta-salad.html"
+  },
+  {
+   "id": "l-nicoise-pasta-salad",
+   "title": "Niçoise pasta salad",
+   "description": "Tuna, egg, green beans and olives tossed through pasta; a filling cold lunch.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "250 g fusilli",
+    "2 tins tuna",
+    "3 boiled eggs",
+    "150 g green beans",
+    "12 black olives",
+    "cherry tomatoes",
+    "3 tbsp French dressing"
+   ],
+   "tags": [
+    "pasta",
+    "fish",
+    "salad",
+    "lunchbox"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/nicoise-pasta-salad.html"
+  },
+  {
+   "id": "l-frittata-wraps",
+   "title": "Frittata wraps",
+   "description": "Slices of cold veg frittata rolled in tortillas with soured cream and salad leaves.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "4 eggs",
+    "1 courgette",
+    "1 small onion",
+    "2 tbsp grated cheese",
+    "2 tortilla wraps",
+    "soured cream",
+    "salad leaves"
+   ],
+   "tags": [
+    "vegetarian",
+    "eggs",
+    "lunchbox",
+    "quick"
+   ],
+   "time_mins": 30,
+   "serves": 2,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/frittata-wraps.html"
+  },
+  {
+   "id": "l-courgette-frittata-sandwiches",
+   "title": "Courgette frittata sandwiches",
+   "description": "Baked sweetcorn and courgette frittata cut into squares and sandwiched with pesto.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "6 eggs",
+    "1 courgette, grated",
+    "100 g sweetcorn",
+    "50 g cheddar",
+    "8 slices bread",
+    "2 tbsp pesto",
+    "tomatoes"
+   ],
+   "tags": [
+    "vegetarian",
+    "eggs",
+    "lunchbox",
+    "kids"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/sweetcorn-and-courgette-frittata-sandwiches.html"
+  },
+  {
+   "id": "l-mini-veg-tortillas",
+   "title": "Mini veg tortillas",
+   "description": "Mini baked egg and veg bites with sweetcorn, potato and cheese; cold or warm.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "6 eggs",
+    "100 g sweetcorn",
+    "1 cooked potato, diced",
+    "tomatoes",
+    "80 g cheddar",
+    "spring onions"
+   ],
+   "tags": [
+    "eggs",
+    "vegetarian",
+    "lunchbox",
+    "kids"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/egg/mini-veg-tortillas/"
+  },
+  {
+   "id": "l-mini-egg-muffins",
+   "title": "Mini egg muffins",
+   "description": "Three-ingredient egg bites baked in a muffin tin; freeze a batch for easy lunches.",
+   "meals": [
+    "breakfast",
+    "lunch"
+   ],
+   "ingredients": [
+    "6 eggs",
+    "150 g cottage cheese",
+    "100 g roasted peppers",
+    "pinch of black pepper",
+    "a little oil for the tin"
+   ],
+   "tags": [
+    "eggs",
+    "quick",
+    "lunchbox",
+    "freezer"
+   ],
+   "time_mins": 25,
+   "serves": 6,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/step-by-step/3-ingredient-mini-egg-muffins.html"
+  },
+  {
+   "id": "l-pepper-spinach-egg-muffins",
+   "title": "Red pepper and spinach egg muffins",
+   "description": "Fridge-friendly egg muffins with spinach, red pepper and goats' cheese.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "6 eggs",
+    "1 red pepper",
+    "handful of spinach",
+    "50 g feta or goats' cheese",
+    "1 tbsp milk",
+    "pinch of paprika"
+   ],
+   "tags": [
+    "eggs",
+    "vegetarian",
+    "lunchbox",
+    "healthy"
+   ],
+   "time_mins": 30,
+   "serves": 6,
+   "source_name": "Sainsbury's Magazine",
+   "source_url": "https://www.sainsburysmagazine.co.uk/recipes/snacks/red-pepper-and-spinach-egg-muffins"
+  },
+  {
+   "id": "l-cheese-bacon-pinwheels",
+   "title": "Cheese and bacon pinwheels",
+   "description": "Puff pastry spirals with pesto, bacon and cheese; great hot or cold.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "1 sheet ready-rolled puff pastry",
+    "3 tbsp red pesto",
+    "100 g bacon or pancetta, chopped",
+    "80 g cheddar",
+    "1 egg for glazing"
+   ],
+   "tags": [
+    "pork",
+    "lunchbox",
+    "kids",
+    "quick"
+   ],
+   "time_mins": 30,
+   "serves": 8,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/cheese/cheese-bacon-pinwheels/"
+  },
+  {
+   "id": "l-green-eggs-ham-pinwheels",
+   "title": "Green eggs and ham pinwheels",
+   "description": "No-bake wrap rolls with pesto egg mayo, spinach and ham, sliced into spirals.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "2 wholemeal wraps",
+    "3 boiled eggs",
+    "1 tbsp mayonnaise",
+    "1 tbsp pesto",
+    "handful of spinach",
+    "4 slices ham"
+   ],
+   "tags": [
+    "eggs",
+    "no-cook",
+    "lunchbox",
+    "kids"
+   ],
+   "time_mins": 15,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/green-eggs-and-ham-pinwheels.html"
+  },
+  {
+   "id": "l-pizza-pinwheels",
+   "title": "Pizza pinwheels",
+   "description": "Pastry rolled up with tomato sauce, cheese and ham; a pizza lunchbox bite.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "1 sheet puff pastry",
+    "4 tbsp pizza sauce",
+    "100 g mozzarella",
+    "4 slices ham",
+    "1 tsp dried oregano"
+   ],
+   "tags": [
+    "kids",
+    "lunchbox",
+    "quick",
+    "pork"
+   ],
+   "time_mins": 30,
+   "serves": 8,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/pizza-pinwheels.html"
+  },
+  {
+   "id": "l-homemade-sausage-rolls",
+   "title": "Homemade sausage rolls",
+   "description": "Sausagemeat with onion and mustard in puff pastry; freeze for later.",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "ingredients": [
+    "1 sheet puff pastry",
+    "400 g sausagemeat",
+    "1 small onion, grated",
+    "1 tsp English mustard",
+    "1 egg, beaten",
+    "sesame seeds"
+   ],
+   "tags": [
+    "pork",
+    "freezer",
+    "batch",
+    "classic"
+   ],
+   "time_mins": 45,
+   "serves": 8,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/the-ultimate-sausage-roll.html"
+  },
+  {
+   "id": "l-vegan-sausage-rolls",
+   "title": "Vegan sausage rolls",
+   "description": "Mushroom and bean filling in puff pastry; a meat-free lunchbox favourite.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "1 sheet vegan puff pastry",
+    "250 g mushrooms",
+    "1 tin beans",
+    "1 onion",
+    "breadcrumbs",
+    "1 tsp dried sage",
+    "plant milk for glazing"
+   ],
+   "tags": [
+    "vegan",
+    "lunchbox",
+    "batch",
+    "freezer"
+   ],
+   "time_mins": 50,
+   "serves": 8,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/vegan/faux-sage-rolls/"
+  },
+  {
+   "id": "l-couscous-feta-salad",
+   "title": "Couscous with feta",
+   "description": "Fluffy couscous with tomato, cucumber, olives and feta; ideal for a packed lunch.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "125 g couscous",
+    "1 tsp vegetable stock powder",
+    "1 tomato",
+    "1/3 cucumber",
+    "8 olives",
+    "100 g feta",
+    "2 tbsp dressing"
+   ],
+   "tags": [
+    "vegetarian",
+    "salad",
+    "lunchbox",
+    "quick"
+   ],
+   "time_mins": 15,
+   "serves": 2,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/couscous-with-feta/"
+  },
+  {
+   "id": "l-rainbow-jar-salad",
+   "title": "Rainbow jar salad",
+   "description": "Couscous and colourful veg layered in a jar with a soft cheese dressing.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "100 g couscous",
+    "1 carrot",
+    "sweetcorn",
+    "cherry tomatoes",
+    "green beans",
+    "3 tbsp soft cheese",
+    "1 tbsp lemon juice"
+   ],
+   "tags": [
+    "vegetarian",
+    "salad",
+    "kids",
+    "lunchbox"
+   ],
+   "time_mins": 20,
+   "serves": 2,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/rainbow-jar-salad.html"
+  },
+  {
+   "id": "l-spicy-chicken-couscous-salad",
+   "title": "Spicy chicken couscous salad",
+   "description": "Spiced chicken with couscous, peppers and herbs; works hot or cold.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "2 chicken breasts",
+    "150 g couscous",
+    "1 tsp harissa",
+    "1 red pepper",
+    "1/2 cucumber",
+    "fresh mint",
+    "1 lemon"
+   ],
+   "tags": [
+    "chicken",
+    "salad",
+    "spicy",
+    "lunchbox"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/spicy-chicken-and-couscous-salad.html"
+  },
+  {
+   "id": "l-spiced-veg-noodle-pots",
+   "title": "Spiced veg noodle pots",
+   "description": "Homemade jar noodles: curry sauce, noodles and veg, topped up with boiling water.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "150 g rice noodles",
+    "2 tbsp curry paste",
+    "100 ml coconut milk",
+    "handful of spinach",
+    "1 carrot, grated",
+    "spring onions",
+    "1 tbsp soy sauce"
+   ],
+   "tags": [
+    "vegetarian",
+    "lunchbox",
+    "quick",
+    "spicy"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Sainsbury's Magazine",
+   "source_url": "https://www.sainsburysmagazine.co.uk/recipes/mains/spiced-vegetable-pot-noodles"
+  },
+  {
+   "id": "l-miso-noodle-pots",
+   "title": "Miso noodle pots",
+   "description": "No-cook noodle jars: miso, ginger and soy with veg; add boiling water at lunchtime.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "200 g noodles",
+    "2 tbsp miso paste",
+    "1 tsp grated ginger",
+    "1 tsp sesame oil",
+    "1 tbsp soy sauce",
+    "pak choi",
+    "sweetcorn"
+   ],
+   "tags": [
+    "vegetarian",
+    "vegan",
+    "lunchbox",
+    "quick"
+   ],
+   "time_mins": 15,
+   "serves": 2,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/no-cook-miso-noodle-pots.html"
+  },
+  {
+   "id": "l-cheese-ham-muffins",
+   "title": "Cheese and ham muffins",
+   "description": "Savoury muffins with ham, cheddar and chives; freeze and pack straight from frozen.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "250 g self-raising flour",
+    "100 g cheddar",
+    "100 g ham",
+    "2 tbsp chives",
+    "2 eggs",
+    "200 ml milk",
+    "75 ml oil"
+   ],
+   "tags": [
+    "batch",
+    "freezer",
+    "lunchbox",
+    "kids"
+   ],
+   "time_mins": 35,
+   "serves": 12,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/cheese-and-ham-muffins.html"
+  },
+  {
+   "id": "l-goats-cheese-spinach-mini-muffins",
+   "title": "Spinach and cheese mini muffins",
+   "description": "Small savoury muffins with spinach and herbs for lunchboxes or snacks.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "200 g self-raising flour",
+    "100 g goats' cheese",
+    "100 g spinach",
+    "2 eggs",
+    "150 ml milk",
+    "herbs",
+    "50 ml oil"
+   ],
+   "tags": [
+    "vegetarian",
+    "lunchbox",
+    "batch",
+    "freezer"
+   ],
+   "time_mins": 30,
+   "serves": 12,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/goats-cheese-spinach-and-herb-mini-muffins.html"
+  },
+  {
+   "id": "l-welsh-rarebit",
+   "title": "Welsh rarebit",
+   "description": "Thick cheesy mustard sauce grilled on toast; a classic weekend lunch.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "300 g mature cheddar, grated",
+    "1 egg",
+    "2 tbsp milk",
+    "1 tsp Worcestershire sauce",
+    "1 tsp English mustard",
+    "6 slices bread",
+    "pinch of cayenne"
+   ],
+   "tags": [
+    "vegetarian",
+    "classic",
+    "comfort",
+    "quick"
+   ],
+   "time_mins": 15,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/welsh-rarebit.html"
+  },
+  {
+   "id": "l-air-fryer-welsh-rarebit",
+   "title": "Air-fryer Welsh rarebit",
+   "description": "Crispy toast loaded with cheese, crème fraîche and jalapeños, cooked in the air fryer.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "4 slices bread",
+    "100 g cheddar",
+    "3 tbsp crème fraîche",
+    "1 tsp mustard",
+    "jalapeños",
+    "Worcestershire sauce"
+   ],
+   "tags": [
+    "air-fryer",
+    "vegetarian",
+    "quick",
+    "comfort"
+   ],
+   "time_mins": 15,
+   "serves": 2,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/cheese/air-fryer-punchy-welsh-rarebit/"
+  },
+  {
+   "id": "l-homemade-houmous",
+   "title": "Homemade houmous",
+   "description": "Smooth chickpea dip for hummus pots with carrot sticks and pitta fingers.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "1 tin chickpeas",
+    "2 tbsp tahini",
+    "1 lemon",
+    "1 garlic clove",
+    "3 tbsp olive oil",
+    "pitta",
+    "carrot and cucumber sticks"
+   ],
+   "tags": [
+    "vegan",
+    "no-cook",
+    "lunchbox",
+    "quick"
+   ],
+   "time_mins": 10,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/vegetables/simple-houmous/"
+  },
+  {
+   "id": "l-hummus-salad-wrap",
+   "title": "Hummus and salad wrap",
+   "description": "Wholemeal wrap spread with hummus and filled with grated carrot and lettuce.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "1 large wholemeal wrap",
+    "2 tbsp hummus",
+    "1 carrot, grated",
+    "handful of shredded lettuce",
+    "cucumber slices"
+   ],
+   "tags": [
+    "vegan",
+    "no-cook",
+    "lunchbox",
+    "quick"
+   ],
+   "time_mins": 10,
+   "serves": 1,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/hummus-and-salad-wrap/"
+  },
+  {
+   "id": "l-spicy-chicken-salad-wrap",
+   "title": "Spicy chicken salad wrap",
+   "description": "Leftover chicken in curry yoghurt, rolled with crunchy salad in a wrap.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "100 g cooked chicken",
+    "2 tbsp natural yoghurt",
+    "1/2 tsp curry powder",
+    "1 wholemeal wrap",
+    "lettuce",
+    "cucumber",
+    "1/2 pepper"
+   ],
+   "tags": [
+    "chicken",
+    "lunchbox",
+    "quick",
+    "healthy"
+   ],
+   "time_mins": 10,
+   "serves": 1,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/spicy-chicken-and-salad-wrap/"
+  },
+  {
+   "id": "l-egg-mayo-lettuce-roll",
+   "title": "Egg mayo and lettuce roll",
+   "description": "Mashed boiled egg with light mayo in a wholemeal roll with lettuce.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "2 eggs",
+    "1 tbsp light mayonnaise",
+    "black pepper",
+    "1 wholemeal roll",
+    "lettuce leaves"
+   ],
+   "tags": [
+    "eggs",
+    "lunchbox",
+    "quick",
+    "vegetarian"
+   ],
+   "time_mins": 20,
+   "serves": 1,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/egg-mayonnaise-and-lettuce-bap/"
+  },
+  {
+   "id": "l-tuna-bean-salad",
+   "title": "Tuna and bean salad",
+   "description": "Mixed beans, tuna and veg in a lemony herb dressing; double it for tomorrow.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "1 tin mixed beans",
+    "1 tin tuna",
+    "1 red pepper",
+    "1/2 red onion",
+    "cherry tomatoes",
+    "2 tbsp olive oil",
+    "1 lemon"
+   ],
+   "tags": [
+    "fish",
+    "salad",
+    "healthy",
+    "lunchbox"
+   ],
+   "time_mins": 15,
+   "serves": 2,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/tuna-and-bean-salad/"
+  },
+  {
+   "id": "l-kids-chicken-caesar-wrap",
+   "title": "Kids' chicken Caesar wrap",
+   "description": "Pan-fried chicken with light Caesar dressing, lettuce and carrot in warm wraps.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "2 small chicken breasts",
+    "2 tbsp mayonnaise",
+    "1 tbsp pecorino",
+    "1/2 lemon",
+    "romaine lettuce",
+    "1 carrot",
+    "2 tortilla wraps"
+   ],
+   "tags": [
+    "chicken",
+    "kids",
+    "quick",
+    "lunchbox"
+   ],
+   "time_mins": 15,
+   "serves": 2,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/kids-chicken-caesar-wrap.html"
+  },
+  {
+   "id": "l-creamy-tuna-wraps",
+   "title": "Creamy tuna wraps",
+   "description": "Tuna mixed with soft cheese and lemon, rolled up with lettuce.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "1 tin tuna",
+    "3 tbsp soft cheese",
+    "1/2 lemon",
+    "2 wraps",
+    "lettuce",
+    "cucumber"
+   ],
+   "tags": [
+    "fish",
+    "quick",
+    "lunchbox",
+    "no-cook"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/creamy-tuna-wraps.html"
+  },
+  {
+   "id": "l-greek-salad-wraps",
+   "title": "Greek salad wraps",
+   "description": "Feta, olives and cucumber in a wrap with butter beans and sun-dried tomatoes on the side.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "1 wrap",
+    "50 g feta",
+    "6 olives",
+    "1/2 cucumber",
+    "sun-dried tomatoes",
+    "butter beans",
+    "lettuce"
+   ],
+   "tags": [
+    "vegetarian",
+    "salad",
+    "lunchbox",
+    "quick"
+   ],
+   "time_mins": 15,
+   "serves": 1,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/greek-salad-wraps.html"
+  },
+  {
+   "id": "l-rainbow-salad-wrap",
+   "title": "Rainbow salad wrap",
+   "description": "Marinated chicken, crunchy slaw and feta in a wrap with spiced yoghurt.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "2 chicken breasts",
+    "wraps",
+    "red cabbage",
+    "carrot",
+    "50 g feta",
+    "4 tbsp yoghurt",
+    "1 tsp cumin"
+   ],
+   "tags": [
+    "chicken",
+    "lunchbox",
+    "healthy"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/chicken/rainbow-salad-wrap"
+  },
+  {
+   "id": "l-coronation-egg-sandwich",
+   "title": "Coronation egg sandwich",
+   "description": "Egg mayo with a hint of mild curry and sweetcorn, with lettuce and tomatoes.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "4 eggs",
+    "2 tbsp light mayonnaise",
+    "1 tsp mild curry powder",
+    "2 tbsp sweetcorn",
+    "4 slices bread",
+    "little gem lettuce"
+   ],
+   "tags": [
+    "eggs",
+    "vegetarian",
+    "lunchbox",
+    "quick"
+   ],
+   "time_mins": 20,
+   "serves": 2,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/coronation-egg-mayonnaise-sandwich.html"
+  },
+  {
+   "id": "l-japanese-egg-sandwich",
+   "title": "Japanese-style egg sandwich",
+   "description": "Ultra-creamy egg mayo in soft white bread with quick-pickled cucumber.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "4 eggs",
+    "3 tbsp mayonnaise",
+    "1 tsp mustard",
+    "4 slices soft white bread",
+    "butter",
+    "cucumber"
+   ],
+   "tags": [
+    "eggs",
+    "vegetarian",
+    "lunchbox",
+    "quick"
+   ],
+   "time_mins": 20,
+   "serves": 2,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/family/japanese-egg-sando/"
+  },
+  {
+   "id": "l-quick-coronation-chicken-sandwich",
+   "title": "Quick coronation chicken sandwich",
+   "description": "Leftover chicken in a mild curry mayo with sultanas, ready in minutes.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "250 g cooked chicken",
+    "3 tbsp mayonnaise",
+    "1 tbsp mango chutney",
+    "1 tsp curry powder",
+    "sultanas",
+    "8 slices bread",
+    "watercress"
+   ],
+   "tags": [
+    "chicken",
+    "quick",
+    "classic",
+    "lunchbox"
+   ],
+   "time_mins": 5,
+   "serves": 4,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/quick-coronation-chicken-sandwich/"
+  },
+  {
+   "id": "l-pan-bagnat",
+   "title": "Pan bagnat",
+   "description": "Crusty roll filled with tuna, egg, tomato and olives, made ahead and pressed.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "2 crusty rolls",
+    "1 tin tuna",
+    "2 boiled eggs",
+    "2 tomatoes",
+    "6 olives",
+    "1 tbsp olive oil",
+    "basil"
+   ],
+   "tags": [
+    "fish",
+    "no-cook",
+    "lunchbox"
+   ],
+   "time_mins": 20,
+   "serves": 2,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/pan-bagnat/"
+  },
+  {
+   "id": "l-ham-cheese-toastie",
+   "title": "Ham and cheese toastie",
+   "description": "Buttered bread with ham and cheddar toasted until golden and melted.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "4 slices white bread",
+    "butter",
+    "100 g cheddar",
+    "4 slices ham",
+    "a little mustard"
+   ],
+   "tags": [
+    "classic",
+    "quick",
+    "kids",
+    "comfort"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/bread/anglo-french-toastie/"
+  },
+  {
+   "id": "l-tuna-melt-jackets",
+   "title": "Tuna melt jacket potatoes",
+   "description": "Baked potatoes piled with tuna mayo and melted cheese.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "4 large baking potatoes",
+    "2 tins tuna",
+    "3 tbsp mayonnaise",
+    "2 spring onions",
+    "100 g cheddar",
+    "chives"
+   ],
+   "tags": [
+    "fish",
+    "comfort",
+    "classic",
+    "kids"
+   ],
+   "time_mins": 90,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/family/tuna-melt-jackets/"
+  },
+  {
+   "id": "l-tuna-sweetcorn-jackets",
+   "title": "Tuna and sweetcorn jacket potatoes",
+   "description": "Fluffy jackets topped with tuna, sweetcorn, mayo and cheddar.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "4 baking potatoes",
+    "2 tins tuna",
+    "150 g sweetcorn",
+    "3 tbsp mayonnaise",
+    "60 g cheddar",
+    "dill"
+   ],
+   "tags": [
+    "fish",
+    "classic",
+    "kids",
+    "comfort"
+   ],
+   "time_mins": 75,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/tuna-and-sweetcorn-jacket-potatoes.html"
+  },
+  {
+   "id": "l-jacket-potato-beans-cheese",
+   "title": "Jacket potato with beans and cheese",
+   "description": "The classic: crisp-skinned potatoes with hot baked beans and grated cheddar.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "4 baking potatoes",
+    "1 tin baked beans",
+    "80 g cheddar",
+    "butter",
+    "oil and salt for the skins"
+   ],
+   "tags": [
+    "vegetarian",
+    "classic",
+    "budget",
+    "kids"
+   ],
+   "time_mins": 75,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/jacket-potato-with-baked-beans-and-cheese.html"
+  },
+  {
+   "id": "l-jacket-potato-soup",
+   "title": "Jacket potato soup",
+   "description": "Blended baked potato soup with bacon, spring onion and red Leicester.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "4 baked potatoes",
+    "4 rashers bacon",
+    "500 ml milk",
+    "300 ml stock",
+    "2 spring onions",
+    "80 g red Leicester"
+   ],
+   "tags": [
+    "soup",
+    "comfort",
+    "quick",
+    "pork"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Sainsbury's Magazine",
+   "source_url": "https://www.sainsburysmagazine.co.uk/recipes/soups/jacket-potato-soup"
+  },
+  {
+   "id": "l-classic-tomato-soup",
+   "title": "Classic tomato soup",
+   "description": "Smooth tomato soup with onion, carrot and basil; lovely with cheese toast.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "1 kg tomatoes",
+    "1 onion",
+    "1 carrot",
+    "2 garlic cloves",
+    "500 ml stock",
+    "2 tbsp tomato purée",
+    "basil"
+   ],
+   "tags": [
+    "soup",
+    "vegetarian",
+    "classic",
+    "batch"
+   ],
+   "time_mins": 60,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/tomato-soup.html"
+  },
+  {
+   "id": "l-tomato-soup-cheese-dippers",
+   "title": "Tomato soup with cheese dippers",
+   "description": "Creamy tomato soup with Marmite cheese toast fingers for dunking.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "1 tin chopped tomatoes",
+    "1 onion",
+    "400 ml stock",
+    "2 tbsp cream",
+    "4 slices bread",
+    "100 g cheddar",
+    "Marmite"
+   ],
+   "tags": [
+    "soup",
+    "vegetarian",
+    "kids",
+    "comfort"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/quick-and-easy/creamy-tomato-soup-with-cheese-and-marmite-dippers/"
+  },
+  {
+   "id": "l-leek-potato-soup",
+   "title": "Leek and potato soup",
+   "description": "Velvety classic soup that costs pennies and freezes well.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "3 leeks",
+    "500 g potatoes",
+    "1 onion",
+    "1 litre stock",
+    "knob of butter",
+    "chives",
+    "splash of milk"
+   ],
+   "tags": [
+    "soup",
+    "vegetarian",
+    "budget",
+    "batch",
+    "classic"
+   ],
+   "time_mins": 40,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/vegetables/super-leek-potato-soup/"
+  },
+  {
+   "id": "l-cheese-quesadillas",
+   "title": "Cheese quesadillas",
+   "description": "Crisp tortillas oozing with cheese; add whatever veg is going spare.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "4 tortilla wraps",
+    "200 g cheddar or mozzarella",
+    "1 pepper",
+    "sweetcorn",
+    "2 spring onions",
+    "a little oil"
+   ],
+   "tags": [
+    "vegetarian",
+    "quick",
+    "kids",
+    "comfort"
+   ],
+   "time_mins": 15,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/quesadilla.html"
+  },
+  {
+   "id": "l-chipotle-bean-quesadillas",
+   "title": "Mini bean and cheese quesadillas",
+   "description": "Small quesadillas of mashed beans, cheese and a hint of smoky chipotle.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "1 tin black beans",
+    "4 wraps",
+    "100 g cheddar",
+    "1 tsp chipotle paste",
+    "sweetcorn",
+    "soured cream"
+   ],
+   "tags": [
+    "vegetarian",
+    "spicy",
+    "quick",
+    "kids"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/mini-chipotle-bean-and-cheese-quesadillas.html"
+  },
+  {
+   "id": "l-posh-beans-on-toast",
+   "title": "Posh beans on toast",
+   "description": "Homemade garlicky baked beans on thick toast, topped with an egg if you like.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "2 tins haricot beans",
+    "1 garlic clove",
+    "1 tbsp tomato purée",
+    "200 g passata",
+    "1 tsp smoked paprika",
+    "4 slices bread",
+    "parsley"
+   ],
+   "tags": [
+    "vegetarian",
+    "budget",
+    "quick",
+    "comfort"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/vegetables/posh-beans-on-toast/"
+  },
+  {
+   "id": "l-bbq-beans-on-toast-egg",
+   "title": "BBQ beans on toast with an egg",
+   "description": "Smoky beans on toast topped with a fried egg.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "1 tin baked beans",
+    "1 tbsp BBQ sauce",
+    "4 eggs",
+    "4 slices bread",
+    "butter"
+   ],
+   "tags": [
+    "eggs",
+    "quick",
+    "comfort",
+    "budget"
+   ],
+   "time_mins": 15,
+   "serves": 2,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/barbecue-beans-on-toast-with-an-egg.html"
+  },
+  {
+   "id": "l-egg-fried-rice-veg",
+   "title": "Egg fried rice with veg",
+   "description": "Speedy fried rice with grated veg and egg, ready in about ten minutes.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "2 pouches cooked rice",
+    "3 eggs",
+    "1 carrot",
+    "1 celery stick",
+    "100 g mushrooms",
+    "2 tbsp soy sauce",
+    "1 tbsp oil"
+   ],
+   "tags": [
+    "rice",
+    "eggs",
+    "quick",
+    "kids",
+    "vegetarian"
+   ],
+   "time_mins": 15,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/egg-fried-rice-with-lots-of-veggies.html"
+  },
+  {
+   "id": "l-sushi-style-rice-bowls",
+   "title": "Sushi-style rice bowls",
+   "description": "Rice bowls with cucumber, seafood sticks, sweetcorn and carrot; kids assemble their own.",
+   "meals": [
+    "lunch"
+   ],
+   "ingredients": [
+    "300 g sushi or basmati rice",
+    "1 cucumber",
+    "6 seafood sticks",
+    "sweetcorn",
+    "1 carrot",
+    "2 spring onions",
+    "soy sauce"
+   ],
+   "tags": [
+    "rice",
+    "fish",
+    "kids",
+    "no-cook"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/sushi-style-rice-bowls.html"
+  },
+  {
+   "id": "b-banana-oat-pancakes",
+   "title": "Banana oat pancakes",
+   "description": "Blended banana, egg and oat pancakes with a quick berry compote.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "2 ripe bananas",
+    "2 eggs",
+    "100 g rolled oats",
+    "1/2 tsp cinnamon",
+    "200 g frozen berries",
+    "1 tsp honey",
+    "oil for frying"
+   ],
+   "tags": [
+    "healthy",
+    "kids",
+    "eggs",
+    "quick"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/banana-pancakes-with-berry-compote/"
+  },
+  {
+   "id": "b-vegan-overnight-oats",
+   "title": "Easy overnight oats",
+   "description": "Oats soaked overnight in almond milk with berries on top; zero morning effort.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "100 g rolled oats",
+    "300 ml almond milk",
+    "2 tbsp pumpkin seeds",
+    "1 tsp vanilla",
+    "handful of berries",
+    "1 tbsp maple syrup"
+   ],
+   "tags": [
+    "vegan",
+    "healthy",
+    "no-cook",
+    "quick"
+   ],
+   "time_mins": 5,
+   "serves": 2,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://deliciousmagazine.co.uk/recipes/easy-overnight-oats"
+  },
+  {
+   "id": "b-mango-overnight-oats",
+   "title": "Mango overnight oats",
+   "description": "Jumbo oats soaked with mango pulp and grated apple; keeps three days.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "100 g jumbo oats",
+    "1 tin mango pulp",
+    "1 apple, grated",
+    "200 ml milk",
+    "pinch of cinnamon"
+   ],
+   "tags": [
+    "no-cook",
+    "healthy",
+    "batch",
+    "kids"
+   ],
+   "time_mins": 10,
+   "serves": 4,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/mango-overnight-oats/"
+  },
+  {
+   "id": "b-bircher-porridge",
+   "title": "Bircher porridge",
+   "description": "Soaked oats with apple, yoghurt and juice; creamy and cold, made the night before.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "100 g oats",
+    "1 apple, grated",
+    "200 ml apple juice",
+    "150 g yoghurt",
+    "handful of nuts",
+    "berries"
+   ],
+   "tags": [
+    "healthy",
+    "no-cook",
+    "vegetarian",
+    "quick"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/bircher-porridge/"
+  },
+  {
+   "id": "b-apple-cinnamon-porridge",
+   "title": "Apple and cinnamon porridge",
+   "description": "Warm porridge cooked with grated apple and cinnamon on a cold morning.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "100 g porridge oats",
+    "500 ml milk",
+    "1 apple, grated",
+    "1 tsp cinnamon",
+    "1 tbsp honey",
+    "handful of raisins"
+   ],
+   "tags": [
+    "quick",
+    "kids",
+    "comfort",
+    "vegetarian"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/apple-and-cinnamon-porridge/amp/"
+  },
+  {
+   "id": "b-porridge-yoghurt-berries",
+   "title": "Porridge with yoghurt and berries",
+   "description": "Plain porridge topped with yoghurt and berries; cheap and filling.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "80 g porridge oats",
+    "400 ml milk",
+    "4 tbsp yoghurt",
+    "150 g berries",
+    "1 tsp honey"
+   ],
+   "tags": [
+    "budget",
+    "healthy",
+    "quick",
+    "kids"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/porridge-with-yoghurt-and-berries/"
+  },
+  {
+   "id": "b-banana-cinnamon-porridge",
+   "title": "Banana and cinnamon porridge",
+   "description": "Creamy porridge sweetened with mashed banana and warm spice.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "100 g oats",
+    "500 ml milk",
+    "2 ripe bananas",
+    "1 tsp cinnamon",
+    "1 tbsp maple syrup",
+    "chopped nuts"
+   ],
+   "tags": [
+    "quick",
+    "kids",
+    "vegetarian",
+    "comfort"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/fruit/perfect-banana-cinnamon-porridge/"
+  },
+  {
+   "id": "b-healthier-full-english",
+   "title": "Healthier full English",
+   "description": "A lighter fry-up with grilled bacon, mushrooms, tomatoes and low-sugar beans.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "4 sausages",
+    "4 rashers bacon",
+    "200 g mushrooms",
+    "2 tomatoes",
+    "1 tin reduced-sugar beans",
+    "4 eggs",
+    "4 slices wholemeal toast"
+   ],
+   "tags": [
+    "pork",
+    "eggs",
+    "classic",
+    "healthy"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/healthier-full-english-breakfast/"
+  },
+  {
+   "id": "b-breakfast-burritos-veg",
+   "title": "Breakfast burritos",
+   "description": "Wholemeal wraps rolled around tomato and pepper omelette; works for lunchboxes too.",
+   "meals": [
+    "breakfast",
+    "lunch"
+   ],
+   "ingredients": [
+    "4 eggs",
+    "1 pepper",
+    "2 tomatoes",
+    "4 wholemeal wraps",
+    "1 tbsp oil",
+    "a little grated cheese"
+   ],
+   "tags": [
+    "eggs",
+    "quick",
+    "kids",
+    "vegetarian"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/breakfast-burritos/"
+  },
+  {
+   "id": "b-english-breakfast-muffins",
+   "title": "English breakfast muffins",
+   "description": "Hand-held muffins stuffed with sausage, egg and tomato.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "4 English muffins",
+    "4 sausages or sausage patties",
+    "4 eggs",
+    "2 tomatoes",
+    "a little butter"
+   ],
+   "tags": [
+    "pork",
+    "eggs",
+    "kids",
+    "classic"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/english-breakfast-muffins/"
+  },
+  {
+   "id": "b-banana-apricot-bagels",
+   "title": "Banana and apricot bagels",
+   "description": "Toasted wholemeal bagels with soft cheese, banana and apricot.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "2 wholemeal bagels",
+    "4 tbsp soft cheese",
+    "1 banana",
+    "4 dried apricots",
+    "1 tsp honey"
+   ],
+   "tags": [
+    "quick",
+    "vegetarian",
+    "kids",
+    "no-cook"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/banana-and-apricot-bagels/"
+  },
+  {
+   "id": "b-shakshuka",
+   "title": "Shakshuka",
+   "description": "Eggs baked in a spiced tomato and pepper sauce, served with bread for dipping.",
+   "meals": [
+    "breakfast",
+    "dinner"
+   ],
+   "ingredients": [
+    "1 onion",
+    "2 peppers",
+    "2 garlic cloves",
+    "1 tin chopped tomatoes",
+    "1 tsp harissa",
+    "4 eggs",
+    "crusty bread"
+   ],
+   "tags": [
+    "eggs",
+    "vegetarian",
+    "one-pot",
+    "spicy"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/egg/shakshuka-my-style/"
+  },
+  {
+   "id": "b-green-shakshuka",
+   "title": "Green shakshuka",
+   "description": "Eggs baked in soft spring greens with herbs and feta.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "1 onion",
+    "300 g spring greens or spinach",
+    "2 garlic cloves",
+    "4 eggs",
+    "50 g feta",
+    "fresh herbs",
+    "1 tbsp olive oil"
+   ],
+   "tags": [
+    "eggs",
+    "vegetarian",
+    "one-pot",
+    "healthy"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/egg/green-shakshuka/"
+  },
+  {
+   "id": "b-english-breakfast-frittata",
+   "title": "English breakfast frittata",
+   "description": "All the fry-up flavours in one baked egg dish: bacon, mushrooms and tomatoes.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "8 eggs",
+    "4 rashers bacon",
+    "150 g mushrooms",
+    "200 g potatoes",
+    "2 tomatoes",
+    "handful of spinach",
+    "50 g parmesan"
+   ],
+   "tags": [
+    "eggs",
+    "pork",
+    "one-pot",
+    "classic"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/egg/english-breakfast-frittata/"
+  },
+  {
+   "id": "b-full-english-traybake",
+   "title": "Full English traybake",
+   "description": "Sausages, bacon, mushrooms and tomatoes roasted on one tray with eggs cracked in at the end.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "8 sausages",
+    "4 rashers bacon",
+    "200 g mushrooms",
+    "4 tomatoes",
+    "4 eggs",
+    "1 tin beans",
+    "toast"
+   ],
+   "tags": [
+    "pork",
+    "eggs",
+    "classic",
+    "comfort"
+   ],
+   "time_mins": 45,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/full-english-traybake.html"
+  },
+  {
+   "id": "b-homemade-granola",
+   "title": "Homemade granola",
+   "description": "Oats, nuts and seeds baked with honey until crisp; keeps for weeks.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "300 g oats",
+    "100 g mixed nuts",
+    "50 g seeds",
+    "4 tbsp honey",
+    "3 tbsp oil",
+    "1 tsp cinnamon",
+    "dried fruit"
+   ],
+   "tags": [
+    "batch",
+    "vegetarian",
+    "healthy",
+    "budget"
+   ],
+   "time_mins": 35,
+   "serves": 10,
+   "source_name": "Sainsbury's Magazine",
+   "source_url": "https://www.sainsburysmagazine.co.uk/recipes/breakfasts/homemade-granola"
+  },
+  {
+   "id": "b-baked-oats",
+   "title": "Baked oats",
+   "description": "Blended oat and banana cake-like bake, served warm from the ramekin.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "100 g porridge oats",
+    "1 banana",
+    "2 eggs",
+    "1 tbsp honey",
+    "1 tsp vanilla",
+    "1 tsp cinnamon",
+    "1 tsp baking powder"
+   ],
+   "tags": [
+    "eggs",
+    "vegetarian",
+    "comfort",
+    "quick"
+   ],
+   "time_mins": 35,
+   "serves": 2,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/baking-and-desserts/baked-oats/"
+  },
+  {
+   "id": "b-blueberry-banana-baked-oats",
+   "title": "Blueberry and banana baked oats",
+   "description": "A tray of baked oats with banana and blueberries, cut into squares for the week.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "250 g oats",
+    "3 bananas",
+    "200 g blueberries",
+    "500 ml milk",
+    "2 eggs",
+    "1 tsp cinnamon",
+    "2 tbsp maple syrup"
+   ],
+   "tags": [
+    "batch",
+    "eggs",
+    "kids",
+    "vegetarian"
+   ],
+   "time_mins": 45,
+   "serves": 6,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/blueberry-and-banana-baked-oats.html"
+  },
+  {
+   "id": "b-mini-pancakes",
+   "title": "Mini pancakes",
+   "description": "Tiny pancakes for kids to top with their favourite fruit.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "150 g self-raising flour",
+    "1 egg",
+    "200 ml milk",
+    "1 tbsp sugar",
+    "butter for frying",
+    "berries and yoghurt"
+   ],
+   "tags": [
+    "kids",
+    "quick",
+    "vegetarian",
+    "eggs"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/mini-pancakes.html"
+  },
+  {
+   "id": "b-american-pancakes",
+   "title": "American pancakes",
+   "description": "Fluffy thick pancakes for weekend stacks with maple syrup and fruit.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "200 g plain flour",
+    "2 tsp baking powder",
+    "1 tbsp sugar",
+    "2 eggs",
+    "250 ml milk",
+    "butter",
+    "maple syrup"
+   ],
+   "tags": [
+    "classic",
+    "kids",
+    "vegetarian",
+    "eggs"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/american-pancakes.html"
+  },
+  {
+   "id": "b-fluffy-pancakes",
+   "title": "Fluffy pancakes",
+   "description": "A simple batter that puffs up light and fluffy; add banana or blueberries.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "150 g self-raising flour",
+    "1 tsp baking powder",
+    "1 egg",
+    "150 ml milk",
+    "1 tbsp sugar",
+    "butter",
+    "fruit to serve"
+   ],
+   "tags": [
+    "kids",
+    "classic",
+    "vegetarian",
+    "quick"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/pancakes/fluffy-pancakes/"
+  },
+  {
+   "id": "b-pancakes-bacon-maple",
+   "title": "Pancakes with bacon and maple syrup",
+   "description": "Sweet and salty weekend stack with crispy streaky bacon.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "200 g plain flour",
+    "2 tsp baking powder",
+    "2 eggs",
+    "250 ml milk",
+    "8 rashers streaky bacon",
+    "maple syrup",
+    "butter"
+   ],
+   "tags": [
+    "pork",
+    "eggs",
+    "comfort",
+    "classic"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/rachel-allens-pancakes-with-bacon-and-maple-syrup/"
+  },
+  {
+   "id": "b-french-toast",
+   "title": "Classic French toast",
+   "description": "Thick slices soaked in vanilla egg custard and fried golden, with berries and yoghurt.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "4 thick slices bread",
+    "2 eggs",
+    "3 tbsp milk",
+    "1 tsp vanilla",
+    "1 tsp cinnamon",
+    "butter",
+    "berries and yoghurt"
+   ],
+   "tags": [
+    "eggs",
+    "kids",
+    "vegetarian",
+    "quick"
+   ],
+   "time_mins": 15,
+   "serves": 2,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/quick-and-easy/classic-french-toast/"
+  },
+  {
+   "id": "b-banana-waffles",
+   "title": "Banana waffles",
+   "description": "Banana waffles cooked in a griddle pan, so no waffle iron needed.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "200 g self-raising flour",
+    "2 bananas",
+    "2 eggs",
+    "250 ml milk",
+    "1 tsp cinnamon",
+    "oil",
+    "yoghurt to serve"
+   ],
+   "tags": [
+    "kids",
+    "eggs",
+    "vegetarian",
+    "comfort"
+   ],
+   "time_mins": 30,
+   "serves": 6,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/banana-waffles.html"
+  },
+  {
+   "id": "b-banana-bread",
+   "title": "Banana breakfast loaf",
+   "description": "Moist banana loaf for breakfast slices spread with butter.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "3 ripe bananas",
+    "150 g sugar",
+    "100 g butter",
+    "2 eggs",
+    "200 g self-raising flour",
+    "1 tsp baking powder",
+    "pecans (optional)"
+   ],
+   "tags": [
+    "batch",
+    "kids",
+    "vegetarian",
+    "budget"
+   ],
+   "time_mins": 65,
+   "serves": 10,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/baking-and-desserts/banana-breakfast-loaf/"
+  },
+  {
+   "id": "b-scrambled-eggs",
+   "title": "Scrambled eggs on toast",
+   "description": "Soft, silky scrambled eggs cooked gently with butter.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "6 eggs",
+    "25 g butter",
+    "splash of milk",
+    "4 slices bread",
+    "salt and pepper"
+   ],
+   "tags": [
+    "eggs",
+    "quick",
+    "classic",
+    "vegetarian"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/eggs/scrambled-eggs/"
+  },
+  {
+   "id": "b-boiled-egg-soldiers",
+   "title": "Boiled egg with soldiers",
+   "description": "Dippy egg with buttered toast fingers.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "4 eggs",
+    "4 slices bread",
+    "butter",
+    "pinch of salt",
+    "Marmite or jam (optional)"
+   ],
+   "tags": [
+    "eggs",
+    "quick",
+    "kids",
+    "classic"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/boiled-egg-with-soldiers/"
+  },
+  {
+   "id": "b-baked-bean-breakfast-burrito",
+   "title": "Baked bean breakfast burrito",
+   "description": "Bacon, scrambled egg, mushrooms and baked beans in a warm tortilla.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "4 tortillas",
+    "4 rashers bacon",
+    "4 eggs",
+    "100 g mushrooms",
+    "1 tin baked beans",
+    "handful of spinach",
+    "cheese"
+   ],
+   "tags": [
+    "eggs",
+    "pork",
+    "quick",
+    "kids"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/baked-bean-breakfast-burrito.html"
+  },
+  {
+   "id": "b-freezer-breakfast-burritos",
+   "title": "Freezer breakfast burritos",
+   "description": "Big batch of burritos with sausage, egg and hash browns; reheat from frozen.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "12 tortillas",
+    "6 hash browns",
+    "6 sausages",
+    "8 eggs",
+    "6 rashers bacon",
+    "200 g cheddar",
+    "mushrooms"
+   ],
+   "tags": [
+    "batch",
+    "freezer",
+    "pork",
+    "eggs"
+   ],
+   "time_mins": 60,
+   "serves": 12,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/meat-and-poultry/breakfast-burritos/"
+  },
+  {
+   "id": "b-kipper-kedgeree",
+   "title": "Kipper kedgeree",
+   "description": "Curry-spiced rice with flaked kipper and soft eggs for a weekend brunch.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "300 g basmati rice",
+    "2 kippers",
+    "4 eggs",
+    "1 onion",
+    "2 tsp curry powder",
+    "peas",
+    "yoghurt and coriander"
+   ],
+   "tags": [
+    "fish",
+    "rice",
+    "eggs",
+    "one-pot"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/kipper-kedgeree/"
+  },
+  {
+   "id": "b-bubble-and-squeak",
+   "title": "Bubble and squeak with toast",
+   "description": "Crisp fried leftover potato and cabbage with bacon and buttered toast.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "400 g cooked potato",
+    "200 g cooked cabbage",
+    "4 rashers bacon",
+    "1 onion",
+    "butter",
+    "4 slices bread",
+    "eggs (optional)"
+   ],
+   "tags": [
+    "budget",
+    "pork",
+    "comfort",
+    "classic"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "Delicious Magazine",
+   "source_url": "https://www.deliciousmagazine.co.uk/recipes/bubble-and-squeak-with-buttered-toast/"
+  },
+  {
+   "id": "b-blueberry-banana-smoothie",
+   "title": "Blueberry and banana smoothie",
+   "description": "Thick fruity smoothie in minutes; a quick drinkable breakfast.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "1 banana",
+    "100 g blueberries",
+    "150 ml milk",
+    "150 g yoghurt",
+    "1 tsp honey"
+   ],
+   "tags": [
+    "quick",
+    "healthy",
+    "no-cook",
+    "kids"
+   ],
+   "time_mins": 5,
+   "serves": 2,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/blueberry-and-banana-smoothie/"
+  },
+  {
+   "id": "b-dairy-free-berry-smoothie",
+   "title": "Dairy-free banana and berry smoothie",
+   "description": "Frozen banana and berries blended with plant milk into a thick smoothie.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "4 frozen bananas",
+    "200 g frozen berries",
+    "450 ml plant milk",
+    "1 tsp vanilla",
+    "ice cubes (optional)"
+   ],
+   "tags": [
+    "vegan",
+    "quick",
+    "healthy",
+    "no-cook"
+   ],
+   "time_mins": 5,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/dairy-free-banana-and-berry-smoothie.html"
+  },
+  {
+   "id": "b-smoothie-bowl",
+   "title": "Berry smoothie bowl",
+   "description": "Thick berry smoothie in a bowl topped with oats, seeds and granola.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "200 g frozen berries",
+    "1 banana",
+    "100 g yoghurt",
+    "100 ml milk",
+    "granola",
+    "seeds",
+    "fresh fruit"
+   ],
+   "tags": [
+    "healthy",
+    "quick",
+    "vegetarian",
+    "no-cook"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/healthy/breakfast-smoothie-bowl/"
+  },
+  {
+   "id": "b-fruit-yogurt-parfaits",
+   "title": "Fruit yoghurt parfaits",
+   "description": "Layers of yoghurt, fruit and granola in glasses or jars.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "400 g Greek yoghurt",
+    "1 tbsp honey",
+    "200 g blueberries",
+    "1 banana",
+    "1 mango",
+    "granola"
+   ],
+   "tags": [
+    "quick",
+    "healthy",
+    "vegetarian",
+    "kids"
+   ],
+   "time_mins": 15,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/fruit-yogurt-parfaits.html"
+  },
+  {
+   "id": "b-breakfast-yoghurt-pots",
+   "title": "Berry breakfast yoghurt pots",
+   "description": "Frozen berry yoghurt pots for a cool grab-and-go breakfast.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "300 g Greek yoghurt",
+    "200 g frozen berries",
+    "2 tbsp honey",
+    "granola",
+    "seeds"
+   ],
+   "tags": [
+    "quick",
+    "healthy",
+    "vegetarian",
+    "no-cook"
+   ],
+   "time_mins": 10,
+   "serves": 4,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/quick-and-easy/breakfast-berry-fro-yo/"
+  },
+  {
+   "id": "b-healthy-breakfast-muffins",
+   "title": "Healthy breakfast muffins",
+   "description": "Banana, dried fruit and seed muffins made with wholemeal flour.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "200 g wholemeal flour",
+    "2 bananas",
+    "50 g dried fruit",
+    "2 tbsp seeds",
+    "1 egg",
+    "100 ml milk",
+    "1 tsp baking powder"
+   ],
+   "tags": [
+    "batch",
+    "kids",
+    "freezer",
+    "vegetarian"
+   ],
+   "time_mins": 35,
+   "serves": 6,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/baking-and-desserts/breakfast-muffins/"
+  },
+  {
+   "id": "b-banana-breakfast-muffins",
+   "title": "Banana breakfast muffins",
+   "description": "Yoghurt and bran flake muffins with banana; ideal for school mornings.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "2 bananas",
+    "150 g wholemeal flour",
+    "50 g bran flakes",
+    "150 g yoghurt",
+    "1 egg",
+    "50 g sugar",
+    "1 tsp baking powder"
+   ],
+   "tags": [
+    "batch",
+    "kids",
+    "freezer",
+    "vegetarian"
+   ],
+   "time_mins": 35,
+   "serves": 10,
+   "source_name": "Sainsbury's Magazine",
+   "source_url": "https://www.sainsburysmagazine.co.uk/recipes/breakfasts/rise-shine-muffins"
+  },
+  {
+   "id": "b-peanut-butter-banana-toast",
+   "title": "Peanut butter and banana toast",
+   "description": "Thick toast with peanut butter, sliced banana and a drizzle of syrup.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "4 slices wholemeal bread",
+    "4 tbsp peanut butter",
+    "2 bananas",
+    "handful of blueberries",
+    "1 tbsp maple syrup"
+   ],
+   "tags": [
+    "quick",
+    "vegan",
+    "kids",
+    "no-cook"
+   ],
+   "time_mins": 5,
+   "serves": 2,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://realfood.tesco.com/recipes/peanut-butter-and-banana-toast-topper.html"
+  },
+  {
+   "id": "b-egg-muffins-bacon",
+   "title": "Bacon and egg muffins",
+   "description": "Egg and bacon baked in a muffin tin; make ahead and reheat.",
+   "meals": [
+    "breakfast"
+   ],
+   "ingredients": [
+    "6 eggs",
+    "4 rashers bacon",
+    "50 g cheddar",
+    "spring onions",
+    "1 tbsp milk"
+   ],
+   "tags": [
+    "eggs",
+    "pork",
+    "batch",
+    "quick"
+   ],
+   "time_mins": 30,
+   "serves": 6,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/meat-and-poultry/bacon-and-egg-muffins/"
+  }
+ ]
+}
