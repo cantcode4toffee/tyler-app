@@ -1,0 +1,4942 @@
+{
+ "version": 1,
+ "updated": "2026-12-01",
+ "note": "Shared workout library for House of. Videos are free on YouTube; steps are our own short summaries.",
+ "workouts": [
+  {
+   "id": "home-madfit-small-space",
+   "title": "Small space full body",
+   "kind": "home",
+   "minutes": 20,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "5 min warm-up",
+    "squat variations",
+    "lunges and step-backs",
+    "push-up variations",
+    "rows or hip hinges",
+    "core finisher",
+    "cool-down stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=GFvJ9HrUeEE",
+   "channel": "MadFit",
+   "image": "https://i.ytimg.com/vi/GFvJ9HrUeEE/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=GFvJ9HrUeEE",
+   "tags": [
+    "strength",
+    "small-space",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-madfit-dumbbell-30",
+   "title": "Dumbbell full body",
+   "kind": "home",
+   "minutes": 30,
+   "level": "medium",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "short warm-up",
+    "goblet squats",
+    "dumbbell rows",
+    "shoulder presses",
+    "lunges or split squats",
+    "hip hinges",
+    "core move to finish",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=Fihj6SW1V3Q",
+   "channel": "MadFit",
+   "image": "https://i.ytimg.com/vi/Fihj6SW1V3Q/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=Fihj6SW1V3Q",
+   "tags": [
+    "strength"
+   ]
+  },
+  {
+   "id": "home-heather-strength-30",
+   "title": "Dumbbell strength, 30 min",
+   "kind": "home",
+   "minutes": 30,
+   "level": "medium",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "short warm-up",
+    "goblet squats",
+    "dumbbell rows",
+    "shoulder presses",
+    "lunges or split squats",
+    "hip hinges",
+    "core move to finish",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=pbkrx340TBM",
+   "channel": "Heather Robertson",
+   "image": "https://i.ytimg.com/vi/pbkrx340TBM/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=pbkrx340TBM",
+   "tags": [
+    "strength"
+   ]
+  },
+  {
+   "id": "home-girvan-fullbody-30",
+   "title": "Muscle building full body",
+   "kind": "home",
+   "minutes": 30,
+   "level": "hard",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "short warm-up",
+    "goblet squats",
+    "dumbbell rows",
+    "shoulder presses",
+    "lunges or split squats",
+    "hip hinges",
+    "core move to finish",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=GViX8riaHX4",
+   "channel": "Caroline Girvan",
+   "image": "https://i.ytimg.com/vi/GViX8riaHX4/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=GViX8riaHX4",
+   "tags": [
+    "strength"
+   ]
+  },
+  {
+   "id": "home-girvan-fullbody-20",
+   "title": "Quick dumbbell full body",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "short warm-up",
+    "goblet squats",
+    "dumbbell rows",
+    "shoulder presses",
+    "lunges or split squats",
+    "hip hinges",
+    "core move to finish",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=l9_SoClAO5g",
+   "channel": "Caroline Girvan",
+   "image": "https://i.ytimg.com/vi/l9_SoClAO5g/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=l9_SoClAO5g",
+   "tags": [
+    "strength"
+   ]
+  },
+  {
+   "id": "home-juice-toya-db-30",
+   "title": "Full body dumbbell strength",
+   "kind": "home",
+   "minutes": 30,
+   "level": "medium",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "short warm-up",
+    "goblet squats",
+    "dumbbell rows",
+    "shoulder presses",
+    "lunges or split squats",
+    "hip hinges",
+    "core move to finish",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=XxuRSjER3Qk",
+   "channel": "Juice & Toya",
+   "image": "https://i.ytimg.com/vi/XxuRSjER3Qk/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=XxuRSjER3Qk",
+   "tags": [
+    "strength"
+   ]
+  },
+  {
+   "id": "home-sydney-all-levels",
+   "title": "All levels dumbbell workout",
+   "kind": "home",
+   "minutes": 30,
+   "level": "easy",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "short warm-up",
+    "goblet squats",
+    "dumbbell rows",
+    "shoulder presses",
+    "lunges or split squats",
+    "hip hinges",
+    "core move to finish",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=tie-HwpFjxg",
+   "channel": "Sydney Cummings Houdyshell",
+   "image": "https://i.ytimg.com/vi/tie-HwpFjxg/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=tie-HwpFjxg",
+   "tags": [
+    "strength",
+    "beginner"
+   ]
+  },
+  {
+   "id": "home-mrmrs-dumbbell-20",
+   "title": "Toning dumbbell session",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "short warm-up",
+    "goblet squats",
+    "dumbbell rows",
+    "shoulder presses",
+    "lunges or split squats",
+    "hip hinges",
+    "core move to finish",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=LjimjIeMpz0",
+   "channel": "MrandMrsMuscle",
+   "image": "https://i.ytimg.com/vi/LjimjIeMpz0/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=LjimjIeMpz0",
+   "tags": [
+    "strength"
+   ]
+  },
+  {
+   "id": "home-joe-dumbbell-20",
+   "title": "Joe's dumbbell full body",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "short warm-up",
+    "goblet squats",
+    "dumbbell rows",
+    "shoulder presses",
+    "lunges or split squats",
+    "hip hinges",
+    "core move to finish",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=xwLBusXZhNE",
+   "channel": "The Body Coach TV by Joe Wicks",
+   "image": "https://i.ytimg.com/vi/xwLBusXZhNE/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=xwLBusXZhNE",
+   "tags": [
+    "strength"
+   ]
+  },
+  {
+   "id": "home-joe-fullbody-20",
+   "title": "Full body, no kit",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "5 min warm-up",
+    "squat variations",
+    "lunges and step-backs",
+    "push-up variations",
+    "rows or hip hinges",
+    "core finisher",
+    "cool-down stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=Og_f0_QO_Ko",
+   "channel": "The Body Coach TV by Joe Wicks",
+   "image": "https://i.ytimg.com/vi/Og_f0_QO_Ko/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=Og_f0_QO_Ko",
+   "tags": [
+    "strength",
+    "bodyweight"
+   ]
+  },
+  {
+   "id": "home-natacha-fullbody-30",
+   "title": "Full body burn at home",
+   "kind": "home",
+   "minutes": 30,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "5 min warm-up",
+    "squat variations",
+    "lunges and step-backs",
+    "push-up variations",
+    "rows or hip hinges",
+    "core finisher",
+    "cool-down stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=KtsP5tYRZk8",
+   "channel": "Natacha Océane",
+   "image": "https://i.ytimg.com/vi/KtsP5tYRZk8/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=KtsP5tYRZk8",
+   "tags": [
+    "bodyweight"
+   ]
+  },
+  {
+   "id": "home-natacha-quiet-20",
+   "title": "Quiet full body",
+   "kind": "home",
+   "minutes": 20,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "5 min warm-up",
+    "squat variations",
+    "lunges and step-backs",
+    "push-up variations",
+    "rows or hip hinges",
+    "core finisher",
+    "cool-down stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=CYD7f5b_qj4",
+   "channel": "Natacha Océane",
+   "image": "https://i.ytimg.com/vi/CYD7f5b_qj4/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=CYD7f5b_qj4",
+   "tags": [
+    "bodyweight",
+    "no-noise",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-pamela-fullbody-20",
+   "title": "20 minute full body",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "5 min warm-up",
+    "squat variations",
+    "lunges and step-backs",
+    "push-up variations",
+    "rows or hip hinges",
+    "core finisher",
+    "cool-down stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=UBMk30rjy0o",
+   "channel": "Pamela Reif",
+   "image": "https://i.ytimg.com/vi/UBMk30rjy0o/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=UBMk30rjy0o",
+   "tags": [
+    "bodyweight"
+   ]
+  },
+  {
+   "id": "home-juice-toya-nr-30",
+   "title": "No repeat dumbbell strength",
+   "kind": "home",
+   "minutes": 30,
+   "level": "hard",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "short warm-up",
+    "goblet squats",
+    "dumbbell rows",
+    "shoulder presses",
+    "lunges or split squats",
+    "hip hinges",
+    "core move to finish",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=KJ0FX5B0t6E",
+   "channel": "Juice & Toya",
+   "image": "https://i.ytimg.com/vi/KJ0FX5B0t6E/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=KJ0FX5B0t6E",
+   "tags": [
+    "strength"
+   ]
+  },
+  {
+   "id": "home-fb-seven-minute",
+   "title": "Quick circuit, no kit",
+   "kind": "home",
+   "minutes": 10,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "5 min warm-up",
+    "squat variations",
+    "lunges and step-backs",
+    "push-up variations",
+    "rows or hip hinges",
+    "core finisher",
+    "cool-down stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=Jru5B044HOs",
+   "channel": "FitnessBlender",
+   "image": "https://i.ytimg.com/vi/Jru5B044HOs/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=Jru5B044HOs",
+   "tags": [
+    "bodyweight",
+    "short"
+   ]
+  },
+  {
+   "id": "home-heather-total-body-45",
+   "title": "Long dumbbell strength",
+   "kind": "home",
+   "minutes": 45,
+   "level": "hard",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "short warm-up",
+    "goblet squats",
+    "dumbbell rows",
+    "shoulder presses",
+    "lunges or split squats",
+    "hip hinges",
+    "core move to finish",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=SlUJMqLSaqc",
+   "channel": "Heather Robertson",
+   "image": "https://i.ytimg.com/vi/SlUJMqLSaqc/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=SlUJMqLSaqc",
+   "tags": [
+    "strength",
+    "long"
+   ]
+  },
+  {
+   "id": "home-joe-hiit-20",
+   "title": "Full body HIIT",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "cardio",
+    "full"
+   ],
+   "steps": [
+    "warm-up",
+    "work-and-rest rounds of squats and lunges",
+    "fast feet and mountain climbers",
+    "low-impact options shown",
+    "core burner",
+    "cool-down"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=vmaFnPtyi1w",
+   "channel": "The Body Coach TV by Joe Wicks",
+   "image": "https://i.ytimg.com/vi/vmaFnPtyi1w/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=vmaFnPtyi1w",
+   "tags": [
+    "hiit"
+   ]
+  },
+  {
+   "id": "home-joe-hiit-30",
+   "title": "30 minute home HIIT",
+   "kind": "home",
+   "minutes": 30,
+   "level": "hard",
+   "equipment": [],
+   "focus": [
+    "cardio",
+    "full"
+   ],
+   "steps": [
+    "warm-up",
+    "work-and-rest rounds of squats and lunges",
+    "fast feet and mountain climbers",
+    "low-impact options shown",
+    "core burner",
+    "cool-down"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=tXOZS3AKKOw",
+   "channel": "The Body Coach TV by Joe Wicks",
+   "image": "https://i.ytimg.com/vi/tXOZS3AKKOw/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=tXOZS3AKKOw",
+   "tags": [
+    "hiit"
+   ]
+  },
+  {
+   "id": "home-ga-hiit-beginner",
+   "title": "Beginner HIIT",
+   "kind": "home",
+   "minutes": 25,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "cardio",
+    "full"
+   ],
+   "steps": [
+    "warm-up",
+    "work-and-rest rounds of squats and lunges",
+    "fast feet and mountain climbers",
+    "low-impact options shown",
+    "core burner",
+    "cool-down"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=cbKkB3POqaY",
+   "channel": "growingannanas",
+   "image": "https://i.ytimg.com/vi/cbKkB3POqaY/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=cbKkB3POqaY",
+   "tags": [
+    "hiit",
+    "beginner"
+   ]
+  },
+  {
+   "id": "home-ga-tabata-45",
+   "title": "Long tabata HIIT",
+   "kind": "home",
+   "minutes": 45,
+   "level": "hard",
+   "equipment": [],
+   "focus": [
+    "cardio",
+    "full"
+   ],
+   "steps": [
+    "warm-up",
+    "work-and-rest rounds of squats and lunges",
+    "fast feet and mountain climbers",
+    "low-impact options shown",
+    "core burner",
+    "cool-down"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=8HDqyau8HiU",
+   "channel": "growingannanas",
+   "image": "https://i.ytimg.com/vi/8HDqyau8HiU/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=8HDqyau8HiU",
+   "tags": [
+    "hiit",
+    "tabata"
+   ]
+  },
+  {
+   "id": "home-ga-crusher-30",
+   "title": "Full body HIIT crusher",
+   "kind": "home",
+   "minutes": 30,
+   "level": "hard",
+   "equipment": [],
+   "focus": [
+    "cardio",
+    "full"
+   ],
+   "steps": [
+    "warm-up",
+    "work-and-rest rounds of squats and lunges",
+    "fast feet and mountain climbers",
+    "low-impact options shown",
+    "core burner",
+    "cool-down"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=-YpRYNREDV8",
+   "channel": "growingannanas",
+   "image": "https://i.ytimg.com/vi/-YpRYNREDV8/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=-YpRYNREDV8",
+   "tags": [
+    "hiit"
+   ]
+  },
+  {
+   "id": "home-lucy-hiit-20",
+   "title": "20 minute HIIT",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "cardio",
+    "full"
+   ],
+   "steps": [
+    "warm-up",
+    "work-and-rest rounds of squats and lunges",
+    "fast feet and mountain climbers",
+    "low-impact options shown",
+    "core burner",
+    "cool-down"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=eroIiMApMr0",
+   "channel": "Lucy Wyndham-Read",
+   "image": "https://i.ytimg.com/vi/eroIiMApMr0/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=eroIiMApMr0",
+   "tags": [
+    "hiit"
+   ]
+  },
+  {
+   "id": "home-madfit-standing-hiit",
+   "title": "Standing HIIT",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "cardio",
+    "full"
+   ],
+   "steps": [
+    "warm-up",
+    "work-and-rest rounds of squats and lunges",
+    "fast feet and mountain climbers",
+    "low-impact options shown",
+    "core burner",
+    "cool-down"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=HhdYlniTjvg",
+   "channel": "MadFit",
+   "image": "https://i.ytimg.com/vi/HhdYlniTjvg/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=HhdYlniTjvg",
+   "tags": [
+    "hiit",
+    "standing"
+   ]
+  },
+  {
+   "id": "home-fb-cardio-30",
+   "title": "Cardio, no equipment",
+   "kind": "home",
+   "minutes": 30,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "warm-up",
+    "work-and-rest rounds of squats and lunges",
+    "fast feet and mountain climbers",
+    "low-impact options shown",
+    "core burner",
+    "cool-down"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=N3e8UXMdqOM",
+   "channel": "FitnessBlender",
+   "image": "https://i.ytimg.com/vi/N3e8UXMdqOM/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=N3e8UXMdqOM",
+   "tags": [
+    "cardio"
+   ]
+  },
+  {
+   "id": "home-fb-bodyweight-hiit",
+   "title": "Sweaty bodyweight HIIT",
+   "kind": "home",
+   "minutes": 30,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "cardio",
+    "full"
+   ],
+   "steps": [
+    "warm-up",
+    "work-and-rest rounds of squats and lunges",
+    "fast feet and mountain climbers",
+    "low-impact options shown",
+    "core burner",
+    "cool-down"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=IzrxQPcPqr8",
+   "channel": "FitnessBlender",
+   "image": "https://i.ytimg.com/vi/IzrxQPcPqr8/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=IzrxQPcPqr8",
+   "tags": [
+    "hiit"
+   ]
+  },
+  {
+   "id": "home-lucy-fatburn-20",
+   "title": "Bodyweight fat burner",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "cardio",
+    "full"
+   ],
+   "steps": [
+    "warm-up",
+    "work-and-rest rounds of squats and lunges",
+    "fast feet and mountain climbers",
+    "low-impact options shown",
+    "core burner",
+    "cool-down"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=H6fmJAC1CNw",
+   "channel": "Lucy Wyndham-Read",
+   "image": "https://i.ytimg.com/vi/H6fmJAC1CNw/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=H6fmJAC1CNw",
+   "tags": [
+    "cardio",
+    "bodyweight"
+   ]
+  },
+  {
+   "id": "home-joe-lowimpact-15",
+   "title": "Low impact for beginners",
+   "kind": "home",
+   "minutes": 15,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "cardio",
+    "full"
+   ],
+   "steps": [
+    "gentle warm-up",
+    "marching and step-touches",
+    "squats and side lunges",
+    "standing core moves",
+    "arm work with no jumping",
+    "cool-down stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=ipNvN-GHhe0",
+   "channel": "The Body Coach TV by Joe Wicks",
+   "image": "https://i.ytimg.com/vi/ipNvN-GHhe0/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=ipNvN-GHhe0",
+   "tags": [
+    "low-impact",
+    "beginner",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-heather-lowimpact-20",
+   "title": "Low impact cardio, no jumping",
+   "kind": "home",
+   "minutes": 20,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "gentle warm-up",
+    "marching and step-touches",
+    "squats and side lunges",
+    "standing core moves",
+    "arm work with no jumping",
+    "cool-down stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=cA11MYXhBfI",
+   "channel": "Heather Robertson",
+   "image": "https://i.ytimg.com/vi/cA11MYXhBfI/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=cA11MYXhBfI",
+   "tags": [
+    "low-impact",
+    "no-jumping",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-fb-recovery-cardio",
+   "title": "Gentle cardio, no jumping",
+   "kind": "home",
+   "minutes": 27,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "gentle warm-up",
+    "marching and step-touches",
+    "squats and side lunges",
+    "standing core moves",
+    "arm work with no jumping",
+    "cool-down stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=8A6Uai5sQVw",
+   "channel": "FitnessBlender",
+   "image": "https://i.ytimg.com/vi/8A6Uai5sQVw/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=8A6Uai5sQVw",
+   "tags": [
+    "low-impact",
+    "beginner",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-lucy-lowimpact",
+   "title": "Knee friendly cardio",
+   "kind": "home",
+   "minutes": 25,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "gentle warm-up",
+    "marching and step-touches",
+    "squats and side lunges",
+    "standing core moves",
+    "arm work with no jumping",
+    "cool-down stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=IeBmwpoJO0g",
+   "channel": "Lucy Wyndham-Read",
+   "image": "https://i.ytimg.com/vi/IeBmwpoJO0g/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=IeBmwpoJO0g",
+   "tags": [
+    "low-impact",
+    "knee-friendly",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-natacha-quiet-hiit",
+   "title": "Quiet low impact HIIT",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "cardio",
+    "full"
+   ],
+   "steps": [
+    "gentle warm-up",
+    "marching and step-touches",
+    "squats and side lunges",
+    "standing core moves",
+    "arm work with no jumping",
+    "cool-down stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=Mvo2snJGhtM",
+   "channel": "Natacha Océane",
+   "image": "https://i.ytimg.com/vi/Mvo2snJGhtM/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=Mvo2snJGhtM",
+   "tags": [
+    "low-impact",
+    "no-noise",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-ga-nojump-weights",
+   "title": "No jumping with weights",
+   "kind": "home",
+   "minutes": 30,
+   "level": "medium",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "full",
+    "cardio"
+   ],
+   "steps": [
+    "gentle warm-up",
+    "marching and step-touches",
+    "squats and side lunges",
+    "standing core moves",
+    "arm work with no jumping",
+    "cool-down stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=WxAkMuXERBE",
+   "channel": "growingannanas",
+   "image": "https://i.ytimg.com/vi/WxAkMuXERBE/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=WxAkMuXERBE",
+   "tags": [
+    "low-impact",
+    "no-jumping",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-madfit-nojump-20",
+   "title": "Small space, no jumping",
+   "kind": "home",
+   "minutes": 20,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "gentle warm-up",
+    "marching and step-touches",
+    "squats and side lunges",
+    "standing core moves",
+    "arm work with no jumping",
+    "cool-down stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=2Z9g-AZinUc",
+   "channel": "MadFit",
+   "image": "https://i.ytimg.com/vi/2Z9g-AZinUc/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=2Z9g-AZinUc",
+   "tags": [
+    "low-impact",
+    "no-jumping",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-joe-lowimpact-10",
+   "title": "10 minute low impact",
+   "kind": "home",
+   "minutes": 10,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "cardio",
+    "full"
+   ],
+   "steps": [
+    "gentle warm-up",
+    "marching and step-touches",
+    "squats and side lunges",
+    "standing core moves",
+    "arm work with no jumping",
+    "cool-down stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=b5GNHS85ooI",
+   "channel": "The Body Coach TV by Joe Wicks",
+   "image": "https://i.ytimg.com/vi/b5GNHS85ooI/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=b5GNHS85ooI",
+   "tags": [
+    "low-impact",
+    "short",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-pamela-beginner-abs",
+   "title": "Beginner abs, 10 min",
+   "kind": "home",
+   "minutes": 10,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "core"
+   ],
+   "steps": [
+    "warm-up",
+    "dead bugs",
+    "plank holds",
+    "leg lowers",
+    "crunch variations",
+    "side plank or oblique work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=1f8yoFFdkcY",
+   "channel": "Pamela Reif",
+   "image": "https://i.ytimg.com/vi/1f8yoFFdkcY/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=1f8yoFFdkcY",
+   "tags": [
+    "abs",
+    "beginner"
+   ]
+  },
+  {
+   "id": "home-madfit-slow-abs",
+   "title": "Slow and steady abs",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "core"
+   ],
+   "steps": [
+    "warm-up",
+    "dead bugs",
+    "plank holds",
+    "leg lowers",
+    "crunch variations",
+    "side plank or oblique work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=3-iu6nkXaTQ",
+   "channel": "MadFit",
+   "image": "https://i.ytimg.com/vi/3-iu6nkXaTQ/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=3-iu6nkXaTQ",
+   "tags": [
+    "abs",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-heather-core-20",
+   "title": "Core strength, 20 min",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "core"
+   ],
+   "steps": [
+    "warm-up",
+    "dead bugs",
+    "plank holds",
+    "leg lowers",
+    "crunch variations",
+    "side plank or oblique work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=Bc6G41KutHE",
+   "channel": "Heather Robertson",
+   "image": "https://i.ytimg.com/vi/Bc6G41KutHE/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=Bc6G41KutHE",
+   "tags": [
+    "abs"
+   ]
+  },
+  {
+   "id": "home-heather-abs-10",
+   "title": "Bodyweight abs, 10 min",
+   "kind": "home",
+   "minutes": 10,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "core"
+   ],
+   "steps": [
+    "warm-up",
+    "dead bugs",
+    "plank holds",
+    "leg lowers",
+    "crunch variations",
+    "side plank or oblique work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=i4141BUdSTU",
+   "channel": "Heather Robertson",
+   "image": "https://i.ytimg.com/vi/i4141BUdSTU/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=i4141BUdSTU",
+   "tags": [
+    "abs"
+   ]
+  },
+  {
+   "id": "home-girvan-abs-20",
+   "title": "20 minute abs",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "core"
+   ],
+   "steps": [
+    "warm-up",
+    "dead bugs",
+    "plank holds",
+    "leg lowers",
+    "crunch variations",
+    "side plank or oblique work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=3oeimlA6s68",
+   "channel": "Caroline Girvan",
+   "image": "https://i.ytimg.com/vi/3oeimlA6s68/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=3oeimlA6s68",
+   "tags": [
+    "abs"
+   ]
+  },
+  {
+   "id": "home-fb-abs-15",
+   "title": "15 minute abs",
+   "kind": "home",
+   "minutes": 15,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "core"
+   ],
+   "steps": [
+    "warm-up",
+    "dead bugs",
+    "plank holds",
+    "leg lowers",
+    "crunch variations",
+    "side plank or oblique work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=0yZDVWab_dI",
+   "channel": "FitnessBlender",
+   "image": "https://i.ytimg.com/vi/0yZDVWab_dI/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=0yZDVWab_dI",
+   "tags": [
+    "abs"
+   ]
+  },
+  {
+   "id": "home-joe-abs-15",
+   "title": "15 minute abs",
+   "kind": "home",
+   "minutes": 15,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "core"
+   ],
+   "steps": [
+    "warm-up",
+    "dead bugs",
+    "plank holds",
+    "leg lowers",
+    "crunch variations",
+    "side plank or oblique work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=SNeJDXDjaIA",
+   "channel": "The Body Coach TV by Joe Wicks",
+   "image": "https://i.ytimg.com/vi/SNeJDXDjaIA/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=SNeJDXDjaIA",
+   "tags": [
+    "abs"
+   ]
+  },
+  {
+   "id": "home-natacha-abs-10",
+   "title": "10 minute abs anywhere",
+   "kind": "home",
+   "minutes": 10,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "core"
+   ],
+   "steps": [
+    "warm-up",
+    "dead bugs",
+    "plank holds",
+    "leg lowers",
+    "crunch variations",
+    "side plank or oblique work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=WdmSDzKdgkI",
+   "channel": "Natacha Océane",
+   "image": "https://i.ytimg.com/vi/WdmSDzKdgkI/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=WdmSDzKdgkI",
+   "tags": [
+    "abs",
+    "short"
+   ]
+  },
+  {
+   "id": "home-nicole-morning-20",
+   "title": "Morning pilates, 20 min",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "core"
+   ],
+   "steps": [
+    "breathing and set-up",
+    "pelvic curls",
+    "hundred and leg circles",
+    "side-lying leg work",
+    "plank or spine twist",
+    "stretch to finish"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=DAdjf01N310",
+   "channel": "Move With Nicole",
+   "image": "https://i.ytimg.com/vi/DAdjf01N310/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=DAdjf01N310",
+   "tags": [
+    "pilates",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-nicole-beginner-30",
+   "title": "Beginner pilates, 30 min",
+   "kind": "home",
+   "minutes": 30,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "core"
+   ],
+   "steps": [
+    "breathing and set-up",
+    "pelvic curls",
+    "hundred and leg circles",
+    "side-lying leg work",
+    "plank or spine twist",
+    "stretch to finish"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=ywzZXO-A7Pg",
+   "channel": "Move With Nicole",
+   "image": "https://i.ytimg.com/vi/ywzZXO-A7Pg/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=ywzZXO-A7Pg",
+   "tags": [
+    "pilates",
+    "beginner",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-lottie-flow-20",
+   "title": "Full body pilates flow",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "core"
+   ],
+   "steps": [
+    "breathing and set-up",
+    "pelvic curls",
+    "hundred and leg circles",
+    "side-lying leg work",
+    "plank or spine twist",
+    "stretch to finish"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=__cEoM95Uu4",
+   "channel": "Lottie Murphy",
+   "image": "https://i.ytimg.com/vi/__cEoM95Uu4/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=__cEoM95Uu4",
+   "tags": [
+    "pilates",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-lottie-classical-20",
+   "title": "Classical pilates, 20 min",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "core"
+   ],
+   "steps": [
+    "breathing and set-up",
+    "pelvic curls",
+    "hundred and leg circles",
+    "side-lying leg work",
+    "plank or spine twist",
+    "stretch to finish"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=DhO6u5pB0xo",
+   "channel": "Lottie Murphy",
+   "image": "https://i.ytimg.com/vi/DhO6u5pB0xo/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=DhO6u5pB0xo",
+   "tags": [
+    "pilates",
+    "classical",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-jessica-beginner-pilates",
+   "title": "Pilates for beginners",
+   "kind": "home",
+   "minutes": 20,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "core"
+   ],
+   "steps": [
+    "breathing and set-up",
+    "pelvic curls",
+    "hundred and leg circles",
+    "side-lying leg work",
+    "plank or spine twist",
+    "stretch to finish"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=VJT6CPSK94Q",
+   "channel": "Jessica Valant",
+   "image": "https://i.ytimg.com/vi/VJT6CPSK94Q/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=VJT6CPSK94Q",
+   "tags": [
+    "pilates",
+    "beginner",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-emi-pilates-30",
+   "title": "Full body pilates, 30 min",
+   "kind": "home",
+   "minutes": 30,
+   "level": "medium",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "core"
+   ],
+   "steps": [
+    "breathing and set-up",
+    "pelvic curls",
+    "hundred and leg circles",
+    "side-lying leg work",
+    "plank or spine twist",
+    "stretch to finish"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=clFxY3p6Hsw",
+   "channel": "emi wong",
+   "image": "https://i.ytimg.com/vi/clFxY3p6Hsw/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=clFxY3p6Hsw",
+   "tags": [
+    "pilates",
+    "no-jumping",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-madfit-pilates-15",
+   "title": "Quick full body pilates",
+   "kind": "home",
+   "minutes": 15,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "core"
+   ],
+   "steps": [
+    "breathing and set-up",
+    "pelvic curls",
+    "hundred and leg circles",
+    "side-lying leg work",
+    "plank or spine twist",
+    "stretch to finish"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=Ke8C9hYXGdE",
+   "channel": "MadFit",
+   "image": "https://i.ytimg.com/vi/Ke8C9hYXGdE/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=Ke8C9hYXGdE",
+   "tags": [
+    "pilates",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-nicole-express-10",
+   "title": "Express pilates, 10 min",
+   "kind": "home",
+   "minutes": 10,
+   "level": "medium",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "core"
+   ],
+   "steps": [
+    "breathing and set-up",
+    "pelvic curls",
+    "hundred and leg circles",
+    "side-lying leg work",
+    "plank or spine twist",
+    "stretch to finish"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=136ZLuy40TE",
+   "channel": "Move With Nicole",
+   "image": "https://i.ytimg.com/vi/136ZLuy40TE/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=136ZLuy40TE",
+   "tags": [
+    "pilates",
+    "short",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-heather-booty-20",
+   "title": "Home booty workout",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "glutes",
+    "legs"
+   ],
+   "steps": [
+    "warm-up",
+    "squats",
+    "glute bridges",
+    "lunges",
+    "side-lying or standing leg work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=wjzTdEZuW_o",
+   "channel": "Heather Robertson",
+   "image": "https://i.ytimg.com/vi/wjzTdEZuW_o/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=wjzTdEZuW_o",
+   "tags": [
+    "glutes"
+   ]
+  },
+  {
+   "id": "home-madfit-legs-20",
+   "title": "Lower body strength, 20 min",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "legs",
+    "glutes"
+   ],
+   "steps": [
+    "warm-up",
+    "squats",
+    "glute bridges",
+    "lunges",
+    "side-lying or standing leg work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=zZ8tWnE8kzQ",
+   "channel": "MadFit",
+   "image": "https://i.ytimg.com/vi/zZ8tWnE8kzQ/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=zZ8tWnE8kzQ",
+   "tags": [
+    "legs"
+   ]
+  },
+  {
+   "id": "home-fb-pilates-legs",
+   "title": "Pilates legs and glutes",
+   "kind": "home",
+   "minutes": 15,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "legs",
+    "glutes"
+   ],
+   "steps": [
+    "warm-up",
+    "squats",
+    "glute bridges",
+    "lunges",
+    "side-lying or standing leg work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=Womx4TM6p3A",
+   "channel": "FitnessBlender",
+   "image": "https://i.ytimg.com/vi/Womx4TM6p3A/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=Womx4TM6p3A",
+   "tags": [
+    "pilates",
+    "legs",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-girvan-glutes-20",
+   "title": "Glutes and hamstrings",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "glutes",
+    "legs"
+   ],
+   "steps": [
+    "warm-up",
+    "squats",
+    "glute bridges",
+    "lunges",
+    "side-lying or standing leg work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=1T3v_leyDIE",
+   "channel": "Caroline Girvan",
+   "image": "https://i.ytimg.com/vi/1T3v_leyDIE/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=1T3v_leyDIE",
+   "tags": [
+    "glutes"
+   ]
+  },
+  {
+   "id": "home-fb-butt-thigh",
+   "title": "Butt and thigh, no kit",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "glutes",
+    "legs"
+   ],
+   "steps": [
+    "warm-up",
+    "squats",
+    "glute bridges",
+    "lunges",
+    "side-lying or standing leg work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=Hp39axsuFs8",
+   "channel": "FitnessBlender",
+   "image": "https://i.ytimg.com/vi/Hp39axsuFs8/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=Hp39axsuFs8",
+   "tags": [
+    "glutes",
+    "legs"
+   ]
+  },
+  {
+   "id": "home-girvan-legs-45",
+   "title": "Long dumbbell leg day",
+   "kind": "home",
+   "minutes": 45,
+   "level": "hard",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "legs",
+    "glutes"
+   ],
+   "steps": [
+    "warm-up",
+    "squats",
+    "glute bridges",
+    "lunges",
+    "side-lying or standing leg work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=DENm10PI8Xc",
+   "channel": "Caroline Girvan",
+   "image": "https://i.ytimg.com/vi/DENm10PI8Xc/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=DENm10PI8Xc",
+   "tags": [
+    "legs",
+    "long"
+   ]
+  },
+  {
+   "id": "home-girvan-arms-15",
+   "title": "Arms and shoulders, 15 min",
+   "kind": "home",
+   "minutes": 15,
+   "level": "medium",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "warm-up",
+    "shoulder presses",
+    "rows",
+    "bicep curls",
+    "triceps work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=X6gWQ1Lcvjg",
+   "channel": "Caroline Girvan",
+   "image": "https://i.ytimg.com/vi/X6gWQ1Lcvjg/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=X6gWQ1Lcvjg",
+   "tags": [
+    "arms"
+   ]
+  },
+  {
+   "id": "home-girvan-arms-20",
+   "title": "Arms and shoulders, 20 min",
+   "kind": "home",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "warm-up",
+    "shoulder presses",
+    "rows",
+    "bicep curls",
+    "triceps work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=Bl28i6fWljU",
+   "channel": "Caroline Girvan",
+   "image": "https://i.ytimg.com/vi/Bl28i6fWljU/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=Bl28i6fWljU",
+   "tags": [
+    "arms"
+   ]
+  },
+  {
+   "id": "home-sydney-arms-30",
+   "title": "Toned arms, 30 min",
+   "kind": "home",
+   "minutes": 30,
+   "level": "easy",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "warm-up",
+    "shoulder presses",
+    "rows",
+    "bicep curls",
+    "triceps work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=EPj0VuDF17E",
+   "channel": "Sydney Cummings Houdyshell",
+   "image": "https://i.ytimg.com/vi/EPj0VuDF17E/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=EPj0VuDF17E",
+   "tags": [
+    "arms",
+    "beginner"
+   ]
+  },
+  {
+   "id": "home-sydney-nojump-upper",
+   "title": "No-jump upper body",
+   "kind": "home",
+   "minutes": 40,
+   "level": "medium",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "warm-up",
+    "shoulder presses",
+    "rows",
+    "bicep curls",
+    "triceps work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=3V2oSZ0Rk-8",
+   "channel": "Sydney Cummings Houdyshell",
+   "image": "https://i.ytimg.com/vi/3V2oSZ0Rk-8/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=3V2oSZ0Rk-8",
+   "tags": [
+    "upper",
+    "no-jumping",
+    "low impact"
+   ]
+  },
+  {
+   "id": "home-madfit-upper-10",
+   "title": "10 minute upper body",
+   "kind": "home",
+   "minutes": 10,
+   "level": "easy",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "warm-up",
+    "shoulder presses",
+    "rows",
+    "bicep curls",
+    "triceps work",
+    "stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=alvaQZjxY_Y",
+   "channel": "MadFit",
+   "image": "https://i.ytimg.com/vi/alvaQZjxY_Y/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=alvaQZjxY_Y",
+   "tags": [
+    "upper",
+    "short"
+   ]
+  },
+  {
+   "id": "yoga-beginner-20",
+   "title": "Beginner yoga 20",
+   "kind": "yoga",
+   "minutes": 20,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "mobility"
+   ],
+   "steps": [
+    "easy start with breath and cat cow",
+    "gentle standing and floor poses",
+    "slow transitions between poses",
+    "finish lying down to rest"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=vNyJuQuuMC8",
+   "channel": "Yoga With Adriene",
+   "image": "https://i.ytimg.com/vi/vNyJuQuuMC8/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=vNyJuQuuMC8",
+   "tags": [
+    "beginner",
+    "mum"
+   ]
+  },
+  {
+   "id": "yoga-hips-flow",
+   "title": "Hips flow",
+   "kind": "yoga",
+   "minutes": 23,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "glutes",
+    "mobility"
+   ],
+   "steps": [
+    "warm up the spine",
+    "low lunges to open hips",
+    "figure four and pigeon style holds",
+    "rest and breathe to finish"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=zwoVcrdmLOE",
+   "channel": "Yoga With Adriene",
+   "image": "https://i.ytimg.com/vi/zwoVcrdmLOE/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=zwoVcrdmLOE",
+   "tags": [
+    "hips",
+    "runners",
+    "mum"
+   ]
+  },
+  {
+   "id": "yoga-vinyasa-20",
+   "title": "Full body vinyasa",
+   "kind": "yoga",
+   "minutes": 21,
+   "level": "medium",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "mobility"
+   ],
+   "steps": [
+    "sun salutation warm up",
+    "flowing lunges and downward dog",
+    "standing balance",
+    "cool down stretches"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=Xtc57FydKSM",
+   "channel": "Yoga with Kassandra",
+   "image": "https://i.ytimg.com/vi/Xtc57FydKSM/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=Xtc57FydKSM",
+   "tags": [
+    "mum"
+   ]
+  },
+  {
+   "id": "yoga-intermediate-flow",
+   "title": "Medium yoga flow",
+   "kind": "yoga",
+   "minutes": 25,
+   "level": "medium",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "core"
+   ],
+   "steps": [
+    "steady warm up",
+    "longer holds in warrior poses",
+    "hip openers",
+    "final rest"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=2vuertFraQI",
+   "channel": "Yoga with Kassandra",
+   "image": "https://i.ytimg.com/vi/2vuertFraQI/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=2vuertFraQI",
+   "tags": [
+    "mum"
+   ]
+  },
+  {
+   "id": "yoga-feel-good-20",
+   "title": "Feel good yoga",
+   "kind": "yoga",
+   "minutes": 20,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "mobility"
+   ],
+   "steps": [
+    "gentle warm up",
+    "easy flow with long breaths",
+    "hips and shoulders",
+    "relaxing end pose"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=chuR6NHXviU",
+   "channel": "Yoga With Bird",
+   "image": "https://i.ytimg.com/vi/chuR6NHXviU/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=chuR6NHXviU",
+   "tags": [
+    "beginner",
+    "mum"
+   ]
+  },
+  {
+   "id": "yoga-boho-20",
+   "title": "Strong yoga flow",
+   "kind": "yoga",
+   "minutes": 20,
+   "level": "medium",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "core"
+   ],
+   "steps": [
+    "warm up the body",
+    "flow with lunges and planks",
+    "leg and core holds",
+    "stretch out to finish"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=nrjlY0hH-To",
+   "channel": "Boho Beautiful Yoga",
+   "image": "https://i.ytimg.com/vi/nrjlY0hH-To/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=nrjlY0hH-To",
+   "tags": [
+    "mum"
+   ]
+  },
+  {
+   "id": "yoga-boho-morning",
+   "title": "Morning yoga 20",
+   "kind": "yoga",
+   "minutes": 20,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "mobility"
+   ],
+   "steps": [
+    "wake up the spine",
+    "slow sun salutations",
+    "standing stretches",
+    "calm breathing close"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=ZuMSpGClQ7s",
+   "channel": "Boho Beautiful Yoga",
+   "image": "https://i.ytimg.com/vi/ZuMSpGClQ7s/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=ZuMSpGClQ7s",
+   "tags": [
+    "morning",
+    "beginner"
+   ]
+  },
+  {
+   "id": "yoga-tim-morning-30",
+   "title": "30 minute morning flow",
+   "kind": "yoga",
+   "minutes": 30,
+   "level": "medium",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "mobility"
+   ],
+   "steps": [
+    "gentle start on the floor",
+    "sun salutation rounds",
+    "standing poses",
+    "wind down stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=mehDrEYaWvg",
+   "channel": "Yoga With Tim",
+   "image": "https://i.ytimg.com/vi/mehDrEYaWvg/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=mehDrEYaWvg",
+   "tags": [
+    "morning",
+    "mum"
+   ]
+  },
+  {
+   "id": "yoga-tim-full-body",
+   "title": "Full body yoga",
+   "kind": "yoga",
+   "minutes": 25,
+   "level": "medium",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "core"
+   ],
+   "steps": [
+    "warm up",
+    "flowing sequence for legs and core",
+    "balance poses",
+    "relaxing stretches"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=eV56wJpNcX0",
+   "channel": "Yoga With Tim",
+   "image": "https://i.ytimg.com/vi/eV56wJpNcX0/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=eV56wJpNcX0",
+   "tags": [
+    "mum"
+   ]
+  },
+  {
+   "id": "yoga-bf-20",
+   "title": "Calm yoga flow",
+   "kind": "yoga",
+   "minutes": 20,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "mobility"
+   ],
+   "steps": [
+    "slow breath to settle in",
+    "gentle flowing poses",
+    "hip and back stretches",
+    "rest at the end"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=SducGNIrdTE",
+   "channel": "Breathe and Flow",
+   "image": "https://i.ytimg.com/vi/SducGNIrdTE/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=SducGNIrdTE",
+   "tags": [
+    "beginner",
+    "mum"
+   ]
+  },
+  {
+   "id": "yoga-bf-strong-30",
+   "title": "30 minute strength flow",
+   "kind": "yoga",
+   "minutes": 34,
+   "level": "medium",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "legs"
+   ],
+   "steps": [
+    "warm up",
+    "strong standing poses",
+    "core and balance work",
+    "cool down"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=NTqVG9Kt070",
+   "channel": "Breathe and Flow",
+   "image": "https://i.ytimg.com/vi/NTqVG9Kt070/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=NTqVG9Kt070",
+   "tags": [
+    "mum"
+   ]
+  },
+  {
+   "id": "yoga-boho-15",
+   "title": "Quick yoga flow",
+   "kind": "yoga",
+   "minutes": 15,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "mobility"
+   ],
+   "steps": [
+    "quick warm up",
+    "flowing poses for legs and arms",
+    "stretch out",
+    "short rest"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=Vw6GEAc-YqU",
+   "channel": "Boho Beautiful Yoga",
+   "image": "https://i.ytimg.com/vi/Vw6GEAc-YqU/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=Vw6GEAc-YqU",
+   "tags": [
+    "beginner",
+    "short"
+   ]
+  },
+  {
+   "id": "yoga-runners-yoga",
+   "title": "Runners yoga",
+   "kind": "yoga",
+   "minutes": 30,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "legs",
+    "glutes",
+    "mobility"
+   ],
+   "steps": [
+    "warm up the spine",
+    "hip flexor and hamstring stretches",
+    "pigeon style hip opener",
+    "calm finish"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=0hTllAb4XGg",
+   "channel": "Yoga With Adriene",
+   "image": "https://i.ytimg.com/vi/0hTllAb4XGg/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=0hTllAb4XGg",
+   "tags": [
+    "runners",
+    "recovery"
+   ]
+  },
+  {
+   "id": "yoga-post-run-yoga",
+   "title": "Post-run yoga 7",
+   "kind": "yoga",
+   "minutes": 8,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "legs",
+    "mobility"
+   ],
+   "steps": [
+    "easy standing fold",
+    "low lunge for hips",
+    "hamstring stretch",
+    "short rest"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=vhLbp8ibmEE",
+   "channel": "Yoga With Adriene",
+   "image": "https://i.ytimg.com/vi/vhLbp8ibmEE/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=vhLbp8ibmEE",
+   "tags": [
+    "runners",
+    "post-run",
+    "short"
+   ]
+  },
+  {
+   "id": "stretch-post-run-recovery",
+   "title": "Post-run recovery",
+   "kind": "stretch",
+   "minutes": 11,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "legs",
+    "mobility"
+   ],
+   "steps": [
+    "calf and hamstring stretches",
+    "quad and hip flexor stretch",
+    "glute stretch",
+    "finish with easy mobility moves"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=zbayPYgUWUw",
+   "channel": "The Running Channel",
+   "image": "https://i.ytimg.com/vi/zbayPYgUWUw/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=zbayPYgUWUw",
+   "tags": [
+    "runners",
+    "post-run"
+   ]
+  },
+  {
+   "id": "stretch-cool-down",
+   "title": "Run cool down",
+   "kind": "stretch",
+   "minutes": 10,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "legs"
+   ],
+   "steps": [
+    "walk to bring heart rate down",
+    "calf and shin stretch",
+    "quads and hamstrings",
+    "hips and glutes"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=dVwzwkSOuhs",
+   "channel": "The Running Channel",
+   "image": "https://i.ytimg.com/vi/dVwzwkSOuhs/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=dVwzwkSOuhs",
+   "tags": [
+    "runners",
+    "post-run"
+   ]
+  },
+  {
+   "id": "stretch-pre-run-warmup",
+   "title": "Pre-run warm up",
+   "kind": "stretch",
+   "minutes": 5,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "legs",
+    "mobility"
+   ],
+   "steps": [
+    "leg swings",
+    "hip circles",
+    "walking lunges",
+    "ankle and calf prep"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=DsqS-yuthWk",
+   "channel": "Global Triathlon Network",
+   "image": "https://i.ytimg.com/vi/DsqS-yuthWk/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=DsqS-yuthWk",
+   "tags": [
+    "runners",
+    "pre-run",
+    "short"
+   ]
+  },
+  {
+   "id": "stretch-post-run-stretch",
+   "title": "Post-run stretch",
+   "kind": "stretch",
+   "minutes": 17,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "legs",
+    "glutes"
+   ],
+   "steps": [
+    "calves",
+    "hamstrings",
+    "quads and hip flexors",
+    "glutes and lower back"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=RX8o7M2gyM0",
+   "channel": "Global Triathlon Network",
+   "image": "https://i.ytimg.com/vi/RX8o7M2gyM0/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=RX8o7M2gyM0",
+   "tags": [
+    "runners",
+    "post-run"
+   ]
+  },
+  {
+   "id": "stretch-runner-flex-15",
+   "title": "Runner flexibility",
+   "kind": "stretch",
+   "minutes": 15,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "legs",
+    "glutes",
+    "mobility"
+   ],
+   "steps": [
+    "hip flexor stretch",
+    "hamstring stretch",
+    "deep squat hold",
+    "glute and calf work"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=d4ZJXhCmORA",
+   "channel": "Tom Merrick",
+   "image": "https://i.ytimg.com/vi/d4ZJXhCmORA/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=d4ZJXhCmORA",
+   "tags": [
+    "runners",
+    "hips"
+   ]
+  },
+  {
+   "id": "stretch-foam-roll-runners",
+   "title": "Foam roll for runners",
+   "kind": "stretch",
+   "minutes": 10,
+   "level": "easy",
+   "equipment": [
+    "foam roller"
+   ],
+   "focus": [
+    "legs",
+    "glutes"
+   ],
+   "steps": [
+    "roll calves",
+    "roll hamstrings and quads",
+    "roll glutes",
+    "roll outer thigh gently"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=BoGzAZ_vOyA",
+   "channel": "Tom Peto Training",
+   "image": "https://i.ytimg.com/vi/BoGzAZ_vOyA/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=BoGzAZ_vOyA",
+   "tags": [
+    "runners",
+    "foam roller",
+    "recovery"
+   ]
+  },
+  {
+   "id": "stretch-it-band-roll",
+   "title": "IT band foam roll",
+   "kind": "stretch",
+   "minutes": 8,
+   "level": "easy",
+   "equipment": [
+    "foam roller"
+   ],
+   "focus": [
+    "legs"
+   ],
+   "steps": [
+    "side lying set up",
+    "roll the outer thigh slowly",
+    "pause on tender spots",
+    "stretch the hip after"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=Xl_L0o5N0bw",
+   "channel": "Tone and Tighten",
+   "image": "https://i.ytimg.com/vi/Xl_L0o5N0bw/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=Xl_L0o5N0bw",
+   "tags": [
+    "runners",
+    "foam roller",
+    "knee"
+   ]
+  },
+  {
+   "id": "stretch-tim-pre-run",
+   "title": "Quick run warm up",
+   "kind": "stretch",
+   "minutes": 7,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "legs",
+    "mobility"
+   ],
+   "steps": [
+    "gentle leg swings",
+    "hip openers",
+    "lunge with a twist",
+    "bounces to get ready"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=3WUtJxLv-wI",
+   "channel": "Yoga With Tim",
+   "image": "https://i.ytimg.com/vi/3WUtJxLv-wI/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=3WUtJxLv-wI",
+   "tags": [
+    "runners",
+    "pre-run",
+    "short"
+   ]
+  },
+  {
+   "id": "yoga-recovery-day",
+   "title": "Recovery day yoga",
+   "kind": "yoga",
+   "minutes": 12,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "legs",
+    "mobility"
+   ],
+   "steps": [
+    "easy seated start",
+    "hamstring and hip stretches",
+    "gentle twists",
+    "rest to finish"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=KrUnq66qn_k",
+   "channel": "Yoga With Adriene",
+   "image": "https://i.ytimg.com/vi/KrUnq66qn_k/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=KrUnq66qn_k",
+   "tags": [
+    "runners",
+    "recovery"
+   ]
+  },
+  {
+   "id": "stretch-rest-day-stretch",
+   "title": "Rest day stretch",
+   "kind": "stretch",
+   "minutes": 15,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "legs",
+    "mobility"
+   ],
+   "steps": [
+    "hips",
+    "hamstrings",
+    "calves and feet",
+    "upper back"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=wuWW5j54qEk",
+   "channel": "Run Better with Ash",
+   "image": "https://i.ytimg.com/vi/wuWW5j54qEk/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=wuWW5j54qEk",
+   "tags": [
+    "runners",
+    "recovery"
+   ]
+  },
+  {
+   "id": "stretch-madfit-10",
+   "title": "10 minute daily stretch",
+   "kind": "stretch",
+   "minutes": 11,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "mobility"
+   ],
+   "steps": [
+    "neck and shoulders",
+    "back and chest",
+    "hips and hamstrings",
+    "calves"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=yLDAHd_C7G0",
+   "channel": "MadFit",
+   "image": "https://i.ytimg.com/vi/yLDAHd_C7G0/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=yLDAHd_C7G0",
+   "tags": [
+    "beginner",
+    "short"
+   ]
+  },
+  {
+   "id": "stretch-madfit-7",
+   "title": "Seven key stretches",
+   "kind": "stretch",
+   "minutes": 13,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "mobility"
+   ],
+   "steps": [
+    "chest opener",
+    "hip flexor stretch",
+    "hamstring stretch",
+    "spine twist"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=RKYhcPV2dbA",
+   "channel": "MadFit",
+   "image": "https://i.ytimg.com/vi/RKYhcPV2dbA/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=RKYhcPV2dbA",
+   "tags": [
+    "beginner"
+   ]
+  },
+  {
+   "id": "stretch-hip-mobility-12",
+   "title": "Hip mobility 12",
+   "kind": "stretch",
+   "minutes": 14,
+   "level": "medium",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "glutes",
+    "mobility"
+   ],
+   "steps": [
+    "hip circles",
+    "deep squat holds",
+    "90 90 switches",
+    "hip flexor stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=jj2AAH6jbHk",
+   "channel": "Tom Merrick",
+   "image": "https://i.ytimg.com/vi/jj2AAH6jbHk/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=jj2AAH6jbHk",
+   "tags": [
+    "hips",
+    "runners"
+   ]
+  },
+  {
+   "id": "stretch-full-mobility-15",
+   "title": "Full body mobility",
+   "kind": "stretch",
+   "minutes": 15,
+   "level": "medium",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "mobility"
+   ],
+   "steps": [
+    "neck and shoulders",
+    "spine rotations",
+    "hips",
+    "legs and ankles"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=R3WDe7byUXo",
+   "channel": "Tom Merrick",
+   "image": "https://i.ytimg.com/vi/R3WDe7byUXo/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=R3WDe7byUXo",
+   "tags": []
+  },
+  {
+   "id": "stretch-desk-neck",
+   "title": "Desk neck relief",
+   "kind": "stretch",
+   "minutes": 7,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "upper",
+    "mobility"
+   ],
+   "steps": [
+    "chin tucks",
+    "neck side stretch",
+    "shoulder rolls",
+    "upper back stretch"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=FRNtLrMf-1A",
+   "channel": "Michelle Kenway",
+   "image": "https://i.ytimg.com/vi/FRNtLrMf-1A/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=FRNtLrMf-1A",
+   "tags": [
+    "desk",
+    "neck",
+    "short"
+   ]
+  },
+  {
+   "id": "stretch-neck-shoulder-10",
+   "title": "Neck and shoulders",
+   "kind": "stretch",
+   "minutes": 10,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "neck stretches",
+    "shoulder openers",
+    "upper back release",
+    "relaxing finish"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=s-7lyvblFNI",
+   "channel": "Mady Morrison",
+   "image": "https://i.ytimg.com/vi/s-7lyvblFNI/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=s-7lyvblFNI",
+   "tags": [
+    "desk",
+    "neck"
+   ]
+  },
+  {
+   "id": "yoga-lower-back",
+   "title": "Lower back yoga",
+   "kind": "yoga",
+   "minutes": 16,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "core",
+    "mobility"
+   ],
+   "steps": [
+    "pelvic tilts",
+    "knees to chest",
+    "gentle twists",
+    "child pose"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=XeXz8fIZDCE",
+   "channel": "Yoga With Adriene",
+   "image": "https://i.ytimg.com/vi/XeXz8fIZDCE/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=XeXz8fIZDCE",
+   "tags": [
+    "back",
+    "beginner"
+   ]
+  },
+  {
+   "id": "stretch-bird-morning-10",
+   "title": "Morning stretch 10",
+   "kind": "stretch",
+   "minutes": 11,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "mobility"
+   ],
+   "steps": [
+    "cat cow",
+    "low lunge",
+    "forward fold",
+    "gentle twist"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=nNixBuJWzC8",
+   "channel": "Yoga With Bird",
+   "image": "https://i.ytimg.com/vi/nNixBuJWzC8/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=nNixBuJWzC8",
+   "tags": [
+    "morning",
+    "beginner",
+    "short"
+   ]
+  },
+  {
+   "id": "yoga-bedtime-10",
+   "title": "Bedtime yoga 10",
+   "kind": "yoga",
+   "minutes": 13,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "mobility"
+   ],
+   "steps": [
+    "slow breathing",
+    "gentle floor stretches",
+    "hip release",
+    "lying rest"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=CLDHeV9OI5U",
+   "channel": "Yoga With Adriene",
+   "image": "https://i.ytimg.com/vi/CLDHeV9OI5U/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=CLDHeV9OI5U",
+   "tags": [
+    "bedtime",
+    "beginner"
+   ]
+  },
+  {
+   "id": "yoga-bedtime-20",
+   "title": "Bedtime yoga 20",
+   "kind": "yoga",
+   "minutes": 19,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "mobility"
+   ],
+   "steps": [
+    "settle in with breath",
+    "soft stretches",
+    "hip and back release",
+    "long final rest"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=v7SN-d4qXx0",
+   "channel": "Yoga With Adriene",
+   "image": "https://i.ytimg.com/vi/v7SN-d4qXx0/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=v7SN-d4qXx0",
+   "tags": [
+    "bedtime"
+   ]
+  },
+  {
+   "id": "stretch-bedtime-stretch",
+   "title": "Bedtime stretch",
+   "kind": "stretch",
+   "minutes": 14,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "mobility"
+   ],
+   "steps": [
+    "slow neck and shoulder stretch",
+    "hips",
+    "hamstrings",
+    "rest"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=RI5gOBeTqyE",
+   "channel": "Breathe and Flow",
+   "image": "https://i.ytimg.com/vi/RI5gOBeTqyE/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=RI5gOBeTqyE",
+   "tags": [
+    "bedtime"
+   ]
+  },
+  {
+   "id": "yoga-yin-nervous",
+   "title": "Yin yoga unwind",
+   "kind": "yoga",
+   "minutes": 29,
+   "level": "easy",
+   "equipment": [
+    "mat",
+    "yoga block"
+   ],
+   "focus": [
+    "mobility"
+   ],
+   "steps": [
+    "long floor holds",
+    "hip and back release",
+    "quiet breathing",
+    "rest"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=sVqH6qPDdh0",
+   "channel": "Yoga with Kassandra",
+   "image": "https://i.ytimg.com/vi/sVqH6qPDdh0/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=sVqH6qPDdh0",
+   "tags": [
+    "bedtime",
+    "yin"
+   ]
+  },
+  {
+   "id": "yoga-yin-sleep",
+   "title": "Yin for sleep",
+   "kind": "yoga",
+   "minutes": 23,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "mobility"
+   ],
+   "steps": [
+    "slow yin poses",
+    "long holds with breath",
+    "hip and hamstring release",
+    "rest"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=nnBK8Zm6jM4",
+   "channel": "Travis Eliot",
+   "image": "https://i.ytimg.com/vi/nnBK8Zm6jM4/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=nnBK8Zm6jM4",
+   "tags": [
+    "bedtime",
+    "yin"
+   ]
+  },
+  {
+   "id": "yoga-kids-pigs",
+   "title": "Kids yoga pigs",
+   "kind": "yoga",
+   "minutes": 20,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "story led poses",
+    "animal moves",
+    "balancing",
+    "calm ending"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=XhRS8GxKoD8",
+   "channel": "Cosmic Kids Yoga",
+   "image": "https://i.ytimg.com/vi/XhRS8GxKoD8/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=XhRS8GxKoD8",
+   "tags": [
+    "kids",
+    "toddler"
+   ]
+  },
+  {
+   "id": "yoga-kids-penguin",
+   "title": "Kids yoga penguin",
+   "kind": "yoga",
+   "minutes": 12,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "story led poses",
+    "animal moves",
+    "stretches",
+    "calm ending"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=jSZvMHlw9vs",
+   "channel": "Cosmic Kids Yoga",
+   "image": "https://i.ytimg.com/vi/jSZvMHlw9vs/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=jSZvMHlw9vs",
+   "tags": [
+    "kids"
+   ]
+  },
+  {
+   "id": "yoga-kids-minecraft",
+   "title": "Kids yoga Minecraft",
+   "kind": "yoga",
+   "minutes": 20,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "story led poses",
+    "adventure moves",
+    "balance poses",
+    "calm ending"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=02E1468SdHg",
+   "channel": "Cosmic Kids Yoga",
+   "image": "https://i.ytimg.com/vi/02E1468SdHg/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=02E1468SdHg",
+   "tags": [
+    "kids"
+   ]
+  },
+  {
+   "id": "yoga-morning-5",
+   "title": "Morning yoga 5",
+   "kind": "yoga",
+   "minutes": 6,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "full",
+    "mobility"
+   ],
+   "steps": [
+    "wake up breath",
+    "cat cow",
+    "standing stretch",
+    "fold"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=4C-gxOE0j7s",
+   "channel": "Yoga With Adriene",
+   "image": "https://i.ytimg.com/vi/4C-gxOE0j7s/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=4C-gxOE0j7s",
+   "tags": [
+    "morning",
+    "short"
+   ]
+  },
+  {
+   "id": "yoga-nervous-reset",
+   "title": "Breathing reset",
+   "kind": "yoga",
+   "minutes": 10,
+   "level": "easy",
+   "equipment": [
+    "mat"
+   ],
+   "focus": [
+    "mobility"
+   ],
+   "steps": [
+    "slow breathing",
+    "gentle shoulder and neck moves",
+    "seated stretch",
+    "quiet rest"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=R0__e0QTtQw",
+   "channel": "Yoga With Adriene",
+   "image": "https://i.ytimg.com/vi/R0__e0QTtQw/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=R0__e0QTtQw",
+   "tags": [
+    "breathing",
+    "calm"
+   ]
+  },
+  {
+   "id": "gym-full-body-a",
+   "title": "Full body A",
+   "kind": "gym",
+   "minutes": 45,
+   "level": "easy",
+   "equipment": [
+    "dumbbells",
+    "cable"
+   ],
+   "focus": [
+    "full",
+    "legs",
+    "upper"
+   ],
+   "steps": [
+    "Goblet squat 3 x 10",
+    "Dumbbell bench press 3 x 10",
+    "Seated cable row 3 x 10",
+    "Dumbbell Romanian deadlift 3 x 10",
+    "Plank 3 x 30 s"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=DTUPgXC9Qsk",
+   "channel": "Mind Pump Show",
+   "image": "https://i.ytimg.com/vi/DTUPgXC9Qsk/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=DTUPgXC9Qsk",
+   "tags": [
+    "beginner",
+    "full body"
+   ]
+  },
+  {
+   "id": "gym-full-body-b",
+   "title": "Full body 3 x 5",
+   "kind": "gym",
+   "minutes": 45,
+   "level": "easy",
+   "equipment": [
+    "barbell"
+   ],
+   "focus": [
+    "full",
+    "legs",
+    "upper"
+   ],
+   "steps": [
+    "Back squat 3 x 5",
+    "Bench press 3 x 5",
+    "Barbell row 3 x 5",
+    "Overhead press 2 x 8",
+    "Plank 3 x 30 s"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=Yw3s1JTExkU",
+   "channel": "Alan Thrall (Untamed Strength)",
+   "image": "https://i.ytimg.com/vi/Yw3s1JTExkU/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=Yw3s1JTExkU",
+   "tags": [
+    "beginner",
+    "strength",
+    "full body"
+   ]
+  },
+  {
+   "id": "gym-full-body-c",
+   "title": "Full body C",
+   "kind": "gym",
+   "minutes": 50,
+   "level": "medium",
+   "equipment": [
+    "barbell"
+   ],
+   "focus": [
+    "full",
+    "legs",
+    "upper"
+   ],
+   "steps": [
+    "Back squat 3 x 8",
+    "Bench press 3 x 8",
+    "Bent-over row 3 x 10",
+    "Overhead press 3 x 8",
+    "Plank 3 x 30 s"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=8Kls95w2jFA",
+   "channel": "Squat University",
+   "image": "https://i.ytimg.com/vi/8Kls95w2jFA/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=8Kls95w2jFA",
+   "tags": [
+    "full body",
+    "squat"
+   ]
+  },
+  {
+   "id": "gym-full-body-d",
+   "title": "Full body D",
+   "kind": "gym",
+   "minutes": 55,
+   "level": "medium",
+   "equipment": [
+    "barbell",
+    "dumbbells"
+   ],
+   "focus": [
+    "full",
+    "core"
+   ],
+   "steps": [
+    "Back squat 4 x 6",
+    "Incline dumbbell press 3 x 10",
+    "Chest-supported row 3 x 10",
+    "Romanian deadlift 3 x 8",
+    "Hanging knee raise 3 x 10"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=bEv6CCg2BC8",
+   "channel": "Jeff Nippard",
+   "image": "https://i.ytimg.com/vi/bEv6CCg2BC8/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=bEv6CCg2BC8",
+   "tags": [
+    "full body",
+    "squat"
+   ]
+  },
+  {
+   "id": "gym-full-body-deadlift",
+   "title": "Deadlift full body",
+   "kind": "gym",
+   "minutes": 50,
+   "level": "medium",
+   "equipment": [
+    "barbell",
+    "machines"
+   ],
+   "focus": [
+    "full",
+    "legs"
+   ],
+   "steps": [
+    "Deadlift 3 x 5",
+    "Overhead press 3 x 8",
+    "Lat pulldown 3 x 10",
+    "Split squat 3 x 8 each leg",
+    "Farmer carry 3 x 30 m"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=VL5Ab0T07e4",
+   "channel": "Jeff Nippard",
+   "image": "https://i.ytimg.com/vi/VL5Ab0T07e4/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=VL5Ab0T07e4",
+   "tags": [
+    "full body",
+    "deadlift"
+   ]
+  },
+  {
+   "id": "gym-full-body-bench",
+   "title": "Full body bench focus",
+   "kind": "gym",
+   "minutes": 50,
+   "level": "medium",
+   "equipment": [
+    "barbell",
+    "dumbbells"
+   ],
+   "focus": [
+    "full",
+    "upper"
+   ],
+   "steps": [
+    "Bench press 4 x 6",
+    "Goblet squat 3 x 10",
+    "Assisted pull-up 3 x 8",
+    "Dumbbell Romanian deadlift 3 x 10",
+    "Side plank 3 x 20 s each side"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=ptpmRrzRtWQ",
+   "channel": "Jeff Nippard",
+   "image": "https://i.ytimg.com/vi/ptpmRrzRtWQ/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=ptpmRrzRtWQ",
+   "tags": [
+    "full body",
+    "bench"
+   ]
+  },
+  {
+   "id": "gym-full-body-dumbbell",
+   "title": "Full body dumbbells",
+   "kind": "gym",
+   "minutes": 30,
+   "level": "medium",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "full",
+    "core"
+   ],
+   "steps": [
+    "Goblet squat 3 x 12",
+    "Dumbbell floor press 3 x 12",
+    "One-arm dumbbell row 3 x 10 each side",
+    "Dumbbell Romanian deadlift 3 x 12",
+    "Plank 2 x 45 s"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "full body",
+    "dumbbell"
+   ]
+  },
+  {
+   "id": "gym-full-body-heavy",
+   "title": "Heavy full body",
+   "kind": "gym",
+   "minutes": 60,
+   "level": "hard",
+   "equipment": [
+    "barbell"
+   ],
+   "focus": [
+    "full",
+    "legs",
+    "upper"
+   ],
+   "steps": [
+    "Back squat 5 x 5",
+    "Bench press 5 x 5",
+    "Barbell row 5 x 5",
+    "Overhead press 3 x 6",
+    "Hanging leg raise 3 x 10"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=x7m1JW7mg6Q",
+   "channel": "Alan Thrall (Untamed Strength)",
+   "image": "https://i.ytimg.com/vi/x7m1JW7mg6Q/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=x7m1JW7mg6Q",
+   "tags": [
+    "full body",
+    "strength"
+   ]
+  },
+  {
+   "id": "gym-upper-a",
+   "title": "Upper body A",
+   "kind": "gym",
+   "minutes": 50,
+   "level": "medium",
+   "equipment": [
+    "barbell",
+    "machines",
+    "dumbbells",
+    "cable"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "Bench press 3 x 8",
+    "Seated cable row 3 x 10",
+    "Dumbbell shoulder press 3 x 10",
+    "Lat pulldown 3 x 10",
+    "Biceps curl 2 x 12",
+    "Triceps pressdown 2 x 12"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=3IQVNjWH60A",
+   "channel": "Jeff Nippard",
+   "image": "https://i.ytimg.com/vi/3IQVNjWH60A/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=3IQVNjWH60A",
+   "tags": [
+    "upper"
+   ]
+  },
+  {
+   "id": "gym-upper-b",
+   "title": "Upper body B",
+   "kind": "gym",
+   "minutes": 50,
+   "level": "medium",
+   "equipment": [
+    "dumbbells",
+    "cable"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "Incline dumbbell press 3 x 10",
+    "Chest-supported row 3 x 10",
+    "Lateral raise 3 x 15",
+    "Assisted pull-up 3 x 8",
+    "Cable curl 2 x 12",
+    "Overhead triceps extension 2 x 12"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=acp77RhVzMM",
+   "channel": "Jeremy Ethier",
+   "image": "https://i.ytimg.com/vi/acp77RhVzMM/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=acp77RhVzMM",
+   "tags": [
+    "upper"
+   ]
+  },
+  {
+   "id": "gym-upper-back",
+   "title": "Upper back focus",
+   "kind": "gym",
+   "minutes": 45,
+   "level": "medium",
+   "equipment": [
+    "cable",
+    "dumbbells",
+    "machines"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "Lat pulldown 3 x 10",
+    "Seated cable row 3 x 10",
+    "One-arm dumbbell row 3 x 10 each side",
+    "Face pull 3 x 15",
+    "Rear delt fly 3 x 15",
+    "Hammer curl 2 x 12"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=8LJ3Q3Fsrzs",
+   "channel": "Jeremy Ethier",
+   "image": "https://i.ytimg.com/vi/8LJ3Q3Fsrzs/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=8LJ3Q3Fsrzs",
+   "tags": [
+    "upper",
+    "pull"
+   ]
+  },
+  {
+   "id": "gym-upper-strength",
+   "title": "Upper strength",
+   "kind": "gym",
+   "minutes": 55,
+   "level": "hard",
+   "equipment": [
+    "barbell"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "Overhead press 4 x 5",
+    "Pull-up 4 x 6",
+    "Bench press 4 x 5",
+    "Barbell row 4 x 6",
+    "Dip 3 x 8"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "upper",
+    "strength"
+   ]
+  },
+  {
+   "id": "gym-upper-light",
+   "title": "Upper light",
+   "kind": "gym",
+   "minutes": 35,
+   "level": "easy",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "Dumbbell bench press 3 x 10",
+    "One-arm dumbbell row 3 x 10 each side",
+    "Dumbbell shoulder press 2 x 10",
+    "Lateral raise 2 x 12",
+    "Biceps curl 2 x 12"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "upper",
+    "beginner"
+   ]
+  },
+  {
+   "id": "gym-upper-cable",
+   "title": "Upper cable session",
+   "kind": "gym",
+   "minutes": 45,
+   "level": "medium",
+   "equipment": [
+    "cable"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "Cable chest press 3 x 12",
+    "Cable row 3 x 12",
+    "Cable lateral raise 3 x 15",
+    "Cable fly 2 x 15",
+    "Cable curl 2 x 12",
+    "Triceps pressdown 2 x 12"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "upper",
+    "cable"
+   ]
+  },
+  {
+   "id": "gym-lower-a",
+   "title": "Lower body A",
+   "kind": "gym",
+   "minutes": 50,
+   "level": "medium",
+   "equipment": [
+    "barbell",
+    "machines"
+   ],
+   "focus": [
+    "legs",
+    "glutes"
+   ],
+   "steps": [
+    "Back squat 3 x 8",
+    "Romanian deadlift 3 x 10",
+    "Leg press 3 x 12",
+    "Lying leg curl 3 x 12",
+    "Standing calf raise 3 x 15"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=-AWLDxutS08",
+   "channel": "Jeremy Ethier",
+   "image": "https://i.ytimg.com/vi/-AWLDxutS08/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=-AWLDxutS08",
+   "tags": [
+    "lower",
+    "legs"
+   ]
+  },
+  {
+   "id": "gym-lower-posterior",
+   "title": "Lower posterior chain",
+   "kind": "gym",
+   "minutes": 50,
+   "level": "medium",
+   "equipment": [
+    "barbell",
+    "machines"
+   ],
+   "focus": [
+    "glutes",
+    "legs"
+   ],
+   "steps": [
+    "Romanian deadlift 4 x 8",
+    "Hip thrust 3 x 10",
+    "Seated leg curl 3 x 12",
+    "Back extension 3 x 12",
+    "Walking lunge 2 x 10 each leg"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=GgW5EtBrCuE",
+   "channel": "Jeff Nippard",
+   "image": "https://i.ytimg.com/vi/GgW5EtBrCuE/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=GgW5EtBrCuE",
+   "tags": [
+    "lower",
+    "glutes"
+   ]
+  },
+  {
+   "id": "gym-lower-c",
+   "title": "Lower body C",
+   "kind": "gym",
+   "minutes": 55,
+   "level": "medium",
+   "equipment": [
+    "barbell",
+    "machines",
+    "dumbbells"
+   ],
+   "focus": [
+    "legs",
+    "glutes"
+   ],
+   "steps": [
+    "Back squat 4 x 6",
+    "Romanian deadlift 3 x 8",
+    "Walking lunge 3 x 10 each leg",
+    "Leg extension 3 x 12",
+    "Lying leg curl 3 x 12",
+    "Calf raise 3 x 15"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=_kLBi8tF6Kk",
+   "channel": "Jeff Nippard",
+   "image": "https://i.ytimg.com/vi/_kLBi8tF6Kk/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=_kLBi8tF6Kk",
+   "tags": [
+    "lower",
+    "legs"
+   ]
+  },
+  {
+   "id": "gym-lower-dumbbell",
+   "title": "Dumbbell legs",
+   "kind": "gym",
+   "minutes": 40,
+   "level": "easy",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "legs",
+    "glutes"
+   ],
+   "steps": [
+    "Goblet squat 4 x 10",
+    "Dumbbell Romanian deadlift 3 x 10",
+    "Reverse lunge 3 x 8 each leg",
+    "Glute bridge 3 x 12",
+    "Calf raise 3 x 15"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "lower",
+    "dumbbell"
+   ]
+  },
+  {
+   "id": "gym-lower-squat-rdl",
+   "title": "Squat and RDL",
+   "kind": "gym",
+   "minutes": 30,
+   "level": "medium",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "legs",
+    "glutes"
+   ],
+   "steps": [
+    "Dumbbell squat 4 x 10",
+    "Dumbbell Romanian deadlift 4 x 10",
+    "Split squat 3 x 8 each leg",
+    "Glute bridge 3 x 15",
+    "Calf raise 2 x 15"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=ZZI__bqlBkQ",
+   "channel": "Caroline Girvan",
+   "image": "https://i.ytimg.com/vi/ZZI__bqlBkQ/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=ZZI__bqlBkQ",
+   "tags": [
+    "lower",
+    "dumbbell"
+   ]
+  },
+  {
+   "id": "gym-lower-glute",
+   "title": "Glute builder",
+   "kind": "gym",
+   "minutes": 35,
+   "level": "easy",
+   "equipment": [
+    "barbell",
+    "dumbbells",
+    "machines"
+   ],
+   "focus": [
+    "glutes"
+   ],
+   "steps": [
+    "Hip thrust 4 x 10",
+    "Dumbbell sumo squat 3 x 12",
+    "Step-up 3 x 10 each leg",
+    "Hip abduction machine 3 x 15",
+    "Glute bridge hold 2 x 30 s"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=8W7U_XT_Pa0",
+   "channel": "Caroline Girvan",
+   "image": "https://i.ytimg.com/vi/8W7U_XT_Pa0/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=8W7U_XT_Pa0",
+   "tags": [
+    "lower",
+    "glutes"
+   ]
+  },
+  {
+   "id": "gym-push-a",
+   "title": "Push day A",
+   "kind": "gym",
+   "minutes": 50,
+   "level": "medium",
+   "equipment": [
+    "barbell",
+    "dumbbells",
+    "cable"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "Incline bench press 3 x 8",
+    "Standing dumbbell press 3 x 10",
+    "Flat dumbbell press 3 x 10",
+    "Lateral raise 3 x 15",
+    "Cable fly 2 x 15",
+    "Overhead triceps extension 3 x 12"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=FWDXsqHo14A",
+   "channel": "Jeremy Ethier",
+   "image": "https://i.ytimg.com/vi/FWDXsqHo14A/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=FWDXsqHo14A",
+   "tags": [
+    "push",
+    "upper"
+   ]
+  },
+  {
+   "id": "gym-push-b",
+   "title": "Push day B",
+   "kind": "gym",
+   "minutes": 50,
+   "level": "medium",
+   "equipment": [
+    "barbell",
+    "dumbbells",
+    "cable"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "Bench press 4 x 6",
+    "Seated dumbbell press 3 x 10",
+    "Incline dumbbell press 3 x 10",
+    "Lateral raise 3 x 15",
+    "Triceps pressdown 3 x 12"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=b6ouj88iBZs",
+   "channel": "Jeff Nippard",
+   "image": "https://i.ytimg.com/vi/b6ouj88iBZs/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=b6ouj88iBZs",
+   "tags": [
+    "push",
+    "upper"
+   ]
+  },
+  {
+   "id": "gym-push-c",
+   "title": "Push day C",
+   "kind": "gym",
+   "minutes": 55,
+   "level": "hard",
+   "equipment": [
+    "barbell",
+    "dumbbells",
+    "cable"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "Overhead press 4 x 6",
+    "Incline bench press 3 x 8",
+    "Dip 3 x 8",
+    "Cable fly 3 x 12",
+    "Lateral raise 3 x 15",
+    "Rope triceps extension 3 x 12"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=c3pbe3qzatQ",
+   "channel": "Jeff Nippard",
+   "image": "https://i.ytimg.com/vi/c3pbe3qzatQ/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=c3pbe3qzatQ",
+   "tags": [
+    "push",
+    "upper"
+   ]
+  },
+  {
+   "id": "gym-push-beginner",
+   "title": "Push day starter",
+   "kind": "gym",
+   "minutes": 40,
+   "level": "easy",
+   "equipment": [
+    "machines",
+    "dumbbells",
+    "cable"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "Machine chest press 3 x 10",
+    "Dumbbell shoulder press 3 x 10",
+    "Pec deck 2 x 12",
+    "Lateral raise 2 x 12",
+    "Triceps pressdown 2 x 12"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "push",
+    "beginner",
+    "upper"
+   ]
+  },
+  {
+   "id": "gym-pull-a",
+   "title": "Pull day A",
+   "kind": "gym",
+   "minutes": 50,
+   "level": "medium",
+   "equipment": [
+    "cable",
+    "dumbbells",
+    "machines"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "Lat pulldown 3 x 10",
+    "Chest-supported row 3 x 10",
+    "One-arm dumbbell row 3 x 10 each side",
+    "Reverse pec deck 3 x 15",
+    "Cable curl 3 x 12"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=tPphF8gepd8",
+   "channel": "Jeremy Ethier",
+   "image": "https://i.ytimg.com/vi/tPphF8gepd8/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=tPphF8gepd8",
+   "tags": [
+    "pull",
+    "upper"
+   ]
+  },
+  {
+   "id": "gym-pull-b",
+   "title": "Pull day B",
+   "kind": "gym",
+   "minutes": 50,
+   "level": "medium",
+   "equipment": [
+    "cable",
+    "dumbbells",
+    "barbell"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "Pull-up 3 x max",
+    "Barbell row 3 x 8",
+    "Seated cable row 3 x 10",
+    "Face pull 3 x 15",
+    "Hammer curl 3 x 12"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=DXL18E7QRbk",
+   "channel": "Jeff Nippard",
+   "image": "https://i.ytimg.com/vi/DXL18E7QRbk/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=DXL18E7QRbk",
+   "tags": [
+    "pull",
+    "upper"
+   ]
+  },
+  {
+   "id": "gym-pull-dumbbell",
+   "title": "Pull day dumbbells",
+   "kind": "gym",
+   "minutes": 30,
+   "level": "medium",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "Bent-over dumbbell row 4 x 10",
+    "One-arm dumbbell row 3 x 10 each side",
+    "Dumbbell reverse fly 3 x 15",
+    "Dumbbell shrug 3 x 12",
+    "Biceps curl 3 x 12"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=kO_b0D8P1Jg",
+   "channel": "Caroline Girvan",
+   "image": "https://i.ytimg.com/vi/kO_b0D8P1Jg/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=kO_b0D8P1Jg",
+   "tags": [
+    "pull",
+    "upper",
+    "dumbbell"
+   ]
+  },
+  {
+   "id": "gym-pull-strength",
+   "title": "Pull day strength",
+   "kind": "gym",
+   "minutes": 55,
+   "level": "hard",
+   "equipment": [
+    "barbell",
+    "cable"
+   ],
+   "focus": [
+    "upper"
+   ],
+   "steps": [
+    "Deadlift 3 x 5",
+    "Weighted pull-up 4 x 6",
+    "Barbell row 4 x 6",
+    "Face pull 3 x 15",
+    "Barbell curl 3 x 8"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "pull",
+    "upper",
+    "strength"
+   ]
+  },
+  {
+   "id": "gym-legs-a",
+   "title": "Leg day A",
+   "kind": "gym",
+   "minutes": 55,
+   "level": "medium",
+   "equipment": [
+    "barbell",
+    "machines"
+   ],
+   "focus": [
+    "legs",
+    "glutes"
+   ],
+   "steps": [
+    "Back squat 4 x 6",
+    "Romanian deadlift 3 x 8",
+    "Leg press 3 x 12",
+    "Leg curl 3 x 12",
+    "Standing calf raise 4 x 12"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=8zWDuWKdBZU",
+   "channel": "Jeff Nippard",
+   "image": "https://i.ytimg.com/vi/8zWDuWKdBZU/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=8zWDuWKdBZU",
+   "tags": [
+    "legs",
+    "lower"
+   ]
+  },
+  {
+   "id": "gym-legs-b",
+   "title": "Leg day B",
+   "kind": "gym",
+   "minutes": 55,
+   "level": "medium",
+   "equipment": [
+    "barbell",
+    "machines",
+    "dumbbells"
+   ],
+   "focus": [
+    "legs",
+    "glutes"
+   ],
+   "steps": [
+    "Front squat or goblet squat 3 x 8",
+    "Hip thrust 3 x 10",
+    "Bulgarian split squat 3 x 8 each leg",
+    "Leg extension 3 x 12",
+    "Seated calf raise 3 x 15"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=H6mRkx1x77k",
+   "channel": "Jeff Nippard",
+   "image": "https://i.ytimg.com/vi/H6mRkx1x77k/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=H6mRkx1x77k",
+   "tags": [
+    "legs",
+    "lower"
+   ]
+  },
+  {
+   "id": "gym-legs-c",
+   "title": "Leg day C",
+   "kind": "gym",
+   "minutes": 45,
+   "level": "medium",
+   "equipment": [
+    "barbell",
+    "machines"
+   ],
+   "focus": [
+    "legs"
+   ],
+   "steps": [
+    "Back squat 3 x 8",
+    "Leg press 3 x 12",
+    "Romanian deadlift 3 x 10",
+    "Leg curl 3 x 12",
+    "Calf raise 3 x 15"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=eNhB39mAE-c",
+   "channel": "Renaissance Periodization",
+   "image": "https://i.ytimg.com/vi/eNhB39mAE-c/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=eNhB39mAE-c",
+   "tags": [
+    "legs",
+    "lower"
+   ]
+  },
+  {
+   "id": "gym-newbie-machines",
+   "title": "Machine full body",
+   "kind": "gym",
+   "minutes": 40,
+   "level": "easy",
+   "equipment": [
+    "machines"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "Leg press 3 x 12",
+    "Machine chest press 3 x 10",
+    "Lat pulldown 3 x 10",
+    "Machine shoulder press 2 x 10",
+    "Seated leg curl 2 x 12",
+    "Plank 2 x 20 s"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=7dwd32vXqCE",
+   "channel": "Mind Pump Show",
+   "image": "https://i.ytimg.com/vi/7dwd32vXqCE/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=7dwd32vXqCE",
+   "tags": [
+    "beginner",
+    "machines"
+   ]
+  },
+  {
+   "id": "gym-newbie-gym-tour",
+   "title": "Gym floor starter",
+   "kind": "gym",
+   "minutes": 35,
+   "level": "easy",
+   "equipment": [
+    "machines",
+    "cable"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "Leg press 2 x 12",
+    "Seated cable row 2 x 12",
+    "Machine chest press 2 x 12",
+    "Lat pulldown 2 x 12",
+    "Cable pressdown 2 x 12"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=YAGsluY6r60",
+   "channel": "Mind Pump TV",
+   "image": "https://i.ytimg.com/vi/YAGsluY6r60/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=YAGsluY6r60",
+   "tags": [
+    "beginner",
+    "machines"
+   ]
+  },
+  {
+   "id": "gym-newbie-dumbbell",
+   "title": "Dumbbell gym session",
+   "kind": "gym",
+   "minutes": 40,
+   "level": "easy",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "Goblet squat 3 x 10",
+    "Dumbbell bench press 3 x 10",
+    "One-arm dumbbell row 3 x 10 each side",
+    "Dumbbell shoulder press 2 x 10",
+    "Dumbbell Romanian deadlift 2 x 10",
+    "Plank 2 x 20 s"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=2E6u-hNLIl8",
+   "channel": "Mind Pump TV",
+   "image": "https://i.ytimg.com/vi/2E6u-hNLIl8/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=2E6u-hNLIl8",
+   "tags": [
+    "beginner",
+    "dumbbell"
+   ]
+  },
+  {
+   "id": "gym-newbie-dumbbell-quick",
+   "title": "Quick dumbbell session",
+   "kind": "gym",
+   "minutes": 30,
+   "level": "easy",
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "full"
+   ],
+   "steps": [
+    "Dumbbell squat 3 x 12",
+    "Dumbbell floor press 3 x 12",
+    "Bent-over dumbbell row 3 x 12",
+    "Dumbbell lunge 2 x 8 each leg",
+    "Dead bug 2 x 8 each side"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=7sU4wF8ngUw",
+   "channel": "Mind Pump TV",
+   "image": "https://i.ytimg.com/vi/7sU4wF8ngUw/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=7sU4wF8ngUw",
+   "tags": [
+    "beginner",
+    "dumbbell"
+   ]
+  },
+  {
+   "id": "run-easy",
+   "title": "Easy run",
+   "kind": "run",
+   "minutes": 40,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "5 min walk or very gentle jog",
+    "30 min at a pace where you can chat in full sentences",
+    "5 min walk to cool down"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "easy",
+    "base"
+   ],
+   "pace": "easy"
+  },
+  {
+   "id": "run-recovery",
+   "title": "Recovery run",
+   "kind": "run",
+   "minutes": 30,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "25 to 30 min very slow and short strides",
+    "Keep it slower than your easy pace",
+    "Stop if anything feels sore"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "easy",
+    "recovery"
+   ],
+   "pace": "easy"
+  },
+  {
+   "id": "run-long",
+   "title": "Long run",
+   "kind": "run",
+   "minutes": 90,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "10 min very easy",
+    "Settle into a relaxed steady pace",
+    "Take a drink or gel every 30 to 40 min",
+    "Last 10 min easy, then walk"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "long",
+    "endurance"
+   ],
+   "pace": "long"
+  },
+  {
+   "id": "run-tempo",
+   "title": "Tempo run",
+   "kind": "run",
+   "minutes": 50,
+   "level": "hard",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "10 min easy",
+    "20 min comfortably hard, short phrases only",
+    "10 min easy"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "tempo"
+   ],
+   "pace": "tempo"
+  },
+  {
+   "id": "run-threshold",
+   "title": "Threshold intervals",
+   "kind": "run",
+   "minutes": 55,
+   "level": "hard",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "10 min easy",
+    "4 x 6 min at threshold pace, 2 min jog between",
+    "10 min easy"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "threshold",
+    "intervals"
+   ],
+   "pace": "tempo"
+  },
+  {
+   "id": "run-400s",
+   "title": "400 m repeats",
+   "kind": "run",
+   "minutes": 45,
+   "level": "hard",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "10 min easy plus 4 strides",
+    "10 x 400 m at 5k pace, 60 s jog between",
+    "10 min easy"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "intervals",
+    "speed"
+   ],
+   "pace": "intervals"
+  },
+  {
+   "id": "run-800s",
+   "title": "800 m repeats",
+   "kind": "run",
+   "minutes": 50,
+   "level": "hard",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "10 min easy",
+    "6 x 800 m at 5k pace, 2 min jog between",
+    "10 min easy"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "intervals",
+    "speed"
+   ],
+   "pace": "intervals"
+  },
+  {
+   "id": "run-hills",
+   "title": "Hill repeats",
+   "kind": "run",
+   "minutes": 45,
+   "level": "hard",
+   "equipment": [],
+   "focus": [
+    "cardio",
+    "legs"
+   ],
+   "steps": [
+    "10 min easy",
+    "8 x 45 s hard uphill, jog back down to recover",
+    "10 min easy"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "hills",
+    "strength"
+   ],
+   "pace": "intervals"
+  },
+  {
+   "id": "run-fartlek",
+   "title": "Fartlek",
+   "kind": "run",
+   "minutes": 40,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "10 min easy",
+    "6 x 2 min faster, 2 min easy, by feel",
+    "10 min easy"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "fartlek",
+    "fun"
+   ],
+   "pace": "intervals"
+  },
+  {
+   "id": "run-strides",
+   "title": "Easy run with strides",
+   "kind": "run",
+   "minutes": 35,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "25 min easy",
+    "6 x 20 s fast but relaxed strides, walk back to recover",
+    "5 min easy"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "strides",
+    "easy"
+   ],
+   "pace": "easy"
+  },
+  {
+   "id": "run-progression",
+   "title": "Progression run",
+   "kind": "run",
+   "minutes": 45,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "15 min easy",
+    "15 min steady, a touch quicker",
+    "10 min comfortably hard",
+    "5 min easy"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "progression"
+   ],
+   "pace": "tempo"
+  },
+  {
+   "id": "run-parkrun",
+   "title": "Parkrun effort",
+   "kind": "run",
+   "minutes": 40,
+   "level": "medium",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "10 min easy jog plus 3 strides",
+    "5 km at a hard but even effort",
+    "5 min walk or jog to cool down"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "parkrun",
+    "5k",
+    "race"
+   ],
+   "pace": "race"
+  },
+  {
+   "id": "run-run-walk",
+   "title": "Run/walk",
+   "kind": "run",
+   "minutes": 30,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "5 min brisk walk",
+    "8 x 1 min easy jog, 90 s walk",
+    "5 min walk to cool down"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "beginner",
+    "run-walk"
+   ],
+   "pace": "easy"
+  },
+  {
+   "id": "run-marathon-pace",
+   "title": "Marathon pace run",
+   "kind": "run",
+   "minutes": 75,
+   "level": "hard",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "15 min easy",
+    "8 to 12 km at goal marathon pace",
+    "10 min easy"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "marathon",
+    "race"
+   ],
+   "pace": "race"
+  },
+  {
+   "id": "run-cross-ride",
+   "title": "Cross-training ride",
+   "kind": "run",
+   "minutes": 45,
+   "level": "easy",
+   "equipment": [],
+   "focus": [
+    "cardio"
+   ],
+   "steps": [
+    "5 min easy spin",
+    "35 min steady ride at conversational effort",
+    "5 min easy spin"
+   ],
+   "video_url": "",
+   "channel": "",
+   "image": "",
+   "source_url": "",
+   "tags": [
+    "cross-training",
+    "low impact"
+   ],
+   "pace": "easy"
+  }
+ ],
+ "plans": [
+  {
+   "id": "gym3",
+   "title": "Gym strength",
+   "group": "gym",
+   "for": "strength, lifts, body goals; easy to medium",
+   "goals": [
+    "lift",
+    "pushups",
+    "plank",
+    "weight",
+    "bodyfat",
+    "waist"
+   ],
+   "weeks": 2,
+   "repeat": true,
+   "days_per_week": 3,
+   "week_plans": [
+    {
+     "days": {
+      "0": {
+       "workout_id": "gym-full-body-a"
+      },
+      "2": {
+       "workout_id": "gym-full-body-b"
+      },
+      "4": {
+       "workout_id": "gym-full-body-c"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "gym-full-body-bench"
+      },
+      "2": {
+       "workout_id": "gym-full-body-deadlift"
+      },
+      "4": {
+       "workout_id": "gym-full-body-d"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gym4",
+   "title": "Gym upper / lower",
+   "group": "gym",
+   "for": "strength, lifts; medium",
+   "goals": [
+    "lift",
+    "weight",
+    "bodyfat"
+   ],
+   "weeks": 2,
+   "repeat": true,
+   "days_per_week": 4,
+   "week_plans": [
+    {
+     "days": {
+      "0": {
+       "workout_id": "gym-upper-a"
+      },
+      "1": {
+       "workout_id": "gym-lower-a"
+      },
+      "3": {
+       "workout_id": "gym-upper-b"
+      },
+      "4": {
+       "workout_id": "gym-lower-c"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "gym-upper-strength"
+      },
+      "1": {
+       "workout_id": "gym-lower-posterior"
+      },
+      "3": {
+       "workout_id": "gym-upper-back"
+      },
+      "4": {
+       "workout_id": "gym-legs-a"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "home3",
+   "title": "Home workouts",
+   "group": "home",
+   "for": "tone up, weight, habit; easy to medium",
+   "goals": [
+    "weight",
+    "waist",
+    "bodyfat",
+    "habit",
+    "pushups",
+    "plank"
+   ],
+   "weeks": 2,
+   "repeat": true,
+   "days_per_week": 3,
+   "week_plans": [
+    {
+     "days": {
+      "0": {
+       "workout_id": "home-natacha-fullbody-30"
+      },
+      "2": {
+       "workout_id": "home-joe-hiit-20"
+      },
+      "4": {
+       "workout_id": "home-nicole-morning-20"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "home-madfit-legs-20"
+      },
+      "2": {
+       "workout_id": "home-lucy-hiit-20"
+      },
+      "4": {
+       "workout_id": "yoga-feel-good-20"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "home4",
+   "title": "Home workouts",
+   "group": "home",
+   "for": "tone up, weight, habit; medium",
+   "goals": [
+    "weight",
+    "waist",
+    "bodyfat",
+    "habit"
+   ],
+   "weeks": 2,
+   "repeat": true,
+   "days_per_week": 4,
+   "week_plans": [
+    {
+     "days": {
+      "0": {
+       "workout_id": "home-natacha-fullbody-30"
+      },
+      "1": {
+       "workout_id": "home-joe-hiit-20"
+      },
+      "3": {
+       "workout_id": "home-lottie-flow-20"
+      },
+      "5": {
+       "workout_id": "yoga-vinyasa-20"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "home-madfit-legs-20"
+      },
+      "1": {
+       "workout_id": "home-lucy-hiit-20"
+      },
+      "3": {
+       "workout_id": "home-heather-core-20"
+      },
+      "5": {
+       "workout_id": "stretch-full-mobility-15"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "home5",
+   "title": "Home workouts",
+   "group": "home",
+   "for": "tone up, weight, habit; medium to hard",
+   "goals": [
+    "weight",
+    "waist",
+    "bodyfat",
+    "habit"
+   ],
+   "weeks": 2,
+   "repeat": true,
+   "days_per_week": 5,
+   "week_plans": [
+    {
+     "days": {
+      "0": {
+       "workout_id": "home-heather-strength-30"
+      },
+      "1": {
+       "workout_id": "home-joe-hiit-20"
+      },
+      "2": {
+       "workout_id": "home-nicole-morning-20"
+      },
+      "4": {
+       "workout_id": "home-madfit-legs-20"
+      },
+      "6": {
+       "workout_id": "yoga-feel-good-20"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "home-girvan-fullbody-20"
+      },
+      "1": {
+       "workout_id": "home-ga-hiit-beginner"
+      },
+      "2": {
+       "workout_id": "home-lottie-flow-20"
+      },
+      "4": {
+       "workout_id": "home-heather-booty-20"
+      },
+      "6": {
+       "workout_id": "stretch-madfit-10"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c25k",
+   "title": "Couch to 5k",
+   "group": "run",
+   "for": "new runners; 5k goal",
+   "goals": [
+    "t5k"
+   ],
+   "weeks": 9,
+   "repeat": false,
+   "days_per_week": 3,
+   "week_plans": [
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-run-walk",
+       "detail": "30 min | 8 x (1 min run, 1.5 min walk)"
+      },
+      "2": {
+       "workout_id": "run-run-walk",
+       "detail": "30 min | 8 x (1 min run, 1.5 min walk)"
+      },
+      "4": {
+       "workout_id": "run-run-walk",
+       "detail": "30 min | 8 x (1 min run, 1.5 min walk)"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-run-walk",
+       "detail": "30 min | 6 x (1.5 min run, 2 min walk)"
+      },
+      "2": {
+       "workout_id": "run-run-walk",
+       "detail": "30 min | 6 x (1.5 min run, 2 min walk)"
+      },
+      "4": {
+       "workout_id": "run-run-walk",
+       "detail": "30 min | 6 x (2 min run, 2 min walk)"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-run-walk",
+       "detail": "30 min | 2 x (1.5 min run, 1.5 min walk, 3 min run, 3 min walk)"
+      },
+      "2": {
+       "workout_id": "run-run-walk",
+       "detail": "30 min | 2 x (2 min run, 2 min walk, 4 min run, 2 min walk)"
+      },
+      "4": {
+       "workout_id": "run-run-walk",
+       "detail": "30 min | 3 min run, 90 s walk, 5 min run, 2.5 min walk, 3 min run, 90 s walk, 5 min run"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-run-walk",
+       "detail": "30 min | 3 min run, 90 s walk, 5 min run, 2.5 min walk, 3 min run, 90 s walk, 5 min run"
+      },
+      "2": {
+       "workout_id": "run-run-walk",
+       "detail": "30 min | 5 min run, 2 min walk, 8 min run, 2 min walk, 5 min run"
+      },
+      "4": {
+       "workout_id": "run-run-walk",
+       "detail": "30 min | 3 x (5 min run, 90 s walk)"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-run-walk",
+       "detail": "30 min | 5 min run, 3 min walk, 5 min run, 3 min walk, 5 min run"
+      },
+      "2": {
+       "workout_id": "run-run-walk",
+       "detail": "30 min | 8 min run, 5 min walk, 8 min run"
+      },
+      "4": {
+       "workout_id": "run-run-walk",
+       "detail": "30 min | 15 min run, then walk"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-easy",
+       "detail": "30 min | 5 min run, 3 min walk, 8 min run, 3 min walk, 5 min run"
+      },
+      "2": {
+       "workout_id": "run-easy",
+       "detail": "30 min | 10 min run, 3 min walk, 10 min run"
+      },
+      "4": {
+       "workout_id": "run-easy",
+       "detail": "30 min | 20 min run, then walk"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-easy",
+       "detail": "30 min | 18 min run, 90 s walk, 6 min run"
+      },
+      "2": {
+       "workout_id": "run-easy",
+       "detail": "30 min | 22 min run, then walk"
+      },
+      "4": {
+       "workout_id": "run-easy",
+       "detail": "30 min | 24 min run, then walk"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-easy",
+       "detail": "35 min | 25 min run, then walk"
+      },
+      "2": {
+       "workout_id": "run-easy",
+       "detail": "35 min | 25 min run, then walk"
+      },
+      "4": {
+       "workout_id": "run-easy",
+       "detail": "35 min | 28 min run, then walk"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-easy",
+       "detail": "35 min | 28 min run, then walk"
+      },
+      "2": {
+       "workout_id": "run-easy",
+       "detail": "35 min | 28 min run, then walk"
+      },
+      "4": {
+       "workout_id": "run-easy",
+       "detail": "40 min | 30 min run: your 5k",
+       "km": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "run10k",
+   "title": "10k improver",
+   "group": "run",
+   "for": "runners who can do 5k; 10k, half or race goals",
+   "goals": [
+    "t10k",
+    "thalf",
+    "tfull",
+    "event"
+   ],
+   "weeks": 8,
+   "repeat": false,
+   "days_per_week": 4,
+   "week_plans": [
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-easy",
+       "km": 4
+      },
+      "2": {
+       "workout_id": "run-fartlek"
+      },
+      "4": {
+       "workout_id": "stretch-runner-flex-15"
+      },
+      "6": {
+       "workout_id": "run-long",
+       "km": 6,
+       "detail": "60 min | 6 km easy"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-easy",
+       "km": 5
+      },
+      "2": {
+       "workout_id": "run-tempo",
+       "km": 4
+      },
+      "4": {
+       "workout_id": "stretch-runner-flex-15"
+      },
+      "6": {
+       "workout_id": "run-long",
+       "km": 7,
+       "detail": "60 min | 7 km easy"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-easy",
+       "km": 5
+      },
+      "2": {
+       "workout_id": "run-400s"
+      },
+      "4": {
+       "workout_id": "stretch-runner-flex-15"
+      },
+      "6": {
+       "workout_id": "run-long",
+       "km": 8,
+       "detail": "60 min | 8 km easy"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-easy",
+       "km": 4
+      },
+      "2": {
+       "workout_id": "run-fartlek"
+      },
+      "4": {
+       "workout_id": "stretch-runner-flex-15"
+      },
+      "6": {
+       "workout_id": "run-long",
+       "km": 6,
+       "detail": "60 min | 6 km easy"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-easy",
+       "km": 5
+      },
+      "2": {
+       "workout_id": "run-tempo",
+       "km": 5
+      },
+      "4": {
+       "workout_id": "stretch-runner-flex-15"
+      },
+      "6": {
+       "workout_id": "run-long",
+       "km": 9,
+       "detail": "60 min | 9 km easy"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-easy",
+       "km": 6
+      },
+      "2": {
+       "workout_id": "run-800s"
+      },
+      "4": {
+       "workout_id": "stretch-runner-flex-15"
+      },
+      "6": {
+       "workout_id": "run-long",
+       "km": 10,
+       "detail": "60 min | 10 km easy"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-easy",
+       "km": 5
+      },
+      "2": {
+       "workout_id": "run-tempo",
+       "km": 5
+      },
+      "4": {
+       "workout_id": "stretch-runner-flex-15"
+      },
+      "6": {
+       "workout_id": "run-long",
+       "km": 8,
+       "detail": "60 min | 8 km easy"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "run-easy",
+       "km": 4
+      },
+      "2": {
+       "workout_id": "run-strides"
+      },
+      "4": {
+       "workout_id": "stretch-runner-flex-15"
+      },
+      "6": {
+       "workout_id": "run-parkrun",
+       "km": 10,
+       "detail": "60 min | Race day: your 10k"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "keepfit",
+   "title": "Keep fit",
+   "group": "fit",
+   "for": "no goal yet; everyone",
+   "goals": [
+    "habit"
+   ],
+   "weeks": 2,
+   "repeat": true,
+   "days_per_week": 3,
+   "week_plans": [
+    {
+     "days": {
+      "0": {
+       "workout_id": "home-joe-fullbody-20"
+      },
+      "2": {
+       "workout_id": "home-lucy-hiit-20"
+      },
+      "4": {
+       "workout_id": "yoga-feel-good-20"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "home-natacha-fullbody-30"
+      },
+      "2": {
+       "workout_id": "home-nicole-morning-20"
+      },
+      "4": {
+       "workout_id": "yoga-vinyasa-20"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
