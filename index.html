@@ -127,8 +127,8 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
     }).catch(function () { status('No connection and nothing saved yet'); });
   }
   try {
-    var q = /[?&]pw=([^&]*)/.exec(location.search);
-    if (q) { put('tylerPw', decodeURIComponent(q[1])); try { history.replaceState(null, '', location.pathname); } catch (e) { } }
+    // v26.98: a password in the address is never read or kept (it would sit in the browser history); it is only taken out of the address
+    if (/[?&]pw=/.test(location.search)) { try { history.replaceState(null, '', location.pathname); } catch (e) { } }
   } catch (e) { }
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     try { navigator.serviceWorker.register('sw.js').catch(function () { }); } catch (e) { }
