@@ -84,6 +84,7 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
   }
   function rejected(r) {
     put('tylerPw', null);
+    if (r.revoked) { try { var ks = [], i, k; for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k && k !== 'tylerTheme' && k !== 'queue') ks.push(k); } ks.forEach(function (x) { localStorage.removeItem(x); }); } catch (e) { } }   // signed out from another phone: the cached copy goes too (changes not sent yet stay)
     $('e').textContent = '';
     show(r.revoked ? 'This phone was signed out. Enter the password to sign in again.' : (r.msg || 'Wrong password'));
     if (r.msg) status(r.msg);
