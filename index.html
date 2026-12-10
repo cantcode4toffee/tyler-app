@@ -87,12 +87,49 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
     window.__tylerPwRaw = cred;
     start('');
   }
-  function store(r) {
-    put('page:html', r.html); put('page:hash', r.hash); put('page:at', String(Date.now()));
+  // v27.03: the screen (about 1.6 million characters) is kept in IndexedDB, not localStorage. An iPhone gives a site only about 5 MB of
+  // localStorage; on 10 Dec 2026 a phone that was nearly full could not keep a bigger screen, so it stayed on the old one. Only the screen's
+  // hash stays in localStorage. Without IndexedDB it falls back to localStorage, dropping the old copy and then the read caches so the new one fits.
+  function within(p, ms, dflt) { return Promise.race([p, new Promise(function (r) { setTimeout(function () { r(dflt); }, ms); })]); }   // an IndexedDB that never answers
+  function idb(mode, fn) {   // one transaction on store kv of database crest: readonly resolves the request's result (or null), readwrite resolves true or false
+    var rw = mode === 'readwrite';
+    return within(new Promise(function (res) {
+      var rq;
+      try { rq = indexedDB.open('crest', 1); } catch (e) { res(rw ? false : null); return; }
+      rq.onupgradeneeded = function () { try { rq.result.createObjectStore('kv'); } catch (e) { } };
+      rq.onerror = rq.onblocked = function () { res(rw ? false : null); };
+      rq.onsuccess = function () {
+        var db = rq.result, v = null, end = function (x) { try { db.close(); } catch (e) { } res(x); };
+        try {
+          var tx = db.transaction('kv', mode), q = fn(tx.objectStore('kv'));
+          if (q) q.onsuccess = function () { v = q.result === undefined ? null : q.result; };
+          tx.oncomplete = function () { end(rw ? true : v); };
+          tx.onerror = tx.onabort = function () { end(rw ? false : null); };
+        } catch (e) { end(rw ? false : null); }
+      };
+    }), rw ? 8000 : 4000, rw ? false : null);
+  }
+  function setOk(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function dropCaches() { var ks = [], i, k; try { for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k && k.indexOf('cache:') === 0) ks.push(k); } } catch (e) { } ks.forEach(function (x) { put(x, null); }); }
+  function savePage(r) {   // resolves true when the copy is kept
+    return idb('readwrite', function (st) { return st.put({ html: r.html, hash: r.hash, at: Date.now() }, 'page'); }).then(function (ok) {
+      if (ok) { put('page:html', null); put('page:hash', r.hash); put('page:at', String(Date.now())); return true; }
+      put('page:html', null); put('page:hash', null);
+      if (!setOk('page:html', r.html)) { dropCaches(); if (!setOk('page:html', r.html)) return false; }
+      put('page:hash', r.hash); put('page:at', String(Date.now())); return true;
+    });
+  }
+  function loadPage() {   // the kept screen {html, hash}, or null; a copy an older loader left in localStorage is moved to IndexedDB first
+    return idb('readonly', function (st) { return st.get('page'); }).then(function (rec) {
+      if (rec && rec.html && rec.hash && rec.hash === get('page:hash')) return rec;
+      var html = get('page:html'), hash = get('page:hash');
+      if (html && hash) { var old = { html: html, hash: hash }; return savePage(old).then(function () { return old; }); }
+      return null;
+    });
   }
   function rejected(r) {
     put('tylerPw', null);
-    if (r.revoked) { try { var ks = [], i, k; for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k && k !== 'tylerTheme' && k !== 'queue') ks.push(k); } ks.forEach(function (x) { localStorage.removeItem(x); }); } catch (e) { } }   // signed out from another phone: the cached copy goes too (changes not sent yet stay)
+    if (r.revoked) { idb('readwrite', function (st) { return st.delete('page'); }); try { var ks = [], i, k; for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k && k !== 'tylerTheme' && k !== 'queue') ks.push(k); } ks.forEach(function (x) { localStorage.removeItem(x); }); } catch (e) { } }   // signed out from another phone: the cached copy goes too (changes not sent yet stay)
     $('e').textContent = '';
     show(r.revoked ? 'This phone was signed out. Enter the password to sign in again.' : (r.msg || 'Wrong password'));
     if (r.msg) status(r.msg);
@@ -110,29 +147,29 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
     if (get('page:hash') && get('page:hash') !== runHash) { announce(); return Promise.resolve(true); }   // already fetched, still waiting for a reload
     return api(curPw, runHash).then(function (r) {
       if (r && r.ok && r.html && r.hash) {
-        store(r);
-        if (r.hash !== runHash) { announce(); return true; }
+        return savePage(r).then(function () { if (r.hash !== runHash) { announce(); return true; } return false; });
       } else if (r && r.auth === false) put('tylerPw', null);
       return false;
     }).catch(function () { return false; });
   }
   window.__tylerCheck = check;
   function start(pw) {
-    var html = get('page:html'), hash = get('page:hash');
     curPw = pw;
-    if (html && hash) {
-      // instant launch from cache; look for a newer copy in the background, store it and tell the app
-      runHash = hash;
-      check();
-      write(html);
-      return;
-    }
-    status('Opening…');
-    api(pw, '').then(function (r) {
-      if (r && r.auth === false) { rejected(r); return; }
-      if (r && r.ok && r.html) { store(r); runHash = r.hash; write(r.html); return; }
-      status((r && r.msg) || 'Could not open the app');
-    }).catch(function () { status('No connection and nothing saved yet'); });
+    loadPage().then(function (rec) {
+      if (rec) {
+        // instant launch from the kept copy; look for a newer one in the background, keep it and tell the app
+        runHash = rec.hash;
+        check();
+        write(rec.html);
+        return;
+      }
+      status('Opening…');
+      api(pw, '').then(function (r) {
+        if (r && r.auth === false) { rejected(r); return; }
+        if (r && r.ok && r.html) { savePage(r); runHash = r.hash; write(r.html); return; }
+        status((r && r.msg) || 'Could not open the app');
+      }).catch(function () { status('No connection and nothing saved yet'); });
+    });
   }
   try {
     // v26.98: a password in the address is never read or kept (it would sit in the browser history); it is only taken out of the address
