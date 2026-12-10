@@ -70,14 +70,22 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'registerDevice', args: [deviceName(), pw], pw: pw }), redirect: 'follow' })
       .then(function (r) { return r.json(); });
   }
+  function isTok(v) { return /^dt_[0-9a-f]{40}$/.test(String(v || '')); }
+  // v26.99: the password itself is never stored; only the token the backend gives this phone is
   function launch(cred) {
-    if (/^dt_[0-9a-f]{40}$/.test(cred)) { start(cred); return; }
+    if (isTok(cred)) { start(cred); return; }
     status('Signing in…');
     register(cred).then(function (r) {
-      if (r && r.ok && r.token) { put('tylerPw', r.token); start(r.token); }
+      if (r && r.ok && isTok(r.token)) { put('tylerPw', r.token); start(r.token); }
       else if (r && r.auth === false) rejected(r);
-      else start(cred);
-    }).catch(function () { start(cred); });   // offline: open from the cache with what we have
+      else offline(cred);
+    }).catch(function () { offline(cred); });
+  }
+  // no connection: open from the cache; the password is handed to the app in memory only (it signs in once it can)
+  function offline(cred) {
+    if (!isTok(get('tylerPw'))) put('tylerPw', null);
+    window.__tylerPwRaw = cred;
+    start('');
   }
   function store(r) {
     put('page:html', r.html); put('page:hash', r.hash); put('page:at', String(Date.now()));
@@ -144,7 +152,7 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
     ev.preventDefault();
     var v = $('p').value.trim();
     if (!v) { $('e').textContent = 'Type the password'; return; }
-    $('e').textContent = ''; put('tylerPw', v); $('f').style.display = 'none';
+    $('e').textContent = ''; $('f').style.display = 'none';
     launch(v);
   });
 })();
