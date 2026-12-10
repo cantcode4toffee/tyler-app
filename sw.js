@@ -1,5 +1,5 @@
 'use strict';
-var VERSION = 'tyler-app-v3';   // v3: only the app page itself is kept as the offline copy
+var VERSION = 'tyler-app-v4';   // v4: only a good (ok) response for the app's own root is kept as the offline copy
 var PRECACHE = ['./', './index.html', './manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
@@ -23,7 +23,7 @@ self.addEventListener('fetch', function (e) {
   if (req.mode === 'navigate' && !/\/(index\.html)?$/.test(url.pathname)) return;   // any other page passes straight through
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(function (res) {
-      var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put('./index.html', copy); });
+      if (res && res.ok && res.type === 'basic') { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put('./index.html', copy); }); }   // never keep an error page as the offline copy
       return res;
     }).catch(function () { return caches.match('./index.html'); }));
     return;
