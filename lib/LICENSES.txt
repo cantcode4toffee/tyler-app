@@ -1,4 +1,4 @@
-Third-party libraries used by the Space tab (MIT) and the Side Quests map (MapLibre, BSD 3-Clause).
+Third-party libraries used by the Space tab (MIT) and the Side Quests map (MapLibre, BSD 3-Clause). The QR code maker for Join by QR is House Crest's own.
 
 == astronomy-2.1.19.min.js: astronomy-engine 2.1.19, https://github.com/cosinekitty/astronomy (licence text at the top of the file) ==
 
@@ -142,3 +142,6 @@ LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
 ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+== crest-qr-1.0.0.js: crest-qr 1.0.0 (Admin > Invite a phone), written for House Crest, no third-party code. Checked module for module against
+node-qrcode 1.5.4 (MIT, https://github.com/soldair/node-qrcode) in preview/test_join36f.mjs; none of its code is included. ==

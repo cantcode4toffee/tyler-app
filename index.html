@@ -4,9 +4,24 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'">
 <script>
+// 36f release 1 (v27.12): which house this phone opens. A phone remembers one web address (crestApi; none = the first house). Every key a house
+// other than the first one saves on the phone starts with hc<8 hex>: (made from its address), so houses never read or wipe each other's keys;
+// the first house keeps its exact key names, so none of its phones signs in again. Index.html works the prefix out the same way.
+window.__crestLoader = (function () {
+  var home = 'https://script.google.com/macros/s/AKfycbwubhWYG0ZPxF9hkoxq0Brd5Bz4Zz7vD037vIrfTHOzqHrLbIRrVs1S4c6EVKBWobpt/exec';
+  function ok(u) { return typeof u === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,120}\/exec$/.test(u); }
+  function pfx(u) {
+    if (!ok(u) || u === home) return '';
+    var h = 0x811c9dc5, i;
+    for (i = 0; i < u.length; i++) { h ^= u.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return 'hc' + ('0000000' + h.toString(16)).slice(-8) + ':';
+  }
+  return { home: home, ok: ok, pfx: pfx };
+})();
 (function () {
-  var t = 'dark';
-  try { t = localStorage.getItem('tylerTheme') || 'dark'; } catch (e) {}
+  var t = 'dark', p = '';
+  try { var a = localStorage.getItem('crestApi'); p = window.__crestLoader.pfx(a); } catch (e) {}
+  try { t = localStorage.getItem(p + 'tylerTheme') || 'dark'; } catch (e) {}
   if (t === 'auto') { try { t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; } catch (e) { t = 'dark'; } }
   document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
   try { if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f6f3ee'); } catch (e) {}
@@ -35,7 +50,10 @@ form[style*="display: block"]~.sweep{display:none}
 @media (prefers-reduced-motion:reduce){.sweep:after{animation:none;width:100%}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #s:empty{display:none}
-form{width:100%;max-width:320px;display:none}
+form,#j{width:100%;max-width:320px;display:none}
+#j[style*="display: block"]~.sweep{display:none}
+#jt{font-size:16px;line-height:1.4;text-align:center;margin:0 0 6px}
+button.alt{background:transparent;color:var(--text);border:1px solid var(--fbd)}
 input{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--fbd);background:var(--field);color:var(--text)}
 button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;background:var(--gold);color:var(--on-gold);font-size:16px;font-weight:600}
 #e{color:var(--err);font-size:14px;min-height:18px;margin-top:10px;text-align:center}
@@ -43,17 +61,36 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
 </style>
 </head>
 <body>
-<svg class="m" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b0f17" stroke="rgba(255,255,255,.14)" stroke-width="1"/><path d="M23.05 7.76L22.11 8.02L21.34 8.12L21.34 8.18L22.37 8.02L23.05 7.81ZM25.95 6.21L25.48 6.78L24.65 7.30L23.62 7.76L22.32 8.18L21.65 8.23L21.34 8.33L21.03 8.33L20.77 8.23L20.25 8.38L19.94 8.38L19.01 8.59L18.28 8.64L17.97 8.75L17.61 8.75L15.95 9.06L15.64 9.06L14.86 9.26L14.50 9.26L14.08 9.42L13.77 9.42L12.94 9.68L12.68 9.68L10.87 10.25L10.72 10.35L10.46 10.35L8.64 11.18L8.33 11.44L8.02 11.54L7.35 12.01L6.88 12.48L7.19 12.32L7.30 12.37L6.00 13.56L6.05 13.62L6.36 13.36L6.98 13.05L7.19 13.15L6.88 13.56L7.09 13.51L7.19 13.56L6.98 13.93L7.50 13.56L7.92 13.46L8.18 13.25L8.28 13.31L7.66 13.88L8.12 13.67L8.28 13.77L8.23 13.82L8.28 13.88L8.49 13.72L8.64 13.72L9.06 13.51L9.47 13.20L9.58 13.20L10.25 12.79L11.03 12.48L10.97 12.37L11.03 12.32L11.28 12.37L11.80 12.17L11.80 12.06L11.96 11.96L12.22 12.01L12.68 11.85L12.74 11.70L13.15 11.54L13.46 11.60L13.62 11.44L13.93 11.44L14.29 11.28L15.79 10.97L15.84 11.03L15.48 12.06L15.22 12.53L14.91 13.41L14.70 13.77L14.70 13.93L14.34 14.65L13.93 15.84L13.51 17.92L13.62 17.97L13.46 19.06L13.51 19.16L13.46 20.25L13.62 21.65L13.67 21.65L13.67 21.44L13.77 21.39L13.77 20.61L13.82 20.56L14.03 22.37L14.29 23.51L14.45 23.56L14.34 23.62L14.39 23.82L14.50 23.82L14.60 23.98L14.76 24.55L14.91 24.76L15.33 25.74L15.38 25.69L15.17 25.27L14.70 23.67L14.50 22.17L14.55 22.06L14.50 21.49L14.55 21.44L14.60 21.49L14.76 23.20L14.81 23.20L14.81 22.63L14.76 22.58L14.81 21.75L14.76 21.65L14.91 20.61L14.86 20.51L14.91 20.15L14.96 20.09L15.02 20.15L15.02 20.66L14.96 20.72L14.96 21.49L15.02 21.49L15.02 20.97L15.17 19.94L15.79 17.19L16.00 17.04L16.41 15.69L16.52 15.59L16.98 14.29L17.04 13.88L17.40 12.74L17.45 12.27L17.71 11.54L17.71 11.23L17.40 10.72L20.92 10.04L22.37 9.63L23.56 9.16L23.51 9.11L22.53 9.47L20.82 9.89L20.56 9.83L23.15 9.11L23.98 8.69L24.13 8.49L24.24 8.59L24.65 8.38L24.76 8.18L25.02 7.97L25.17 7.97L25.17 7.87L25.43 7.61L25.38 7.55L25.02 7.81L24.91 7.76L25.53 7.14L25.90 6.47ZM13.67 20.56L13.72 20.61L13.72 21.23L13.67 21.28L13.62 21.23L13.62 20.61ZM25.12 7.19L24.91 7.40L24.65 7.50L24.65 7.55L24.76 7.50L24.86 7.55L24.60 7.81L24.08 8.07L23.98 8.02L24.39 7.71L23.72 8.02L22.74 8.33L22.53 8.28L24.39 7.50L25.02 7.14Z" fill="#ffd277" fill-rule="evenodd"/></svg>
-<h1>Tyler App</h1>
+<svg class="m" id="mk" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b0f17" stroke="rgba(255,255,255,.14)" stroke-width="1"/><path d="M23.05 7.76L22.11 8.02L21.34 8.12L21.34 8.18L22.37 8.02L23.05 7.81ZM25.95 6.21L25.48 6.78L24.65 7.30L23.62 7.76L22.32 8.18L21.65 8.23L21.34 8.33L21.03 8.33L20.77 8.23L20.25 8.38L19.94 8.38L19.01 8.59L18.28 8.64L17.97 8.75L17.61 8.75L15.95 9.06L15.64 9.06L14.86 9.26L14.50 9.26L14.08 9.42L13.77 9.42L12.94 9.68L12.68 9.68L10.87 10.25L10.72 10.35L10.46 10.35L8.64 11.18L8.33 11.44L8.02 11.54L7.35 12.01L6.88 12.48L7.19 12.32L7.30 12.37L6.00 13.56L6.05 13.62L6.36 13.36L6.98 13.05L7.19 13.15L6.88 13.56L7.09 13.51L7.19 13.56L6.98 13.93L7.50 13.56L7.92 13.46L8.18 13.25L8.28 13.31L7.66 13.88L8.12 13.67L8.28 13.77L8.23 13.82L8.28 13.88L8.49 13.72L8.64 13.72L9.06 13.51L9.47 13.20L9.58 13.20L10.25 12.79L11.03 12.48L10.97 12.37L11.03 12.32L11.28 12.37L11.80 12.17L11.80 12.06L11.96 11.96L12.22 12.01L12.68 11.85L12.74 11.70L13.15 11.54L13.46 11.60L13.62 11.44L13.93 11.44L14.29 11.28L15.79 10.97L15.84 11.03L15.48 12.06L15.22 12.53L14.91 13.41L14.70 13.77L14.70 13.93L14.34 14.65L13.93 15.84L13.51 17.92L13.62 17.97L13.46 19.06L13.51 19.16L13.46 20.25L13.62 21.65L13.67 21.65L13.67 21.44L13.77 21.39L13.77 20.61L13.82 20.56L14.03 22.37L14.29 23.51L14.45 23.56L14.34 23.62L14.39 23.82L14.50 23.82L14.60 23.98L14.76 24.55L14.91 24.76L15.33 25.74L15.38 25.69L15.17 25.27L14.70 23.67L14.50 22.17L14.55 22.06L14.50 21.49L14.55 21.44L14.60 21.49L14.76 23.20L14.81 23.20L14.81 22.63L14.76 22.58L14.81 21.75L14.76 21.65L14.91 20.61L14.86 20.51L14.91 20.15L14.96 20.09L15.02 20.15L15.02 20.66L14.96 20.72L14.96 21.49L15.02 21.49L15.02 20.97L15.17 19.94L15.79 17.19L16.00 17.04L16.41 15.69L16.52 15.59L16.98 14.29L17.04 13.88L17.40 12.74L17.45 12.27L17.71 11.54L17.71 11.23L17.40 10.72L20.92 10.04L22.37 9.63L23.56 9.16L23.51 9.11L22.53 9.47L20.82 9.89L20.56 9.83L23.15 9.11L23.98 8.69L24.13 8.49L24.24 8.59L24.65 8.38L24.76 8.18L25.02 7.97L25.17 7.97L25.17 7.87L25.43 7.61L25.38 7.55L25.02 7.81L24.91 7.76L25.53 7.14L25.90 6.47ZM13.67 20.56L13.72 20.61L13.72 21.23L13.67 21.28L13.62 21.23L13.62 20.61ZM25.12 7.19L24.91 7.40L24.65 7.50L24.65 7.55L24.76 7.50L24.86 7.55L24.60 7.81L24.08 8.07L23.98 8.02L24.39 7.71L23.72 8.02L22.74 8.33L22.53 8.28L24.39 7.50L25.02 7.14Z" fill="#ffd277" fill-rule="evenodd"/></svg>
+<h1 id="h">Tyler App</h1>
+<div id="j" role="alert"><p id="jt"></p><button type="button" id="jy">OK</button><button type="button" id="jn" class="alt">Not now</button></div>
 <form id="f"><input id="p" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><button type="submit">Unlock</button><div id="e"></div></form>
 <div class="sweep" role="status"><span class="sr-only">Opening…</span></div>
 <div id="s"></div>
 <script>
 (function () {
-  var API = 'https://script.google.com/macros/s/AKfycbwubhWYG0ZPxF9hkoxq0Brd5Bz4Zz7vD037vIrfTHOzqHrLbIRrVs1S4c6EVKBWobpt/exec';
-  var $ = function (i) { return document.getElementById(i); };
+  var L = window.__crestLoader, $ = function (i) { return document.getElementById(i); };
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* quota or blocked */ } }
+  // 36f release 1: an invite link (#api=<web address>&inv=<code>) is read and taken out of the address bar before anything else happens
+  var JOIN = null;
+  (function () {
+    var h = String(location.hash || '');
+    if (!/(^#|&)(api|inv)=/.test(h)) return;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { try { location.hash = ''; } catch (e2) { } }
+    var q = {};
+    h.replace(/^#/, '').split('&').forEach(function (p) { var i = p.indexOf('='); if (i > 0) { try { q[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)); } catch (e) { } } });
+    var inv = String(q.inv || '').toLowerCase();
+    JOIN = L.ok(q.api) && /^[0-9a-f]{20}$/.test(inv) ? { api: q.api, inv: inv } : { bad: true };   // only a Google Apps Script web address is ever used
+  })();
+  var API = '', PFX = '';
+  function crestName() { $('h').textContent = 'House Crest'; document.title = 'House Crest'; $('mk').style.display = 'none'; }   // another house: the plain name, not the first house's mark
+  function useApi(u) { API = L.ok(u) ? u : L.home; PFX = L.pfx(API); window.__crestApi = API; window.__crestSite = location.origin + location.pathname; if (PFX) crestName(); }
+  function remember() { put('crestApi', API === L.home ? null : API); }   // the first house is the default: nothing to remember
+  useApi(get('crestApi'));
+  function kget(k) { return get(PFX + k); }   // this house's own keys
+  function kput(k, v) { put(PFX + k, v); }
+  function mine(k) { return PFX ? k.indexOf(PFX) === 0 : !/^hc[0-9a-f]{8}:/.test(k) && k !== 'crestApi'; }   // a key of this house (the first house: every key without a prefix)
   function show(pw) { $('s').textContent = ''; $('f').style.display = 'block'; if (pw) $('e').textContent = pw; try { $('p').focus(); } catch (e) { } }
   function status(t) { $('s').textContent = t; }
   function api(pw, have) {
@@ -77,14 +114,14 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
     if (isTok(cred)) { start(cred); return; }
     status('Signing in…');
     register(cred).then(function (r) {
-      if (r && r.ok && isTok(r.token)) { put('tylerPw', r.token); start(r.token); }
+      if (r && r.ok && isTok(r.token)) { kput('tylerPw', r.token); remember(); start(r.token); }
       else if (r && r.auth === false) rejected(r);
       else offline(cred);
     }).catch(function () { offline(cred); });
   }
   // no connection: open from the cache; the password is handed to the app in memory only (it signs in once it can)
   function offline(cred) {
-    if (!isTok(get('tylerPw'))) put('tylerPw', null);
+    if (!isTok(kget('tylerPw'))) kput('tylerPw', null);
     window.__tylerPwRaw = cred;
     start('');
   }
@@ -96,7 +133,7 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
     var rw = mode === 'readwrite';
     return within(new Promise(function (res) {
       var rq;
-      try { rq = indexedDB.open('crest', 1); } catch (e) { res(rw ? false : null); return; }
+      try { rq = indexedDB.open('crest', 1); } catch (e) { res(rw ? false : null); return; }   // one database for every house; each house's screen under its own key (PFX + 'page')
       rq.onupgradeneeded = function () { try { rq.result.createObjectStore('kv'); } catch (e) { } };
       rq.onerror = rq.onblocked = function () { res(rw ? false : null); };
       rq.onsuccess = function () {
@@ -110,27 +147,27 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
       };
     }), rw ? 8000 : 4000, rw ? false : null);
   }
-  function setOk(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
-  function dropCaches() { var ks = [], i, k; try { for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k && k.indexOf('cache:') === 0) ks.push(k); } } catch (e) { } ks.forEach(function (x) { put(x, null); }); }
+  function setOk(k, v) { try { localStorage.setItem(PFX + k, v); return true; } catch (e) { return false; } }
+  function dropCaches() { var ks = [], i, k; try { for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k && k.indexOf(PFX + 'cache:') === 0) ks.push(k); } } catch (e) { } ks.forEach(function (x) { put(x, null); }); }
   function savePage(r) {   // resolves true when the copy is kept
-    return idb('readwrite', function (st) { return st.put({ html: r.html, hash: r.hash, at: Date.now() }, 'page'); }).then(function (ok) {
-      if (ok) { put('page:html', null); put('page:hash', r.hash); put('page:at', String(Date.now())); return true; }
-      put('page:html', null); put('page:hash', null);
+    return idb('readwrite', function (st) { return st.put({ html: r.html, hash: r.hash, at: Date.now() }, PFX + 'page'); }).then(function (ok) {
+      if (ok) { kput('page:html', null); kput('page:hash', r.hash); kput('page:at', String(Date.now())); return true; }
+      kput('page:html', null); kput('page:hash', null);
       if (!setOk('page:html', r.html)) { dropCaches(); if (!setOk('page:html', r.html)) return false; }
-      put('page:hash', r.hash); put('page:at', String(Date.now())); return true;
+      kput('page:hash', r.hash); kput('page:at', String(Date.now())); return true;
     });
   }
   function loadPage() {   // the kept screen {html, hash}, or null; a copy an older loader left in localStorage is moved to IndexedDB first
-    return idb('readonly', function (st) { return st.get('page'); }).then(function (rec) {
-      if (rec && rec.html && rec.hash && rec.hash === get('page:hash')) return rec;
-      var html = get('page:html'), hash = get('page:hash');
+    return idb('readonly', function (st) { return st.get(PFX + 'page'); }).then(function (rec) {
+      if (rec && rec.html && rec.hash && rec.hash === kget('page:hash')) return rec;
+      var html = kget('page:html'), hash = kget('page:hash');
       if (html && hash) { var old = { html: html, hash: hash }; return savePage(old).then(function () { return old; }); }
       return null;
     });
   }
   function rejected(r) {
-    put('tylerPw', null);
-    if (r.revoked) { idb('readwrite', function (st) { return st.delete('page'); }); try { var ks = [], i, k; for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k && k !== 'tylerTheme' && k !== 'queue') ks.push(k); } ks.forEach(function (x) { localStorage.removeItem(x); }); } catch (e) { } }   // signed out from another phone: the cached copy goes too (changes not sent yet stay)
+    kput('tylerPw', null);
+    if (r.revoked) { idb('readwrite', function (st) { return st.delete(PFX + 'page'); }); try { var ks = [], i, k; for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k && mine(k) && k !== PFX + 'tylerTheme' && k !== PFX + 'queue') ks.push(k); } ks.forEach(function (x) { localStorage.removeItem(x); }); } catch (e) { } }   // signed out from another phone: the cached copy goes too (changes not sent yet stay); only this house's keys
     $('e').textContent = '';
     show(r.revoked ? 'This phone was signed out. Enter the password to sign in again.' : (r.msg || 'Wrong password'));
     if (r.msg) status(r.msg);
@@ -145,11 +182,11 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
   }
   function check() {   // resolves true when a copy newer than the one on screen is waiting
     if (!curPw) return Promise.resolve(false);
-    if (get('page:hash') && get('page:hash') !== runHash) { announce(); return Promise.resolve(true); }   // already fetched, still waiting for a reload
+    if (kget('page:hash') && kget('page:hash') !== runHash) { announce(); return Promise.resolve(true); }   // already fetched, still waiting for a reload
     return api(curPw, runHash).then(function (r) {
       if (r && r.ok && r.html && r.hash) {
         return savePage(r).then(function () { if (r.hash !== runHash) { announce(); return true; } return false; });
-      } else if (r && r.auth === false) put('tylerPw', null);
+      } else if (r && r.auth === false) kput('tylerPw', null);
       return false;
     }).catch(function () { return false; });
   }
@@ -181,10 +218,44 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
   }
   // Defer until this document has finished parsing: document.open()/write() during parsing would
   // append the app under the loader instead of replacing it.
+  // 36f release 1: joining by QR. The code is swapped for this phone's own token (redeemInvite); the screen then asks "Who is this?" as after a password
+  var jAct = null;
+  function ask(text, yes, no, then) {   // a plain question in place of the form; then(true) for the first button, then(false) for the second
+    $('f').style.display = 'none'; status('');
+    $('jt').textContent = text; $('jy').textContent = yes; $('jn').textContent = no || ''; $('jn').style.display = no ? 'block' : 'none';
+    jAct = then; $('j').style.display = 'block';
+  }
+  $('jy').addEventListener('click', function () { var f = jAct; jAct = null; $('j').style.display = 'none'; if (f) f(true); });
+  $('jn').addEventListener('click', function () { var f = jAct; jAct = null; $('j').style.display = 'none'; if (f) f(false); });
+  function go() { var pw = kget('tylerPw'); if (pw) launch(pw); else show(); }
+  function joinFailed(j, msg) {
+    if (isTok(kget('tylerPw'))) { ask(msg, 'OK', '', go); return; }   // this phone already opens a house: back to it
+    useApi(j.api); show(msg + ' Or type the family password.');   // a new phone: the password for the house it was invited to
+  }
+  function redeem(j) {
+    if (L.pfx(j.api)) crestName();
+    status('Joining\u2026');
+    fetch(j.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'redeemInvite', args: [j.inv, deviceName()] }), redirect: 'follow' })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (r && r.ok && isTok(r.token)) { useApi(j.api); remember(); kput('tylerPw', r.token); start(r.token); return; }
+        joinFailed(j, r && /Too many/.test(String(r.msg || '')) ? 'Too many tries. Wait 10 minutes, then ask for a new code.' : 'That code has been used or has run out. Ask for a new one.');
+      }).catch(function () { joinFailed(j, 'No connection. Scan the code again when you are online.'); });
+  }
+  function join(j) {
+    var had = get(L.pfx(j.api) + 'tylerPw');
+    if (isTok(had)) { useApi(j.api); remember(); launch(had); return; }   // this phone already opens that house
+    if (isTok(kget('tylerPw')) && j.api !== API) {   // a phone that opens another house: only with a yes (a link can be sent by anyone)
+      crestName();
+      ask('This phone already opens House Crest for another house. Join this one too? Only join if you know who gave you the code.', 'Join', 'Not now', function (yes) { if (yes) redeem(j); else go(); });
+      return;
+    }
+    redeem(j);
+  }
   setTimeout(function () {
-    var pw = get('tylerPw');
-    if (pw) launch(pw);
-    else show();
+    if (JOIN && JOIN.bad) { ask('This invite link is not complete. Ask for a new code.', 'OK', '', go); return; }
+    if (JOIN) { join(JOIN); return; }
+    go();
   }, 0);
   $('f').addEventListener('submit', function (ev) {
     ev.preventDefault();
