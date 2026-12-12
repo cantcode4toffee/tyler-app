@@ -16,10 +16,14 @@ window.__crestLoader = (function () {
     for (i = 0; i < u.length; i++) { h ^= u.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
     return 'hc' + ('0000000' + h.toString(16)).slice(-8) + ':';
   }
-  return { home: home, ok: ok, pfx: pfx };
+  // 36f release 2 (v27.14): which site this is. true = the first house's own site (cantcode4toffee.github.io/tyler-app), where the first house still
+  // gets its screen from its own backend (getPage). pwa/build_sites.py writes false here for housecrest.app, the new families' site.
+  var homeSite = true;
+  return { home: home, ok: ok, pfx: pfx, homeSite: homeSite };
 })();
 (function () {
   var t = 'dark', p = '';
+  if (!window.__crestLoader.homeSite) document.documentElement.className += ' fam';   // housecrest.app: the plain House Crest name, never the first house's mark
   try { var a = localStorage.getItem('crestApi'); p = window.__crestLoader.pfx(a); } catch (e) {}
   try { t = localStorage.getItem(p + 'tylerTheme') || 'dark'; } catch (e) {}
   if (t === 'auto') { try { t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; } catch (e) { t = 'dark'; } }
@@ -58,13 +62,20 @@ input{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border-radius
 button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;background:var(--gold);color:var(--on-gold);font-size:16px;font-weight:600}
 #e{color:var(--err);font-size:14px;min-height:18px;margin-top:10px;text-align:center}
 #s{color:var(--muted);font-size:14px;margin-top:6px;text-align:center}
+.fam #mk{display:none}
+#hc{display:none;width:72px;height:72px;border-radius:16px}
+.fam #hc{display:block}
+#nh{display:none;max-width:320px;text-align:center;font-size:16px;line-height:1.45}
+#nh a{color:var(--text)}
 </style>
 </head>
 <body>
 <svg class="m" id="mk" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b0f17" stroke="rgba(255,255,255,.14)" stroke-width="1"/><path d="M23.05 7.76L22.11 8.02L21.34 8.12L21.34 8.18L22.37 8.02L23.05 7.81ZM25.95 6.21L25.48 6.78L24.65 7.30L23.62 7.76L22.32 8.18L21.65 8.23L21.34 8.33L21.03 8.33L20.77 8.23L20.25 8.38L19.94 8.38L19.01 8.59L18.28 8.64L17.97 8.75L17.61 8.75L15.95 9.06L15.64 9.06L14.86 9.26L14.50 9.26L14.08 9.42L13.77 9.42L12.94 9.68L12.68 9.68L10.87 10.25L10.72 10.35L10.46 10.35L8.64 11.18L8.33 11.44L8.02 11.54L7.35 12.01L6.88 12.48L7.19 12.32L7.30 12.37L6.00 13.56L6.05 13.62L6.36 13.36L6.98 13.05L7.19 13.15L6.88 13.56L7.09 13.51L7.19 13.56L6.98 13.93L7.50 13.56L7.92 13.46L8.18 13.25L8.28 13.31L7.66 13.88L8.12 13.67L8.28 13.77L8.23 13.82L8.28 13.88L8.49 13.72L8.64 13.72L9.06 13.51L9.47 13.20L9.58 13.20L10.25 12.79L11.03 12.48L10.97 12.37L11.03 12.32L11.28 12.37L11.80 12.17L11.80 12.06L11.96 11.96L12.22 12.01L12.68 11.85L12.74 11.70L13.15 11.54L13.46 11.60L13.62 11.44L13.93 11.44L14.29 11.28L15.79 10.97L15.84 11.03L15.48 12.06L15.22 12.53L14.91 13.41L14.70 13.77L14.70 13.93L14.34 14.65L13.93 15.84L13.51 17.92L13.62 17.97L13.46 19.06L13.51 19.16L13.46 20.25L13.62 21.65L13.67 21.65L13.67 21.44L13.77 21.39L13.77 20.61L13.82 20.56L14.03 22.37L14.29 23.51L14.45 23.56L14.34 23.62L14.39 23.82L14.50 23.82L14.60 23.98L14.76 24.55L14.91 24.76L15.33 25.74L15.38 25.69L15.17 25.27L14.70 23.67L14.50 22.17L14.55 22.06L14.50 21.49L14.55 21.44L14.60 21.49L14.76 23.20L14.81 23.20L14.81 22.63L14.76 22.58L14.81 21.75L14.76 21.65L14.91 20.61L14.86 20.51L14.91 20.15L14.96 20.09L15.02 20.15L15.02 20.66L14.96 20.72L14.96 21.49L15.02 21.49L15.02 20.97L15.17 19.94L15.79 17.19L16.00 17.04L16.41 15.69L16.52 15.59L16.98 14.29L17.04 13.88L17.40 12.74L17.45 12.27L17.71 11.54L17.71 11.23L17.40 10.72L20.92 10.04L22.37 9.63L23.56 9.16L23.51 9.11L22.53 9.47L20.82 9.89L20.56 9.83L23.15 9.11L23.98 8.69L24.13 8.49L24.24 8.59L24.65 8.38L24.76 8.18L25.02 7.97L25.17 7.97L25.17 7.87L25.43 7.61L25.38 7.55L25.02 7.81L24.91 7.76L25.53 7.14L25.90 6.47ZM13.67 20.56L13.72 20.61L13.72 21.23L13.67 21.28L13.62 21.23L13.62 20.61ZM25.12 7.19L24.91 7.40L24.65 7.50L24.65 7.55L24.76 7.50L24.86 7.55L24.60 7.81L24.08 8.07L23.98 8.02L24.39 7.71L23.72 8.02L22.74 8.33L22.53 8.28L24.39 7.50L25.02 7.14Z" fill="#ffd277" fill-rule="evenodd"/></svg>
+<img id="hc" src="icons/icon-192.png" alt="">
 <h1 id="h">Tyler App</h1>
 <div id="j" role="alert"><p id="jt"></p><button type="button" id="jy">OK</button><button type="button" id="jn" class="alt">Not now</button></div>
 <form id="f"><input id="p" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><button type="submit">Unlock</button><div id="e"></div></form>
+<div id="nh"><p>Open House Crest from the link or the QR code your family gave you.</p><p><a href="start/">What is House Crest?</a></p></div>
 <div class="sweep" role="status"><span class="sr-only">Opening…</span></div>
 <div id="s"></div>
 <script>
@@ -85,8 +96,12 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
   })();
   var API = '', PFX = '';
   function crestName() { $('h').textContent = 'House Crest'; document.title = 'House Crest'; $('mk').style.display = 'none'; }   // another house: the plain name, not the first house's mark
-  function useApi(u) { API = L.ok(u) ? u : L.home; PFX = L.pfx(API); window.__crestApi = API; window.__crestSite = location.origin + location.pathname; if (PFX) crestName(); }
-  function remember() { put('crestApi', API === L.home ? null : API); }   // the first house is the default: nothing to remember
+  // housecrest.app has no default house: a phone opens only the house it joined (API stays '' until then)
+  function useApi(u) { API = L.ok(u) ? u : L.homeSite ? L.home : ''; PFX = L.pfx(API); window.__crestApi = API; window.__crestSite = location.origin + location.pathname; if (PFX || !L.homeSite) crestName(); }
+  function remember() { put('crestApi', API === L.home && L.homeSite ? null : API); }   // the first house is the default on its own site: nothing to remember there
+  // 36f release 2 (v27.14): where the screen comes from. Every house but the first one on its own site gets the screen from this site (app.html, with
+  // app.hash beside it) and only its data from its backend, so no other backend's page ever runs on this site (where the first house's sign-in is kept).
+  function fromSite() { return !L.homeSite || !!PFX; }
   useApi(get('crestApi'));
   function kget(k) { return get(PFX + k); }   // this house's own keys
   function kput(k, v) { put(PFX + k, v); }
@@ -98,6 +113,27 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
       .then(function (r) { return r.json(); });
   }
   function write(html) { document.open(); document.write(html); document.close(); }
+  function sha16(text) {   // the first 16 hex of SHA-256, as getPage makes its hash (null where the browser cannot work it out)
+    try {
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (b) {
+        return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').slice(0, 16);
+      }, function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  function siteScreen(have) {   // the screen from this site: {ok, hash} when the copy here is current, {ok, hash, html, src:'site'} when it is new
+    return fetch('app.hash?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('no app.hash'); return r.text(); }).then(function (h) {
+      h = String(h).trim();
+      if (!/^[0-9a-f]{16}$/.test(h)) return { ok: false, msg: 'Could not open the app' };
+      if (h === have) return { ok: true, hash: h };
+      return fetch('app.html?h=' + h, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('no app.html'); return r.text(); }).then(function (html) {
+        return sha16(html).then(function (x) {   // the two files are published together; a half-published pair is never kept
+          if (x !== null && x !== h) return { ok: false, msg: 'The app is being updated. Try again in a minute.' };
+          return { ok: true, hash: h, html: html, src: 'site' };
+        });
+      });
+    });
+  }
+  function screen(have) { return fromSite() ? siteScreen(have) : api(curPw, have); }
   function deviceName() {
     var u = navigator.userAgent || '', k = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'Device';
     var d = new Date(), mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
@@ -150,18 +186,22 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
   function setOk(k, v) { try { localStorage.setItem(PFX + k, v); return true; } catch (e) { return false; } }
   function dropCaches() { var ks = [], i, k; try { for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k && k.indexOf(PFX + 'cache:') === 0) ks.push(k); } } catch (e) { } ks.forEach(function (x) { put(x, null); }); }
   function savePage(r) {   // resolves true when the copy is kept
-    return idb('readwrite', function (st) { return st.put({ html: r.html, hash: r.hash, at: Date.now() }, PFX + 'page'); }).then(function (ok) {
-      if (ok) { kput('page:html', null); kput('page:hash', r.hash); kput('page:at', String(Date.now())); return true; }
-      kput('page:html', null); kput('page:hash', null);
+    var src = r.src === 'site' ? 'site' : '';   // v27.14: a copy from this site says so; a copy from a backend does not
+    return idb('readwrite', function (st) { return st.put({ html: r.html, hash: r.hash, at: Date.now(), src: src }, PFX + 'page'); }).then(function (ok) {
+      if (ok) { kput('page:html', null); kput('page:src', null); kput('page:hash', r.hash); kput('page:at', String(Date.now())); return true; }
+      kput('page:html', null); kput('page:hash', null); kput('page:src', null);
       if (!setOk('page:html', r.html)) { dropCaches(); if (!setOk('page:html', r.html)) return false; }
-      kput('page:hash', r.hash); kput('page:at', String(Date.now())); return true;
+      kput('page:hash', r.hash); kput('page:src', src || null); kput('page:at', String(Date.now())); return true;
     });
   }
   function loadPage() {   // the kept screen {html, hash}, or null; a copy an older loader left in localStorage is moved to IndexedDB first
+    // v27.14: a house that gets its screen from this site only ever opens a copy that came from this site (never one an older loader took from its backend)
+    var need = fromSite() ? 'site' : null;
     return idb('readonly', function (st) { return st.get(PFX + 'page'); }).then(function (rec) {
-      if (rec && rec.html && rec.hash && rec.hash === kget('page:hash')) return rec;
-      var html = kget('page:html'), hash = kget('page:hash');
-      if (html && hash) { var old = { html: html, hash: hash }; return savePage(old).then(function () { return old; }); }
+      if (rec && rec.html && rec.hash && rec.hash === kget('page:hash')) return !need || rec.src === need ? rec : null;
+      var html = kget('page:html'), hash = kget('page:hash'), src = kget('page:src') || '';
+      if (need && src !== need) return null;
+      if (html && hash) { var old = { html: html, hash: hash, src: src }; return savePage(old).then(function () { return old; }); }
       return null;
     });
   }
@@ -181,9 +221,9 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
     catch (e) { try { var ev = document.createEvent('Event'); ev.initEvent('tyler-update', false, false); window.dispatchEvent(ev); } catch (e2) { } }
   }
   function check() {   // resolves true when a copy newer than the one on screen is waiting
-    if (!curPw) return Promise.resolve(false);
+    if (!curPw && !fromSite()) return Promise.resolve(false);   // the site's screen needs no sign-in to look for a new copy
     if (kget('page:hash') && kget('page:hash') !== runHash) { announce(); return Promise.resolve(true); }   // already fetched, still waiting for a reload
-    return api(curPw, runHash).then(function (r) {
+    return screen(runHash).then(function (r) {
       if (r && r.ok && r.html && r.hash) {
         return savePage(r).then(function () { if (r.hash !== runHash) { announce(); return true; } return false; });
       } else if (r && r.auth === false) kput('tylerPw', null);
@@ -202,7 +242,7 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
         return;
       }
       status('Opening…');
-      api(pw, '').then(function (r) {
+      screen('').then(function (r) {
         if (r && r.auth === false) { rejected(r); return; }
         if (r && r.ok && r.html) { savePage(r); runHash = r.hash; write(r.html); return; }
         status((r && r.msg) || 'Could not open the app');
@@ -227,9 +267,10 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
   }
   $('jy').addEventListener('click', function () { var f = jAct; jAct = null; $('j').style.display = 'none'; if (f) f(true); });
   $('jn').addEventListener('click', function () { var f = jAct; jAct = null; $('j').style.display = 'none'; if (f) f(false); });
-  function go() { var pw = kget('tylerPw'); if (pw) launch(pw); else show(); }
+  function noHouse() { status(''); $('nh').style.display = 'block'; document.querySelector('.sweep').style.display = 'none'; }   // housecrest.app with no house joined yet
+  function go() { if (!API) { noHouse(); return; } var pw = kget('tylerPw'); if (pw) launch(pw); else show(); }
   function joinFailed(j, msg) {
-    if (isTok(kget('tylerPw'))) { ask(msg, 'OK', '', go); return; }   // this phone already opens a house: back to it
+    if (API && isTok(kget('tylerPw'))) { ask(msg, 'OK', '', go); return; }   // this phone already opens a house: back to it
     useApi(j.api); show(msg + ' Or type the family password.');   // a new phone: the password for the house it was invited to
   }
   function redeem(j) {
@@ -245,7 +286,7 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
   function join(j) {
     var had = get(L.pfx(j.api) + 'tylerPw');
     if (isTok(had)) { useApi(j.api); remember(); launch(had); return; }   // this phone already opens that house
-    if (isTok(kget('tylerPw')) && j.api !== API) {   // a phone that opens another house: only with a yes (a link can be sent by anyone)
+    if (API && isTok(kget('tylerPw')) && j.api !== API) {   // a phone that opens another house: only with a yes (a link can be sent by anyone)
       crestName();
       ask('This phone already opens House Crest for another house. Join this one too? Only join if you know who gave you the code.', 'Join', 'Not now', function (yes) { if (yes) redeem(j); else go(); });
       return;

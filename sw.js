@@ -1,6 +1,7 @@
 'use strict';
-var VERSION = 'tyler-app-v4';   // v4: only a good (ok) response for the app's own root is kept as the offline copy
+var VERSION = 'tyler-app-v5';   // v5 (v27.14): only the site's own root is the offline copy (never start/ or privacy/); app.html and app.hash always come from the network
 var PRECACHE = ['./', './index.html', './manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
+var ROOT = (function () { try { return new URL('./', self.location.href).pathname; } catch (e) { return '/'; } })();   // '/tyler-app/' on the first house's site, '/' on housecrest.app
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
@@ -20,7 +21,9 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;   // script.google.com, fonts etc. pass straight through
-  if (req.mode === 'navigate' && !/\/(index\.html)?$/.test(url.pathname)) return;   // any other page passes straight through
+  if (url.pathname === ROOT + 'app.html' || url.pathname === ROOT + 'app.hash') return;   // the screen: the loader keeps its own copy (IndexedDB) and checks the hash
+  var root = url.pathname === ROOT || url.pathname === ROOT + 'index.html';
+  if (req.mode === 'navigate' && !root) return;   // any other page (start/, privacy/) passes straight through
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(function (res) {
       if (res && res.ok && res.type === 'basic') { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put('./index.html', copy); }); }   // never keep an error page as the offline copy
