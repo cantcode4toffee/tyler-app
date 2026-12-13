@@ -267,7 +267,10 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
   }
   $('jy').addEventListener('click', function () { var f = jAct; jAct = null; $('j').style.display = 'none'; if (f) f(true); });
   $('jn').addEventListener('click', function () { var f = jAct; jAct = null; $('j').style.display = 'none'; if (f) f(false); });
-  function noHouse() { status(''); $('nh').style.display = 'block'; document.querySelector('.sweep').style.display = 'none'; }   // housecrest.app with no house joined yet
+  function noHouse() {   // housecrest.app with no house joined yet: a visitor, so show them what House Crest is (the line below stays as the fallback)
+    status(''); $('nh').style.display = 'block'; document.querySelector('.sweep').style.display = 'none';
+    try { location.replace('start/'); } catch (e) { /* the message and its link are already on screen */ }
+  }
   function go() { if (!API) { noHouse(); return; } var pw = kget('tylerPw'); if (pw) launch(pw); else show(); }
   function joinFailed(j, msg) {
     if (API && isTok(kget('tylerPw'))) { ask(msg, 'OK', '', go); return; }   // this phone already opens a house: back to it
