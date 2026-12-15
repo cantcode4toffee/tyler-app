@@ -1435,6 +1435,8 @@ html[data-theme=light] .cal-mcard .cc.td .n{color:#211D18}
 .hb-roundel.xs{width:20px;height:20px;box-shadow:none;flex:none}.hb-roundel.xs svg{color:var(--gold-text)}
 .c7 .wk-main{padding-top:0;align-self:center}
 .ci-stat{margin-top:10px;font-size:14px;color:var(--gold);overflow-wrap:anywhere}
+.cl-row{padding:2px 0 12px;margin-bottom:12px;border-bottom:1px solid var(--line)}.cl-row .cl-t{display:flex;align-items:center;gap:4px;overflow-wrap:anywhere}.cl-row .cl-acts{gap:8px;margin-top:8px}.cl-warn{color:var(--danger);margin-top:3px}
+.cl-seg .seg{flex-wrap:wrap;justify-content:flex-start}.cl-seg .seg button{flex:0 1 auto;padding-left:18px;padding-right:18px}.cl-help p{margin:6px 0}
 .ci-stat:empty{display:none}
 .ci-stat .btn{margin-top:8px}
 .set-chips{position:sticky;top:0;z-index:5;margin:0 -16px 4px;padding:6px 16px;background:var(--sheet)}
@@ -3236,7 +3238,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.16 · Settings tidy for every family';
+var VERSION = 'House Crest v27.19 · Calendars from a link';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -13412,11 +13414,71 @@ function openSchoolEvent(e) {
     }
   });
 }
+function openLinkEvent(e) {   // 36cr (v27.19): a date from a synced calendar link is read-only here
+  var pp = Array.isArray(e.people) ? e.people : [], nm = e.link || 'a linked calendar', all = pp.length >= calPeople().length;
+  var h = '<div style="font-size:20px;font-weight:600;overflow-wrap:anywhere;margin-bottom:6px">' + esc(stripTitle(e.title)) + '</div>' +
+    '<div class="sm" style="margin-bottom:8px">' + esc(evWhen(e)) + '</div>' +
+    '<div class="row wrap sp-b"><span class="tag">' + tic('calendar', 13) + ' ' + esc(nm) + '</span>' +
+    (all ? '<span class="tag">Everyone</span>' : pp.map(function (w) { return '<span class="tag"><span class="' + dotCls(w) + '" style="display:inline-block;margin-right:5px"></span>' + esc(w) + '</span>'; }).join('')) +
+    (e.vis === 'private' ? '<span class="tag">' + tic('lock', 13) + ' Just them</span>' : '') + '</div>' +
+    '<div class="sm muted">From the ' + esc(nm) + ' calendar link. Change it in that calendar: it updates here within a few hours.</div>' +
+    (isKid() ? '' : '<div class="sheet-f"><button class="btn" data-act="lkcopy">Copy as my own event</button></div>');
+  var s = openSheet('Linked calendar', h);
+  bindActs(s.body, {
+    lkcopy: function () { s.close(); openEventSheet(null, e.date, { title: stripTitle(e.title), date: e.date, endDate: e.endDate || '', allDay: !!e.allDay, start: e.start || '', end: e.end || '', people: pp.slice() }); }
+  });
+}
+// 36cr (v27.19): Add a calendar link. done(links) runs after a link is kept (links = the new list) or a copy finished (no list)
+function openCalLinkAdd(done) {
+  var st = { who: '', vis: 'shared', mode: 'sync' }, busyNow = false;
+  var seg = function (id, act, opts, on) { return '<div class="seg" id="' + id + '" style="margin:0">' + opts.map(function (o) { return '<button class="' + (o[0] === on ? 'on' : '') + '" data-act="' + act + '" data-v="' + esc(o[0]) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>'; };
+  var MODEH = { sync: 'The dates show on your calendar and follow the other calendar, checked every few hours. You change them there, not here.',
+    once: 'The dates are copied in now as normal events you can change. The link is not kept.' };
+  var h = '<div class="fld"><label class="f">Calendar link</label><input name="cl_url" type="text" inputmode="url" placeholder="https:// or webcal://" autocomplete="off" autocapitalize="off" spellcheck="false"></div>' +
+    '<div class="fld"><label class="f">Name</label><input name="cl_name" type="text" maxlength="40" placeholder="Swim club" autocomplete="off"></div>' +
+    '<div class="fld"><label class="f">Whose</label><div class="cl-seg">' + seg('cl-who', 'clwho', [['', 'Everyone']].concat(calPeople().map(function (p) { return [p, p]; })), '') + '</div></div>' +
+    '<div class="fld" id="cl-visf" hidden><label class="f">Who sees the dates</label>' + seg('cl-vis', 'clvis', [['shared', 'Everyone'], ['private', 'Just them']], 'shared') + '</div>' +
+    '<div class="fld"><label class="f">How</label>' + seg('cl-mode', 'clmode', [['sync', 'Keep in sync'], ['once', 'Copy in once']], 'sync') + '<div class="help" id="cl-modeh">' + esc(MODEH.sync) + '</div></div>' +
+    '<details class="sch-more cl-help"><summary>Where do I find my calendar’s link?</summary><div class="sm">' +
+    '<p><b>Google Calendar</b> (on a computer): Settings, pick the calendar, then <i>Secret address in iCal format</i>.</p>' +
+    '<p><b>iPhone (iCloud)</b>: in the Calendar app tap Calendars, the ⓘ by the calendar, turn on <i>Public Calendar</i> and Share Link.</p>' +
+    '<p><b>Outlook</b>: Settings, Calendar, Shared calendars, <i>Publish a calendar</i>, then copy the ICS link.</p>' +
+    '<p class="muted">Clubs and schools often show a <i>Subscribe</i> or <i>iCal</i> link on their website.</p></div></details>' +
+    '<div class="sheet-f"><button class="btn gold block" data-act="clgo" id="cl-go">Add calendar</button></div><div class="ci-stat" id="cl-stat" aria-live="polite"></div>';
+  var s = openSheet('Add a calendar link', h);
+  function pick(el) { [].forEach.call(el.parentNode.children, function (b) { b.classList.toggle('on', b === el); }); }
+  function say(t) { var e = s.body.querySelector('#cl-stat'); if (e) e.textContent = t; }
+  bindActs(s.body, {
+    clwho: function (el) { if (busyNow) return; st.who = el.getAttribute('data-v'); pick(el); var f = s.body.querySelector('#cl-visf'); if (f) f.hidden = !st.who; if (!st.who) st.vis = 'shared'; },
+    clvis: function (el) { if (busyNow) return; st.vis = el.getAttribute('data-v') === 'private' ? 'private' : 'shared'; pick(el); },
+    clmode: function (el) { if (busyNow) return; st.mode = el.getAttribute('data-v') === 'once' ? 'once' : 'sync'; pick(el); var hh = s.body.querySelector('#cl-modeh'); if (hh) hh.textContent = MODEH[st.mode]; var g = s.body.querySelector('#cl-go'); if (g) g.textContent = st.mode === 'once' ? 'Copy it in' : 'Add calendar'; },
+    clgo: async function (btn) {
+      if (busyNow) return;
+      var url = String(val(s.body, 'cl_url') || '').trim(), name = String(val(s.body, 'cl_name') || '').trim();
+      if (!/^(webcal|https?):\/\/\S{4,}$/i.test(url)) { toast('Paste a link that starts with https:// or webcal://', 'err'); return; }
+      if (!name) { if (st.mode === 'once') name = 'Calendar'; else { toast('Give the calendar a name', 'err'); return; } }
+      var rec = { url: url, name: name, who: st.who, vis: st.who ? st.vis : 'shared', mode: st.mode };
+      busyNow = true; btn.setAttribute('disabled', 'disabled'); say(st.mode === 'once' ? 'Starting…' : 'Reading the calendar…');
+      try {
+        var r, n = 0;
+        do {
+          r = await call('addCalLink', rec, PROFILE); n++;
+          if (st.mode === 'once' && r && r.done === false) say('Copied ' + Math.min(r.total || 0, (r.created || 0) + (r.skipped || 0) + (r.series || 0) + (r.failed || 0)) + ' of ' + (r.total || 0) + '…');
+        } while (st.mode === 'once' && r && r.done === false && n < 200 && !s.closed);
+        if (st.mode === 'once' && r && r.done) { toast('Copied ' + ((r.created || 0) + (r.series || 0)) + ' dates (' + (r.skipped || 0) + ' already there)', 'ok'); calReset(); s.close(); if (done) done(null); }
+        else if (st.mode === 'sync' && r && r.ok) { toast('Linked ' + name + ': ' + (r.n || 0) + ' dates', 'ok'); calReset(); s.close(); if (done) done(r.links || null); }
+      } catch (e) { say(''); if (!e.quiet) toast(e.message, 'err'); else toast('Only a grown-up can add a calendar', 'err'); }
+      finally { busyNow = false; if (btn.isConnected) btn.removeAttribute('disabled'); }
+    }
+  });
+  setTimeout(function () { var i = s.body.querySelector('[name=cl_url]'); if (i && !s.closed) i.focus(); }, 320);
+}
 function openEventDetails(id) {
   var e = EVX[id]; if (!e) return;
   if (e.source === 'bankhol') { openBankHolEvent(e); return; }
   if (e.source === 'pet') { openPetEvent(e); return; }   // 35w-2: a pet's birthday is read-only
   if (e.source === 'school') { openSchoolEvent(e); return; }
+  if (e.source === 'link') { openLinkEvent(e); return; }   // 36cr: a synced calendar link
   var mine = e.vis !== 'private' || !e.owner || e.owner === PROFILE, desc = cleanDesc(e.desc), rec = !!e.recurring;
   var h = '<div style="font-size:20px;font-weight:600;overflow-wrap:anywhere;margin-bottom:6px">' + esc(stripTitle(e.title)) + '</div>' +
     '<div class="sm" style="margin-bottom:8px">' + esc(evWhen(e)) + '</div>' +
@@ -19073,7 +19135,7 @@ async function openSettings(want) {
   var pkAt = SECS.length - 1; SECS.forEach(function (y, k) { if (y[0] === 'widget') pkAt = k; });   // v27.16: Pink sits with the other tabs, before Widget
   if (pinkSetOn()) SECS.splice(pkAt, 0, ['pink', 'Pink']);   // whoever can change a Pink, owns one or may start one (35c)
   if (hhOwnerMe()) SECS.unshift(['admin', 'Admin']);   // phase 35b: the household's owners get Admin first
-  var SEC_DESC = { general: 'You, how the app looks, your bar and your PIN.', home: 'What shows on your Home screen.', calendar: 'Schools and one-off calendar jobs. Bank holidays are in Admin.',
+  var SEC_DESC = { general: 'You, how the app looks, your bar and your PIN.', home: 'What shows on your Home screen.', calendar: 'Schools, calendars from a link and one-off calendar jobs. Bank holidays are in Admin.',
     food: 'Meal planning, preferences and pantry.', notes: 'How tick boxes behave in your notes.', fitness: (hhProg() ? (hhSuper() ? 'Marathon date, plan start dates and training plans.' : 'Race date, plan start dates and units.') : 'Plan start dates and units.'),
     se: 'Your businesses and jobs: names, types, rates and order.', widget: hhSuper() ? 'Today on your iPhone home screen.' : 'iPhone only: today on your home screen, with the free Scriptable app.',   // v27.16: Android phones see this too
     pink: 'Your cycle tracker, and who can see it.', advanced: hhSuper() ? 'Hide money amounts, diagnostics and app version.' : 'Hide money amounts, updates and the app version.', admin: 'Who is in the family, what each person can open, and where you live.' };
@@ -19107,14 +19169,8 @@ async function openSettings(want) {
   P.calendar = '<div class="sech" style="margin-top:0">Schools</div><div id="sch-box"></div>' +
     '<div class="sech">Calendar tidy-up</div><div class="card"><p class="sm muted sp-b">One-off jobs for the Calendar tab. Each one asks first.</p><div class="gap">' +
     '<button class="btn danger block" data-act="clearcal">Clear calendar events…</button></div></div>' +
-    '<div class="sech">Copy a calendar in once</div><div class="card" id="ci-card"><p class="sm muted sp-b">Copies every date from another calendar feed into the ' + esc(appName()) + ' calendar, one time. It does not stay synced and nothing is saved about the address.</p>' +
-    '<div class="fld"><label class="f">Calendar address</label><input name="ci_url" type="text" inputmode="url" placeholder="webcal://…" autocomplete="off" autocapitalize="off" spellcheck="false" data-enter="cicopy"></div>' +
-    '<div class="fld"><label class="f">Dates</label><div class="seg" id="ci-range" style="margin:0"><button data-act="cirange" data-v="future">From today</button><button class="on" data-act="cirange" data-v="recent">Last 6 months on</button><button data-act="cirange" data-v="all">Everything</button></div></div>' +
-    '<label class="tkrow" id="ci-tidyrow"><input type="checkbox" name="ci_tidy" checked><div class="grow sm">Also take away older dates (before the last 6 months) that an earlier copy made today for this person</div></label>' +
-    '<div class="fld"><label class="f">Whose calendar</label><div class="seg" id="ci-who" style="margin:0">' + PROFILES.map(function (p) { return '<button class="' + (p === PROFILE ? 'on' : '') + '" data-act="ciwho" data-v="' + esc(p) + '">' + esc(p) + '</button>'; }).join('') + '</div></div>' +
-    '<div class="fld"><label class="f">Who sees them</label><div class="seg" id="ci-vis" style="margin:0"><button class="on" data-act="civis" data-v="private">Just them</button><button data-act="civis" data-v="shared">Everyone</button></div></div>' +
-    '<button class="btn gold block" data-act="cicopy" id="ci-go">Copy it in</button>' +
-    '<div class="ci-stat" id="ci-stat" aria-live="polite"></div></div>';
+    '<div class="sech">Calendars from a link</div><div class="card" id="cl-card"><p class="sm muted sp-b">Show another calendar here: a club, a work rota, your own Google or iPhone calendar.</p>' +   // 36cr (v27.19): this card also does the old one-time copy (Copy in once)
+    '<div id="cl-list">' + skel(1) + '</div><button class="btn gold block" data-act="cladd">Add a calendar link</button></div>';
   P.food = '<div class="sech" style="margin-top:0">Meals we plan</div><div class="card"><p class="sm muted sp-b">Pick the meals your family plans. Dinner is always the main one.</p>' +
     MEAL_ORDER.map(function (k) { return '<label class="sw" style="margin:6px 0"><input type="checkbox" data-chg="mealsw" data-k="' + k + '"' + (mealsOn().indexOf(k) >= 0 ? ' checked' : '') + '><span class="tg"></span><span>' + MEAL_LABEL[k] + '</span></label>'; }).join('') + '</div>' +
     '<div class="sech">Meal preferences</div><div class="card"><p class="sm muted sp-b">' + (hhSuper() ? 'The Friday planner follows these when planning dinners.' : 'What your family likes and avoids when you plan dinners.') + '</p><div id="prefs-box">' + skel(3) + '</div>' +
@@ -19296,31 +19352,31 @@ async function openSettings(want) {
       catch (e) { toast(e.message, 'err'); }
     });
   }
-  var ciRange = 'recent', ciVis = 'private', ciBusy = false, ciUrl = '', ciWho = PROFILE;
-  function ciSay(t, carry) {
-    var e = s.body.querySelector('#ci-stat'); if (!e) return;
-    e.innerHTML = esc(t) + (carry ? ' <button class="btn sm" data-act="cicarry">Carry on</button>' : '');
+  // 36cr (v27.19): calendars from a link. The server keeps the addresses; a phone only sees {id, name, who, vis, n, checked, ok}.
+  var CL = null, clLoading = false;
+  function clWhen(iso) {
+    var d = new Date(iso); if (!iso || isNaN(d.getTime())) return '';
+    var hm = hbHM(('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2));
+    return ymd(d) === ymd(new Date()) ? 'checked ' + hm : 'checked ' + d.getDate() + ' ' + MON[d.getMonth()] + ', ' + hm;
   }
-  async function ciRun() {   // the server copies in slices (about 4 minutes each) and remembers where it got to, so calling again carries on
-    var go1 = s.body.querySelector('#ci-go'), r, n = 0;
-    ciBusy = true; if (go1) go1.setAttribute('disabled', 'disabled');
-    ciSay('Starting…');
-    try {
-      do {
-        var tdEl = s.body.querySelector('[name="ci_tidy"]');
-        r = await call('importCalendarOnce', ciUrl, ciWho, { range: ciRange, vis: ciVis, tidy: ciRange === 'recent' && !!(tdEl && tdEl.checked) });
-        n++;
-        if (!r.done && r.msg && /^Removed/.test(r.msg)) ciSay(r.msg + '…'); else if (!r.done) ciSay('Copied ' + Math.min(r.total || 0, (r.created || 0) + (r.skipped || 0) + (r.series || 0) + (r.failed || 0)) + ' of ' + (r.total || 0) + '…');
-      } while (r && r.done === false && n < 200 && !s.closed);
-      if (r && r.done) {
-        ciSay(''); toast('Copied ' + ((r.created || 0) + (r.series || 0)) + ' dates (' + (r.skipped || 0) + ' already there)' + (r.removed > 0 ? ' · ' + r.removed + ' older dates taken away' : '') + (r.failed > 0 ? ' · ' + r.failed + ' couldn’t be copied' : ''), 'ok'); calReset();
-        var ui = s.body.querySelector('[name="ci_url"]'); if (ui) ui.value = ''; ciUrl = '';
-      }
-    } catch (e) {
-      if (!s.closed) ciSay('Stopped: ' + e.message + '. Nothing is lost, it carries on from where it got to.', true);
-      calReset();
-    } finally { ciBusy = false; if (go1 && go1.isConnected) go1.removeAttribute('disabled'); }
+  function clDraw() {
+    var box = s.body.querySelector('#cl-list'); if (!box) return;
+    if (!CL) { box.innerHTML = skel(1); return; }
+    box.innerHTML = !CL.length ? '<p class="sm muted" style="margin:0 0 12px">No calendars linked yet.</p>' : CL.map(function (l) {
+      var bits = [l.who || 'Everyone', l.vis === 'private' ? 'just them' : 'everyone sees', 'keeps in sync', l.n + (l.n === 1 ? ' date' : ' dates')];
+      if (l.checked) bits.push(clWhen(l.checked));
+      return '<div class="cl-row"><div class="cl-t">' + tic('calendar', 16) + ' <b>' + esc(l.name) + '</b></div><div class="xs muted">' + esc(bits.join(' · ')) + '</div>' +
+        (l.ok ? '' : '<div class="xs cl-warn">' + (l.checked ? 'It could not be read last time. The dates it gave before stay.' : 'Not read yet.') + '</div>') +
+        '<div class="row wrap cl-acts"><button class="btn sm" data-act="clkeep" data-id="' + esc(l.id) + '">Stop syncing, keep the dates</button><button class="btn sm danger" data-act="cldel" data-id="' + esc(l.id) + '">Remove</button></div></div>';
+    }).join('');
   }
+  function clLoad() {
+    if (clLoading) return; clLoading = true;
+    call('getCalLinks').then(function (r) { CL = (r && r.links) || []; clLoading = false; if (!s.closed) clDraw(); },
+      function (e) { clLoading = false; var b = s.body.querySelector('#cl-list'); if (b && !s.closed) b.innerHTML = '<p class="sm muted" style="margin:0 0 12px">' + esc(e.quiet ? 'Only a grown-up can see these.' : 'Could not load: ' + e.message) + '</p>'; });
+  }
+  function clById(id) { return (CL || []).filter(function (l) { return l.id === id; })[0]; }
+  if (sec === 'calendar') clLoad();   // 36cr: the calendar links, read when the Calendar section is open
   function saveKeys(btn, patch) {   // one section card saves only its own keys; post-save updates are keyed on what changed
     busy(btn, async function () {
       try {
@@ -19386,17 +19442,26 @@ async function openSettings(want) {
       });
     },
     clearcal: function () { openClearCalendars(); },
-    ciwho: function (el) { if (ciBusy) return; ciWho = el.getAttribute('data-v'); [].forEach.call(el.parentNode.children, function (b) { b.classList.toggle('on', b === el); }); },
-    cirange: function (el) { ciRange = { all: 'all', recent: 'recent' }[el.getAttribute('data-v')] || 'future'; var tr = s.body.querySelector('#ci-tidyrow'); if (tr) tr.hidden = ciRange !== 'recent'; [].forEach.call(el.parentNode.children, function (b) { b.classList.toggle('on', b === el); }); },
-    civis: function (el) { ciVis = el.getAttribute('data-v') === 'shared' ? 'shared' : 'private'; [].forEach.call(el.parentNode.children, function (b) { b.classList.toggle('on', b === el); }); },
-    cicopy: async function (btn) {
-      if (ciBusy) return;
-      var url = String(val(s.body, 'ci_url') || '').trim();
-      if (!/^(webcal|https):\/\/\S{4,}$/i.test(url)) { toast('Paste a webcal:// or https:// calendar address', 'err'); return; }
-      if (!(await askConfirm('Copy every date from this calendar into the ' + appName() + ' calendar once? It won’t stay synced.', 'Copy it in'))) return;
-      ciUrl = url; ciRun();
+    cladd: function () { openCalLinkAdd(function (links) { if (links) CL = links; if (!s.closed) clDraw(); }); },   // a copy-in-once leaves the list as it was
+    clkeep: async function (btn) {
+      var l = clById(btn.getAttribute('data-id')); if (!l) return;
+      if (!(await askConfirm('Stop syncing ' + l.name + '? Its dates are copied in as normal events you can change, and the link is forgotten.', 'Stop syncing'))) return;
+      busy(btn, async function () {
+        try {
+          var r, n = 0;
+          do { r = await call('keepCalLink', l.id); n++; if (r && r.done === false) btn.textContent = 'Copying ' + Math.min(r.total || 0, (r.created || 0) + (r.skipped || 0) + (r.series || 0)) + ' of ' + (r.total || 0) + '…'; } while (r && r.done === false && n < 60 && !s.closed);
+          if (r && r.done) { toast('Kept ' + ((r.created || 0) + (r.series || 0) + (r.skipped || 0)) + ' dates from ' + l.name, 'ok'); CL = r.links || null; calReset(); if (!s.closed) { clDraw(); if (!CL) clLoad(); } }
+        } catch (e) { if (!e.quiet) toast(e.message, 'err'); }
+      });
     },
-    cicarry: function () { if (!ciBusy && ciUrl) ciRun(); },
+    cldel: async function (btn) {
+      var l = clById(btn.getAttribute('data-id')); if (!l) return;
+      if (!(await askConfirm('Remove ' + l.name + '? Its dates go from the calendar.', 'Remove', true))) return;
+      busy(btn, async function () {
+        try { var r = await call('removeCalLink', l.id); CL = r.links || null; toast('Removed ' + l.name, 'ok'); calReset(); if (!s.closed) { clDraw(); if (!CL) clLoad(); } }
+        catch (e) { if (!e.quiet) toast(e.message, 'err'); }
+      });
+    },
     diagrefresh: function () { drawDiag(); },
     updcheck: function (btn) {
       busy(btn, async function () {
@@ -19457,6 +19522,7 @@ async function openSettings(want) {
         if (show) { void d.offsetWidth; d.classList.add(fwd ? 'in-r' : 'in-l'); }
       });
       s.body.scrollTop = 0; chipView();
+      if (k === 'calendar' && !CL) clLoad();   // 36cr
     },
     schon: function (el) { var x = schools[+el.getAttribute('data-i')]; if (x) schChange(function () { x.on = el.checked; }); },
     schmode: function (el) { var x = schools[+el.getAttribute('data-i')], v = el.getAttribute('data-v') === 'all' ? 'all' : 'key'; if (x && x.mode !== v) schChange(function () { x.mode = v; }); },
