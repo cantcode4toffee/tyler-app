@@ -953,6 +953,7 @@ html[data-theme=dark] .hb-disc{color:#111317}
 .hb-strip span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hb-strip i{font-style:normal;font-weight:600;color:var(--accent)}
 .hb-strip:active{background:var(--card2)}
+.hb-strip.tmr{height:auto;min-height:44px;padding:11px 16px;line-height:1.35}.hb-strip.tmr span{white-space:normal;overflow-wrap:anywhere}
 /* Tonight */
 .card.tonight{padding:0;overflow:hidden;cursor:pointer}
 .tonight .tn-row{display:flex;min-height:96px}
@@ -1000,7 +1001,7 @@ html[data-theme=dark] .tn-t{background:linear-gradient(135deg,#6B4018,#33200C)}
 .rm-row .me .w{min-width:0}
 .rm-row .me .w.miss{color:var(--warn)}
 .rm-row .rc{flex:none;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
-.rm-row .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-row .t{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}   /* v27.18: a reminder's title wraps to two lines, then ... */
 .rm-card.tab .rm-row.fin{opacity:.6}
 .hb-fold{display:flex;align-items:center;justify-content:space-between;width:calc(100% + 32px);min-height:52px;margin:8px -16px 0;padding:0 16px;border-top:1px solid var(--hair);font-weight:600;font-size:var(--fs-md);color:var(--ink-soft);background:none;text-align:left}
 .hb-fold svg{color:var(--muted)}
@@ -1138,7 +1139,7 @@ a.fl-c{text-decoration:none;color:inherit}.fl-c .btn.sm{text-decoration:none;fle
 .wk-row.today .wk-chip{background:var(--gold-dim)}.wk-row.today .wk-chip small{color:var(--gold)}
 .wk-main{flex:1;min-width:0;padding-top:1px}
 .wk-l{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-top:3px;min-width:0}
-.wk-l .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.wk-l .t{overflow:hidden;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .wk-l .rtile{width:16px;height:16px;border-radius:5px;font-size:10px;flex:none}
 .wk-l svg{color:var(--gold);flex:none}
 .wk-more{flex:none;color:var(--gold);font-weight:600}
@@ -1401,6 +1402,8 @@ html[data-theme=light] .cal-mcard .cc.td .n{color:#211D18}
 .ad-chip{flex:none;height:40px;padding:0 15px;border-radius:20px;background:var(--card2);color:var(--ink-soft);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;white-space:nowrap}
 .ad-chip.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
 .ad-chip.ghost{background:none;border:1px dashed var(--line);color:var(--muted)}
+.ad-sel{flex:1 1 0;min-width:0;width:auto;height:40px;border-radius:20px;background-color:var(--card2);color:var(--ink);font-weight:600;font-size:14px;border:1px solid transparent;padding:0 32px 0 15px}   /* v27.18: a reminder's time and repeat, one row */
+.ad-mv{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:2px;padding:6px 2px;border-bottom:1px solid var(--hair);background:none;color:var(--accent);font-weight:600;font-size:14px;text-align:left}
 .ad-times{display:flex;align-items:center;gap:8px;margin-top:10px}
 .ad-times input{width:auto;flex:1;min-height:44px;border-radius:12px;background:var(--card);font-weight:600;color:var(--ink)}
 .ad-times .to{color:var(--muted);font-size:13px;flex:none}
@@ -1996,8 +1999,6 @@ html[data-theme=dark] .tp-pic .tp-pc{filter:brightness(.82)}
 .pet-ph input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .pet-sheet{white-space:pre-wrap;font-size:var(--fs-sm);line-height:1.5;overflow-wrap:anywhere}
 .pet-sitf .btn{flex:1}
-.ren-total{text-align:center;padding:16px}.ren-sum{font-family:var(--serif);font-weight:600;font-size:34px;color:var(--gold-text);line-height:1.2}
-.ren-row .nm .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pet-print{display:none}
 @media print{
   body.pets-print > *:not(#pet-print){display:none!important}
@@ -3235,7 +3236,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.17 · Speed and offline';
+var VERSION = 'House Crest v27.18 · Calendar and Reminders fixes';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -5722,9 +5723,9 @@ var HC = {
       if (timed && !lined) h += '<div class="hb-now" aria-hidden="true"><i></i></div>';
     }
     h += ccHtml(ccList(d), true);   // v27.08: what the other grown-up added or deleted, until you say OK (was in To do today)
-    if (homeTod() !== 'e') {   // before 18:00 Tomorrow is one line (it opens Week ahead); from 18:00 the full list follows in this card
-      var t0 = tl[0], txt = !t0 ? 'Nothing on yet' : briefCut(stripTitle(t0.title), 26) + ', ' + (t0.allDay || !t0.start ? 'all day' : hbHM(t0.start)) + (tl.length > 1 ? ' +' + (tl.length - 1) : '');
-      h += '<button class="hb-strip" data-act="wkopen"><span><i>Tomorrow</i> · ' + esc(txt) + '</span><span style="flex:none;overflow:visible">›</span></button>';
+    if (homeTod() !== 'e') {   // before 18:00 Tomorrow is a line of every event, "; " between them, wrapping (v27.18); it opens Month on tomorrow. From 18:00 the full list follows in this card
+      var txt = !tl.length ? 'Nothing on yet' : tl.map(function (e) { return stripTitle(e.title) + ', ' + (e.allDay || !e.start ? 'all day' : hbHM(e.start)); }).join('; ');
+      h += '<button class="hb-strip tmr" data-act="ccopen" data-d="' + esc(homeTomorrow(d)) + '"><span><i>Tomorrow</i> · ' + esc(txt) + '</span><span style="flex:none;overflow:visible">›</span></button>';
     } else {
       h += '<div class="hb-sub3">Tomorrow</div><div class="tmw">' + (tl.length ? tl.map(function (e, i) { return hbEvRowHtml(e, { first: i === 0 }); }).join('') : '<p class="hb-voice hb-none">Nothing on</p>') + '</div>';
     }
@@ -6482,8 +6483,7 @@ function wkDayHtml(day, i, today) {
   var off = schOffList(day.schools_closed, day.school_closed ? { closed: true, label: day.school_label } : null), offKids = [];
   off.forEach(function (o) { o.kids.forEach(function (k) { if (offKids.indexOf(k) < 0) offKids.push(k); }); });
   if (off.length && !(day.events || []).some(function (e) { return e.school; })) items.unshift('<span class="wk-sc">' + ico('school', 16) + '</span><span class="t">' + esc(off.map(schOffText).join('; ')) + '</span>');   // the closure is named even when the school's own date is not in the list
-  var shown = items.slice(0, 2), extra = items.length - shown.length;
-  var lines = shown.map(function (x, k) { return '<div class="wk-l">' + x + (extra > 0 && k === shown.length - 1 ? '<span class="wk-more">+' + extra + '</span>' : '') + '</div>'; }).join('');
+  var lines = items.map(function (x) { return '<div class="wk-l">' + x + '</div>'; }).join('');   // v27.18: every line shows (was two and "+N"); a long title wraps onto a second line
   var dt = fromYmd(day.date);
   return '<div class="wk-row' + (i === 0 ? ' first' : '') + (day.date === today ? ' today' : '') + '"><div class="wk-side"><div class="hb-dr' + (day.date === today ? ' today' : '') + '"><small>' + DOW[(dt.getDay() + 6) % 7] + '</small><b>' + dt.getDate() + '</b></div>' + (off.length ? '<span class="wk-ns hb-cap warn" title="' + esc(off.map(schOffText).join('; ')) + '">No school</span>' + (offKids.length ? '<span class="wk-nk">' + esc(offKids.join(', ')) + '</span>' : '') : '') + '</div>' +
     '<div class="wk-main">' + lines + '</div></div>';
@@ -7144,7 +7144,7 @@ function remTick(id, key, title) {
 function remOpen(id) {
   var r = remById(id);
   if (enReadTap(r)) return;
-  if (r) { openRemSheet(r); return; }
+  if (r) { if (r.renewal && r.type === 'due' && !isKid()) openRenewalSheet(r); else openRemSheet(r); return; }   // v27.18: a renewal opens its card (was only from the Renewals view)
   call('getReminders').then(function (res) { RM = res; remStore(); var r2 = remById(id); if (r2) openRemSheet(r2); else toast('That reminder is gone', 'err'); }, function (e) { toast(e.message, 'err'); });
 }
 var REM_ACTS = {
@@ -7223,7 +7223,7 @@ function remDaysCap(dd) {
 }
 // one reminder as a row of the page: row = { r: the reminder, o: the occurrence the row stands for (null: none left), k: 'now' | 'later' | 'soon' }
 function remPageRow(row, first, now) {
-  var r = row.r, o = row.o, today = now.slice(0, 10), over = remOver(o, today), cap = '', st = '', words = remWords(r), meta;
+  var r = row.r, o = row.o, today = now.slice(0, 10), over = remOver(o, today), cap = '', st = '', words = (r.renewal && !isKid() ? [r.provider, renCost(r)].filter(Boolean).concat(['']).join(' · ') : '') + remWords(r), meta;   // v27.18: a renewal says who it is with and what it costs (the Renewals view is gone)
   if (o) {
     if (o.type === 'due') { var dd = remDays(today, o.key); cap = dd < 0 ? remCap('danger', 'Overdue ' + (-dd) + ' day' + (dd === -1 ? '' : 's')) : remDaysCap(dd); }
     else if (row.k === 'now') {
@@ -7240,7 +7240,6 @@ function remPageRow(row, first, now) {
     remTile(r.title, o && o.type === 'due' && o.key <= today, r.pet_id) + '<div class="nm"><div class="t">' + esc(r.title) + '</div>' + meta + '</div>' + cap + (o ? remTickBtn(o) : '') + '</div>';
 }
 function remPageHtml() {
-  if (renView() === 'ren') return renPageHtml();   // 35w-5: the Renewals view
   var who = remWhoPref(), nowS = remNow(), today = nowS.slice(0, 10), all = RM.reminders || [], list = all.filter(function (r) { return who === 'all' || remJustMine(r); });
   var secs = { now: [], later: [], soon: [] }, fin = [];
   list.forEach(function (r) {
@@ -7257,12 +7256,12 @@ function remPageHtml() {
   });
   var qr = qsRemRows(today), parts = [], nN = secs.now.length + qr.now.length, nT = secs.later.length + qr.later.length, nU = secs.soon.length;
   if (nN) parts.push(nN + ' now'); if (nT) parts.push(nT + ' today'); if (nU) parts.push(nU + ' coming up');
-  var h = chapterHtml('Reminders', isKid() ? '' : '<button class="hb-link" data-act="rmpack">Home pack</button>', parts.join(' · ')) + renViewRibbon() +
+  var h = chapterHtml('Reminders', isKid() ? '' : '<button class="hb-link" data-act="rmpack">Ideas</button>', parts.join(' · ')) +
     ribbonsHtml([['all', 'Everyone'], ['me', 'Just me']], who, 'rmwho');
   function sec(label, rows, extra) { return rows.length || extra ? '<div class="hb-sec">' + label + '</div>' + rows.map(function (x, i) { return remPageRow(x, i === 0, nowS); }).join('') + (extra || '') : ''; }
   if (!nN && !nT && !nU && !fin.length) {
     h += '<div class="card rm-card tab"><div class="rm-empty"><span class="hb-roundel big">' + illMini('bell', 32) + '</span><p class="hb-voice">Nothing to remember yet</p><p class="hb-meta">Add the things the house always forgets.</p>' +
-      (isKid() ? '' : '<button class="btn gold" data-act="rmpack">Add from the home pack</button>') + '</div></div>';
+      (isKid() ? '' : '<button class="btn gold" data-act="rmpack">Add from the ideas</button>') + '</div></div>';
   } else {
     h += '<div class="card rm-card tab">' + sec('Now', secs.now, qr.now.join('')) + sec('Today', secs.later, qr.later.join('')) + sec('Coming up', secs.soon);
     if (!nN && !nT && !nU) h += '<p class="hb-voice hb-none" style="padding:14px 0 0">Nothing coming up</p>';
@@ -10180,7 +10179,7 @@ bindActs($('scr-house'), Object.assign({
 /* ---------- 35s: the home admin pack. Ready-made due-date reminders: tick the ones you want, give each a date (per person for the personal ones). They are saved
    as ordinary reminders through saveReminder, so there is no new data. Plain words, no advice. ---------- */
 // v26.81: more of them, in groups. mon/day: the default date is the next one of that day and month.
-var HOME_PACK_CATS = [['house', 'Around the house'], ['ren', 'Renewals'], ['bills', 'Bills and tax'], ['health', 'Health'], ['docs', 'Documents'], ['kids', 'Kids'], ['pets', 'Pets']];
+var HOME_PACK_CATS = [['house', 'Around the house'], ['ren', 'Contracts and insurance'], ['bills', 'Bills and tax'], ['health', 'Health'], ['docs', 'Documents'], ['kids', 'Kids'], ['pets', 'Pets']];
 var HOME_PACK = [
   { id: 'boiler', cat: 'house', title: 'Boiler service', months: 12, lead: 14, words: 'Every year, reminds 2 weeks before', sec: 'home' },
   { id: 'smoke', cat: 'house', title: 'Smoke and CO alarm test', months: 1, lead: 0, words: 'Every month, on the day', sec: 'home' },
@@ -10246,7 +10245,7 @@ async function openHomePack() {
     return '<div class="hp-row"><label class="sw"><input type="checkbox" data-chg="hptick" data-id="' + it.id + '"' + (already ? ' disabled' : '') + '><span class="tg"></span><span class="grow"><b>' + esc(it.title) + '</b>' +
       '<span class="xs muted" style="display:block">' + esc(it.words) + (already ? ' \u00b7 <span class="hp-added">Already added</span>' : '') + '</span></span></label><div class="hp-f hide" data-hpf="' + it.id + '">' + f + '</div></div>';
   }
-  var s = openSheet('Home pack', '<p class="sm muted" style="margin:0 0 6px">Tick what you want. Each becomes a reminder with the date you give it.</p>' + rows +
+  var s = openSheet('Ideas to add', '<p class="sm muted" style="margin:0 0 6px">Things most homes forget. Tick any you want and give each a date: they become reminders.</p>' + rows +
     '<div class="sheet-f"><button class="btn gold" data-act="hpsave">Add reminders</button></div>');
   bindActs(s.body, {
     hptick: function (el) { var f = s.body.querySelector('[data-hpf="' + el.getAttribute('data-id') + '"]'); if (f) f.classList.toggle('hide', !el.checked); },
@@ -10775,31 +10774,8 @@ function openPetOrderSheet() {
 var REN_KINDS = [['insure', 'Insurance'], ['energy', 'Energy'], ['broadband', 'Broadband'], ['mobile', 'Mobile phone'], ['tv', 'TV licence'], ['stream', 'Streaming'], ['breakdown', 'Breakdown cover'], ['mortgage', 'Mortgage'], ['petins', 'Pet insurance'], ['gym', 'Gym'], ['boilercover', 'Boiler cover'], ['life', 'Life cover'], ['carins', 'Car insurance'], ['other', 'Something else']];
 var REN_SKIP = '';
 function renKind(k) { return (REN_KINDS.filter(function (x) { return x[0] === k; })[0] || ['', 'Renewal'])[1]; }
-function renList() { return ((RM && RM.reminders) || []).filter(function (r) { return r.renewal && r.type === 'due' && !r.paused; }); }
-function renYear(r) { if (r.cost === '' || r.cost == null || !(+r.cost >= 0)) return 0; return r.cost_per === 'year' ? +r.cost : +r.cost * 12; }
-function renMoney(n) { return '£' + Math.round(n).toLocaleString('en-GB'); }
 function renCost(r) { if (r.cost === '' || r.cost == null) return ''; var c = +r.cost; return '£' + (c % 1 ? c.toFixed(2) : String(c)) + (r.cost_per === 'year' ? ' a year' : ' a month'); }
-function renTotal() { var t = 0; renList().forEach(function (r) { if (r.renewal !== 'mortgage') t += renYear(r); }); return t; }
-function renView() { return !isKid() && renList().length && ls('tylerRemView') === 'ren' ? 'ren' : 'rem'; }
-function renViewRibbon() { return !isKid() && renList().length ? ribbonsHtml([['rem', 'Reminders'], ['ren', 'Renewals']], renView(), 'rmview') : ''; }
-function renRowHtml(r, first, now) {
-  var today = now.slice(0, 10), dd = remDays(today, r.due), cap = dd < 0 ? remCap('danger', 'Overdue ' + (-dd) + ' day' + (dd === -1 ? '' : 's')) : remDaysCap(dd);
-  var t = r.provider || r.title, sub = [r.provider ? r.title : '', renCost(r)].filter(Boolean).join(' · ');
-  return '<div class="rm-row ren-row' + (first ? ' first' : '') + (dd < 0 ? ' hb-over' : '') + '" data-act="renopen" data-id="' + esc(r.id) + '">' + remTile(r.title + ' ' + renKind(r.renewal), dd <= 0) + '<div class="nm"><div class="t">' + esc(t) + '</div><div class="s">' + esc(sub) + '</div></div>' + cap + '</div>';
-}
-function renPageHtml() {
-  var nowS = remNow(), today = nowS.slice(0, 10), l = renList().sort(function (a, b) { return a.due < b.due ? -1 : 1; });
-  var soon = l.filter(function (r) { return remDays(today, r.due) <= 60; }), later = l.filter(function (r) { return remDays(today, r.due) > 60; }), tot = renTotal();
-  var h = chapterHtml('Reminders', '<button class="hb-link" data-act="rmpack">Home pack</button>', l.length + (l.length === 1 ? ' renewal' : ' renewals')) + renViewRibbon();
-  h += '<div class="card ren-total"><div class="hb-meta">What these cost in a year</div><div class="ren-sum">' + renMoney(tot) + '</div>' + (l.some(function (r) { return r.renewal === 'mortgage'; }) ? '<div class="hb-meta">The mortgage is not counted.</div>' : '') + '</div>';
-  function sec(label, rows) { return rows.length ? '<div class="hb-sec">' + label + '</div><div class="card rm-card tab">' + rows.map(function (r, i) { return renRowHtml(r, i === 0, nowS); }).join('') + '</div>' : ''; }
-  h += sec('Shop around now', soon) + sec('Later', later);
-  return h + bookplateHtml('');
-}
-bindActs($('scr-house'), {
-  rmview: function (el) { ls('tylerRemView', el.getAttribute('data-v') === 'ren' ? 'ren' : 'rem'); renderReminders(); },
-  renopen: function (el) { var r = remById(el.getAttribute('data-id')); if (r) openRenewalSheet(r); }
-});
+/* v27.18: the Renewals view (a list of just the renewals with a yearly total) is gone (15 Dec 2026): "we just want reminders and calendar". Every renewal is still a reminder in the list and on Home. */
 function openRenewalSheet(r) {
   var dd = remDays(todayStr(), r.due);
   var kv = [['Kind', esc(renKind(r.renewal))], ['With', esc(r.provider)], ['Costs', esc(renCost(r))], ['Ends', esc(carDate(r.due)) + ' <span class="hb-meta">(' + esc(petDueWord(r)) + ')</span>'], ['Account', esc(r.ref)], ['Phone', petTel(r.phone)],
@@ -13478,6 +13454,7 @@ var AD_REPS_EV = [['none', 'Once'], ['daily', 'Daily'], ['weekly', 'Weekly'], ['
 var AD_REPS_RM = [['none', 'Once'], ['daily', 'Daily'], ['weekly', 'Weekly'], ['fortnightly', 'Every 2 weeks'], ['monthly', 'Monthly'], ['yearly', 'Yearly']];
 var AD_TMS_EV = [['any', 'All day'], ['set', 'Set a time']];
 var AD_TMS_RM = [['any', 'Any time'], ['morning', 'Morning'], ['afternoon', 'Afternoon'], ['evening', 'Evening'], ['set', 'Set a time']];
+var AD_REPS_RM_SEL = { none: 'Doesn’t repeat', daily: 'Every day', weekly: 'Every week', fortnightly: 'Every 2 weeks', monthly: 'Every month', yearly: 'Every year' };   // v27.18: the words in the reminder's Repeats dropdown
 function adDayWord(ds) { var t = todayStr(); return ds === t ? 'Today' : (ds === addDays(t, 1) ? 'Tomorrow' : fmtDay(ds)); }
 function adChip(act, v, label, on, cls) { return '<button class="ad-chip' + (on ? ' on' : '') + (cls ? ' ' + cls : '') + '" data-act="' + act + '" data-v="' + esc(v) + '" aria-pressed="' + !!on + '">' + label + '</button>'; }
 function adMonthHtml(anchor, sel, today) {   // the Calendar month card's look, to pick one day
@@ -13539,6 +13516,10 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
   function seg(list, cur0, act) { return list.map(function (o) { return '<button class="' + (String(cur0) === String(o[0]) ? 'on' : '') + '" data-act="' + act + '" data-v="' + esc(o[0]) + '">' + esc(o[1]) + '</button>'; }).join(''); }
   var rm0 = +base.repeat_months || 0, wk0 = +base.repeat_weeks || 0;   // 35w-2: wk0 is every-N-weeks
   var showSwitch = !ed && !pre;
+  // v27.18: Move to Calendar / Move to Reminders, on a plain reminder or a one-off event of your own (not a renewal, pet or car reminder, not a repeating, multi-day, school or feed event)
+  var MV = { on: false, from: '', orig: null };
+  var canMove = ed && !again && !isKid() && (kind0 === 'rem' ? !base.renewal && !base.pet_id && !base.car_id && !(typeof carForServiceRem === 'function' && carForServiceRem(base.id))
+    : !!e && !e.recurring && (!e.source || e.source === 'app' || e.source === 'tyler') && !(e.endDate && e.endDate > e.date));
   var h = (showSwitch ? '<div class="ad-kind" id="ad-kind"></div>' : '') +
     '<input class="ad-title" name="title" type="text" autocomplete="off" value="' + esc(kind0 === 'event' ? (ed ? stripTitle(e.title) : (pre ? pre.title : '')) : (base.title || '')) + '">' +
     '<div id="ad-whenw"><div class="ad-lab">When</div><div class="ad-row" id="ad-day"></div><div id="ad-cal" class="hide"></div>' +
@@ -13571,6 +13552,7 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
       (hhSuper() ? '<div class="nt-hint rm-only" style="margin-top:0">' + ico('bell', 14) + '<span>Phones get a notification when it starts (if they’ve turned notifications on).</span></div>' : '') +
       '<div id="ad-kit"></div>' +
     '</div>' +
+    '<div id="ad-move"></div>' +
     '<div class="ad-sum" id="ad-sum"></div>' +
     '<div class="sheet-f" id="ad-foot"></div>';
   var s = openSheet(ed ? (kind0 === 'event' ? 'Edit event' : 'Edit reminder') : 'Add', h);
@@ -13619,6 +13601,12 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
   }
   function drawTm() {
     var list = kind === 'event' ? AD_TMS_EV : AD_TMS_RM;
+    if (kind === 'rem') {   // v27.18: time and repeat are two dropdowns on one row (were nine pills on four rows)
+      $s('ad-tm').innerHTML = '<select class="ad-sel" data-chg="adtm" aria-label="Time">' + list.map(function (o) { var pr = AD_PRESETS[o[0]]; return '<option value="' + o[0] + '"' + (A.tm === o[0] ? ' selected' : '') + '>' + esc(o[1] + (pr ? ', ' + remT(pr[0]) + ' to ' + remT(pr[1]) : '')) + '</option>'; }).join('') + '</select>' +
+        '<select class="ad-sel" data-chg="adrep" aria-label="Repeats">' + AD_REPS_RM.map(function (o) { return '<option value="' + o[0] + '"' + (A.rep === o[0] ? ' selected' : '') + '>' + esc(AD_REPS_RM_SEL[o[0]] || o[1]) + '</option>'; }).join('') + '</select>';
+      $s('ad-times').classList.toggle('hide', A.tm !== 'set'); $s('ad-win').classList.add('hide');
+      return;
+    }
     $s('ad-tm').innerHTML = list.map(function (o) { return adChip('adtm', o[0], o[1], A.tm === o[0]); }).join('');
     $s('ad-times').classList.toggle('hide', A.tm !== 'set');
     var win = $s('ad-win'), pr = AD_PRESETS[A.tm];
@@ -13639,7 +13627,7 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
     box.innerHTML = h2;
   }
   function drawRep() {
-    var isEv = kind === 'event', hideIt = (isEv && ed) || (!isEv && A.type === 'due');
+    var isEv = kind === 'event', hideIt = (isEv && ed) || !isEv;   // v27.18: a reminder's Repeats sits next to its time
     $s('ad-repw').classList.toggle('hide', hideIt);
     $s('ad-rep').innerHTML = (isEv ? AD_REPS_EV : AD_REPS_RM).map(function (o) { return adChip('adrep', o[0], o[1], A.rep === o[0]); }).join('');
   }
@@ -13671,7 +13659,13 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
     $s('ad-mhint').textContent = parts.join(', ').replace(/^./, function (c) { return c.toUpperCase(); });
   }
   function drawFoot() {
-    $s('ad-foot').innerHTML = (kind === 'rem' && ed ? '<button class="btn danger" data-act="rsdel">Delete</button>' : '') + '<button class="btn gold" data-act="' + (kind === 'event' ? 'save' : 'rssave') + '">' + (ed ? 'Save' : (kind === 'event' ? 'Add to calendar' : 'Add reminder')) + '</button>';
+    $s('ad-foot').innerHTML = (kind === 'rem' && ed ? '<button class="btn danger" data-act="rsdel">Delete</button>' : '') + '<button class="btn gold" data-act="' + (kind === 'event' ? 'save' : 'rssave') + '">' + (MV.on ? (kind === 'event' ? 'Move to Calendar' : 'Move to Reminders') : ed ? 'Save' : (kind === 'event' ? 'Add to calendar' : 'Add reminder')) + '</button>';
+    $s('ad-move').innerHTML = canMove && !MV.on ? '<button class="ad-mv" data-act="admove"><span>' + (kind === 'rem' ? 'Move to Calendar' : 'Move to Reminders') + '</span><span class="chv">' + ico('chev', 16) + '</span></button>' : '';
+  }
+  function moveDone() {   // the copy is saved (queued); now the original goes
+    if (!MV.on) return;
+    if (MV.from === 'rem') { remDeleteOpt(MV.orig); toast('Moved to the calendar', 'ok'); }
+    else { evDelete(MV.orig, 'one'); toast('Moved to Reminders', 'ok'); }
   }
   function syncKind() {
     var t = q('title'); t.placeholder = kind === 'event' ? 'What’s happening? e.g. Dentist' : 'What needs doing? e.g. ' + (!HH || hhSuper() ? 'Put the bins out' : 'Boiler service'); t.maxLength = kind === 'event' ? 120 : 80;
@@ -13711,7 +13705,7 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
     adpickd: function (el) { setDay(el.getAttribute('data-d')); syncAll(); },
     admo: function (el) { var a = fromYmd(A.anchor); A.anchor = ymd(new Date(a.getFullYear(), a.getMonth() + (+el.getAttribute('data-n')), 1)); drawDay(); },
     adtm: function (el) {
-      var v = el.getAttribute('data-v'); readTimes(); A.tm = v; A.tmTouched = true;
+      var v = el.getAttribute('data-v') || el.value; readTimes(); A.tm = v; A.tmTouched = true;
       if (AD_PRESETS[v]) { A.start = AD_PRESETS[v][0]; A.end = AD_PRESETS[v][1]; q('start').value = A.start; q('end').value = A.end; q('end_offset').value = '0'; A.offTouched = false; }
       drawTm(); drawSum();
     },
@@ -13719,11 +13713,11 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
     whoall: function () { A.whoTouched = true; A.who = calPeople().slice(); drawWho(); drawSum(); },
     rswho: function (el) { A.rwho = el.getAttribute('data-v'); A.forTouched = true; drawWho(); drawSum(); },
     adrep: function (el) {
-      var v = el.getAttribute('data-v'), prev = A.rep; A.repLost = '';
+      var v = el.getAttribute('data-v') || el.value, prev = A.rep; A.repLost = '';
       A.rep = v;
       if (kind === 'rem') { if (v === 'fortnightly') A.every = 2; else if (prev === 'fortnightly') A.every = 1; }
       if ((v === 'weekly' || v === 'fortnightly') && (!A.daysCustom || !A.days.length)) A.days = [dayIdx(A.day)];
-      drawRep(); drawMore(); drawSum();
+      drawRep(); drawTm(); drawMore(); drawSum();
     },
     adevery: function (el) {
       var n = +el.value || 1; A.every = n;
@@ -13738,6 +13732,14 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
     rskind: function (el) { A.type = el.getAttribute('data-v'); syncAll(); },
     rsstick: function (el) { A.sticky = el.getAttribute('data-v') === '1'; drawMore(); },
     admore: function () { A.more = !A.more; drawMore(); },
+    admove: function () {   // v27.18: the same sheet turns into a new item of the other kind, filled from this one; saving it removes this one
+      readTimes(); MV.on = true; MV.from = kind; MV.orig = kind === 'rem' ? base : e;
+      A.whoTouched = true; A.forTouched = true; A.tmTouched = true; ed = false;
+      if (kind === 'event' && A.tm === 'set' && A.start && !A.end) { var m = Math.min(23 * 60 + 59, (+A.start.slice(0, 2)) * 60 + (+A.start.slice(3, 5)) + 60); A.end = ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); q('end').value = A.end; }   // a reminder with a time needs an end: an hour later
+      if (kind === 'rem' && A.start && A.end && A.end <= A.start) { A.end = ''; q('end').value = ''; }   // a reminder that runs past midnight (bins: 5pm to 7am) becomes an event from its start time
+      setKind(kind === 'rem' ? 'event' : 'rem');
+      if (s.h) s.h.textContent = kind === 'event' ? 'Move to Calendar' : 'Move to Reminders';
+    },
     rsdel: function () { $s('ad-foot').innerHTML = '<div class="grow" style="align-self:center;font-weight:600">Delete this reminder?</div><button class="btn" data-act="rskeep">Keep</button><button class="btn danger" data-act="rsdelyes">Delete</button>'; },
     rskeep: function () { drawFoot(); },
     rsdelyes: function () { s.close(); remDeleteOpt(base); toast('Deleted', 'ok'); },
@@ -13821,6 +13823,7 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
         schHide(pre.hideEv || { id: pre.hideId }, true);
         toast('Saved as your own event. The school’s version is hidden.', 'ok');
       }
+      moveDone();
     }
   }
   function saveRem() {
@@ -13842,7 +13845,7 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
     var e35 = rem35wFields(o, s.body, base); if (e35) { toast(e35, 'err'); return; }   // 35w: the pet, every N weeks and the renewal fields
     var xe = xs.check(); if (xe) { toast(xe, 'err'); return; }
     xs.apply(o);
-    s.close(); remSaveOpt(o, ed ? base : null, xs.extra()); toast(ed ? 'Saved' : 'Added', 'ok');
+    s.close(); remSaveOpt(o, ed ? base : null, xs.extra()); if (MV.on) moveDone(); else toast(ed ? 'Saved' : 'Added', 'ok');
   }
   mountKit(); syncAll();
   if (!ed) setTimeout(function () { var i = q('title'); if (i) i.focus(); }, 320);
