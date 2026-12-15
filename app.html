@@ -456,7 +456,7 @@ button.item:disabled{opacity:.4}
 .sheet-h .row{min-height:44px}.sheet-h .iconbtn{color:var(--muted)}
 .sheet-h h2{font-size:var(--fs-h2);flex:1;min-width:0;overflow-wrap:anywhere}
 .sheet-b{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:6px 16px calc(24px + var(--sab));-webkit-overflow-scrolling:touch}
-.sheet-f{display:flex;gap:10px;margin-top:6px}.sheet-f .btn{flex:1}
+.sheet-f{display:flex;gap:10px;margin-top:6px}.adm-sub{margin:0 0 12px 22px;padding:4px 0 6px 14px;border-left:2px solid var(--hair)}.adm-sub .chips{margin-bottom:4px}.sheet-f .btn{flex:1}
 
 /* photos, scan, viewer */
 .fileh{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
@@ -3236,7 +3236,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.20 · Simpler week card';
+var VERSION = 'House Crest v27.16 · Settings tidy for every family';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -18238,6 +18238,84 @@ function superCardHtml() {   // phase 35d: only the superhost, never inside the 
     (KX.superPanel ? '<hr class="sep">' + KX.superPanel.html() : '') + '</div>';
 }
 function hhOwnerMe() { return !!(HH && HH.owners && HH.owners.indexOf(PROFILE) >= 0); }
+/* v27.16: phones signed in and the family password, one block. Owners find it at the end of Admin (with Invite a phone);
+   anyone else sees their phones in Settings > You (the server lets only owners change the password). */
+function phonesBlockHtml(withPw) {
+  if (IN_GAS || DEMO) return '';
+  return '<div class="sm sp-b"><b>Phones signed in</b></div><p class="sm muted sp-b">Each phone signs in once with the password and is remembered. Signing one out asks for the password.</p><div id="dev-box">' + skel(2) + '</div>' +
+    (withPw ? '<hr class="sep"><div class="sm sp-b"><b>Change the family password</b></div><p class="sm muted sp-b">At least 12 characters. Phones already signed in stay signed in; anything still using the old password will ask for the new one.</p>' +
+    '<div class="fld"><label class="f">Current password</label><input name="cpw_old" type="password" autocomplete="current-password"></div>' +
+    '<div class="fld"><label class="f">New password</label><input name="cpw_new" type="password" autocomplete="new-password"></div>' +
+    '<div class="fld"><label class="f">Confirm new password</label><input name="cpw_new2" type="password" autocomplete="new-password" data-enter="cpw"></div>' +
+    '<button class="btn gold block" data-act="cpw">Change password</button>' : '');
+}
+function admPhonesHtml() {   // the end of Admin
+  var inv = !DEMO && hasFn('createInvite'), ph = phonesBlockHtml(true);
+  if (!inv && !ph) return '';
+  return '<div class="sech">Phones and password</div><div class="card">' +
+    (inv ? '<p class="sm sp-b">Add a phone without typing the password: it scans a code from this screen with its camera.</p><button class="btn gold block" data-act="invite">Invite a phone</button>' + (ph ? '<hr class="sep">' : '') : '') + ph + '</div>';   // 36f release 1
+}
+function phonesInit(root, sheet) {   // draws the phones list into root's #dev-box and answers its buttons; returns the redraw
+  var devMe = '';
+  function drawDevices() {
+    var b = root && root.querySelector('#dev-box'); if (!b) return;
+    call('listDevices').then(function (r) {
+      devMe = r.me || '';
+      var list = r.devices || [];
+      b.innerHTML = (list.length ? list.map(function (d) {
+        var me = d.id === devMe, when = d.seen ? ago(new Date(d.seen).toISOString()) : '';
+        var who = d.person || d.who || '';   // 36s B-1: whose phone it is (the person it was chosen for)
+        if (who && String(d.name).indexOf(who) < 0) d = Object.assign({}, d, { name: who + '’s ' + d.name });
+        return '<div style="padding:8px 0;border-bottom:1px solid var(--hair)"><div class="row"><div class="grow" style="min-width:0"><div class="trunc">' + esc(d.name) + '</div><div class="xs muted">' + (me ? '<span class="gold">This phone</span> · ' : '') + (who ? '' : 'Nobody chosen yet · ') + (when ? 'Last used ' + esc(when) : '') + '</div></div>' +
+          '<button class="btn sm' + (me ? '' : ' danger') + '" data-act="devout" data-id="' + esc(d.id) + '" data-name="' + esc(d.name) + '">Sign out</button></div>' +
+          (!isKid() && d.kind !== 'widget' ? '<label class="sw" style="margin-top:6px"><input type="checkbox" data-chg="devshared" data-id="' + esc(d.id) + '"' + (d.shared ? ' checked' : '') + '><span class="tg"></span><span class="sm">Shared device (ask for the PIN every time)</span></label>' : '') + '</div>';
+      }).join('') : '<div class="muted sm">No phones signed in yet.</div>') +
+        (list.length > 1 ? '<button class="btn danger block" style="margin-top:12px" data-act="devoutall">Sign out every other phone</button>' : '') +
+        '<div class="xs muted" style="margin-top:10px">A phone or widget nobody has used for 60 days is signed out on its own. It can sign in again with the password.</div>';
+    }, function (e) { b.innerHTML = '<div class="muted sm">Could not load: ' + esc(e.message) + '</div>'; });
+  }
+  if (!root || !root.querySelector('#dev-box')) return function () {};
+  bindActs(root, {
+    devshared: function (el) {   // 36s B-1: a shared device asks for a grown-up's PIN every time someone chooses them on it
+      var on = el.checked;
+      call('setDeviceShared', el.getAttribute('data-id'), on).then(function () { toast(on ? 'Shared: it will ask for the PIN every time' : 'Not shared', 'ok'); }, function (e) { el.checked = !on; toast(e.message, 'err'); });
+    },
+    cpw: function (btn) {
+      var oldp = String(val(root, 'cpw_old') || ''), np = String(val(root, 'cpw_new') || ''), np2 = String(val(root, 'cpw_new2') || '');
+      if (!oldp) { toast('Type the current password', 'err'); return; }
+      if (np.length < 12) { toast('New password needs at least 12 characters', 'err'); return; }
+      if (np !== np2) { toast('New passwords do not match', 'err'); return; }
+      busy(btn, async function () {
+        try {
+          await call('changePassword', np, oldp);   // 36s B-1: this phone keeps its own sign-in; the new password is never stored
+          toast('Password changed. Phones already signed in stay signed in.', 'ok'); sheet.close();
+        } catch (e) { toast(e.message, 'err'); }
+      });
+    },
+    devout: async function (btn) {
+      var id = btn.getAttribute('data-id'), name = btn.getAttribute('data-name'), me = id === devMe;
+      var pwd = await askPwd(me ? 'Sign out this phone' : 'Sign out ' + name, me ? 'This phone will ask for the password next time it opens.' : 'That phone will be asked for the password next time it opens.');
+      if (!pwd) return;
+      busy(btn, async function () {
+        try {
+          await call('revokeDevice', id, pwd);
+          if (me) { PW = ''; ls('tylerPw', null); kitForget(); wipePhone(); toast('Signed out', 'ok'); closeAllSheets(); askPassword(); return; }
+          toast('Signed out ' + name, 'ok'); drawDevices();
+        } catch (e) { toast(e.message, 'err'); }
+      });
+    },
+    devoutall: async function (btn) {
+      var pwd = await askPwd('Sign out every other phone', 'Every phone except this one will ask for the password next time it opens.');
+      if (!pwd) return;
+      busy(btn, async function () {
+        try { var r = await call('revokeAllDevices', devMe, pwd); toast('Signed out ' + r.removed + ' phone' + (r.removed === 1 ? '' : 's'), 'ok'); drawDevices(); }
+        catch (e) { toast(e.message, 'err'); }
+      });
+    }
+  });
+  drawDevices();
+  return drawDevices;
+}
 function askPwd(title, label) {   // a one-field password sheet; resolves '' when closed
   return new Promise(function (resolve) {
     var done = false, p = openSheet(title, '<p class="muted sm" style="margin:4px 0 12px">' + esc(label) + '</p><div class="fld"><label class="f">Password</label><input name="spw" type="password" autocomplete="current-password" data-enter="go" style="width:100%"></div><button class="btn gold" data-act="go" style="width:100%;margin-top:14px">Continue</button>', { onClose: function () { if (!done) resolve(''); } });
@@ -18370,6 +18448,7 @@ async function openAdmin() {
   function holDefault(c) { return c === 'Scotland' ? 'sc' : (c === 'Northern Ireland' ? 'ni' : 'ew'); }
   var s = openSheet('Admin', '');
   s.body.classList.add('adm-wrap');
+  s.body.innerHTML = '<div id="adm-main"></div><div id="adm-phones">' + admPhonesHtml() + '</div><div class="sheet-f"><button class="btn gold" data-act="save">Save</button></div>';   // v27.16: the phones part is drawn once, the rest by draw()
   s.onClose = function () { crestApply(hhCrestColour(HH)); };   // 35v: closing without saving puts the colour back
   function names() { return A.members.map(function (m) { return m.name; }); }
   function mem(n) { var f = null; A.members.forEach(function (m) { if (m.name === n) f = m; }); return f; }
@@ -18393,13 +18472,13 @@ async function openAdmin() {
     var lt = CrestText.clean(A.crest && A.crest.letters) || CrestText.auto(n || 'House');   // 35v: the shield as it will look (own letters, else filled in from the name)
     return '<div class="adm-namecard"><div class="adm-crest"><span id="adm-crest" class="lv-' + hhCrestColour(A) + '">' + crestSvg({ shield: hhShield(A), tier: 'small', text: lt, w: 40, h: 48 }) + '</span><div class="grow"><div class="adm-name">' + (n ? esc(n) : '<span class="muted">Type a name above</span>') + '</div></div></div>' +
       '<div class="xs muted">' + (hhSuper() ? 'This is how this house shows at the top of the app.' : 'This is how it shows at the top of the app and under its icon on your phone.') + '</div></div>' +
-      '<div class="help">Family name: House Smith. First names: House of Mark &amp; Rita.</div>';
+      '<div class="help">Family name: House ' + esc(String(A.surname || '').trim() || 'Smith') + '. First names: ' + esc(hhDisplayName({ surname: 'x', nameStyle: 'names', names: admAdults().slice(0, 2).join(' and ') })) + '.</div>';
   }
   function admPrev() { var e = s.body.querySelector('#adm-prev'); if (e) e.innerHTML = admPreview(); }
   function admSent(k) { return A.viaLookup && A.viaLookup[k] ? '<span style="display:block;margin-top:3px">' + esc(ADM_SENT[k]) + '</span>' : ''; }   // 36f release 4: what a shared look-up is sent (lookups/WHAT_IS_SENT.md)
   function binsHtml() {   // 35s step 1: the council's bin page, a calendar link, or a typed pattern
     var B = A.bins, ev = [[1, 'Every week'], [2, 'Every 2 weeks'], [3, 'Every 3 weeks'], [4, 'Every 4 weeks']];
-    return '<div class="sech">Bins</div><div class="card" id="adm-bins"><div class="sm sp-b"><b>Find your council\u2019s bin page</b></div>' +
+    return '<div id="adm-bins"><div class="sm" style="margin:2px 0 10px"><b>Bins</b></div><div class="sm sp-b">Find your council\u2019s bin page</div>' +
       '<div class="row"><input name="adm_bpc" type="text" maxlength="9" placeholder="Postcode, like CT12 4HQ" autocomplete="off" autocapitalize="characters" value="' + esc(B.postcode || '') + '" data-enter="bcouncil" style="flex:1;min-width:0"><button class="btn" data-act="bcouncil">Find</button></div>' +
       (B.council ? '<div class="sm" style="margin:10px 0 8px">Your council: <b>' + esc(B.council) + '</b></div><a class="btn block" href="https://www.gov.uk/rubbish-collection-day" target="_blank" rel="noopener">Find your bin day</a>' : '') +
       '<hr class="sep"><div class="sm sp-b"><b>Paste your council\u2019s calendar link</b></div>' +
@@ -18427,67 +18506,81 @@ async function openAdmin() {
       } catch (e) { toast(e.message, 'err'); }
     });
   }
-  function draw() {
-    var y = s.body.scrollTop, h = '';
-    var nmStyle = A.nameStyle === 'names' ? 'names' : 'surname';
-    if (!DEMO && hasFn('createInvite')) h += '<div class="sech" style="margin-top:0">Phones</div><div class="card"><p class="sm sp-b">Add a phone without typing the password: it scans a code from this screen with its camera.</p><button class="btn gold block" data-act="invite">Invite a phone</button></div>';   // 36f release 1
-    h += '<div class="sech"' + (!DEMO && hasFn('createInvite') ? '' : ' style="margin-top:0"') + '>What to call your house</div><div class="card"><div class="seg" style="margin:0 0 12px">' + [['surname', 'Family name'], ['names', 'First names']].map(function (k) {
-      return '<button class="' + (nmStyle === k[0] ? 'on' : '') + '" data-act="nmstyle" data-v="' + k[0] + '">' + k[1] + '</button>';
-    }).join('') + '</div>' +
-      '<div class="fld"><label class="f">Family name</label><input name="adm_sur" type="text" maxlength="30" autocapitalize="words" value="' + esc(A.surname || '') + '" data-inp="sur"></div>' +
-      '<div class="fld"><label class="f">First names</label><input name="adm_names" type="text" maxlength="40" autocapitalize="words" placeholder="e.g. Mark and Rita" value="' + esc(A.names || '') + '" data-inp="nms"></div>' +
-      '<div id="adm-prev">' + admPreview() + '</div></div>';
-    h += '<div class="sech">Your crest</div><div class="card"><button type="button" class="adm-crestrow" data-act="crestopen">' + crestSvg({ shield: hhShield(A), tier: 'small', text: crestLetters(), w: 40, h: 48 }) + '<span class="grow"><b>Shield, colour and letters</b><span class="xs">' + esc(crestStyle(hhShield(A)).name + ' \u00b7 ' + crestColName(hhCrestColour(A)) + ' \u00b7 ' + crestLetters()) + '</span></span><span class="chev" aria-hidden="true">\u203a</span></button></div>';
-    h += '<div class="sech">Where you live</div><div class="card"><div class="sm sp-b">' + (A.location && A.location.label ? 'Weather for <b>' + esc(A.location.label) + '</b>' : 'No place set yet, so there is no weather.') + '</div>' +
-      '<div class="row"><input name="adm_q" type="text" maxlength="60" placeholder="Postcode or town" autocomplete="off" data-enter="find" style="flex:1;min-width:0"><button class="btn" data-act="find">Find</button></div>' +
-      (found ? '<div class="fld" style="margin-top:10px"><label class="f">Found ' + esc(found.found || found.label) + '. Name it</label><input name="adm_lbl" type="text" maxlength="40" value="' + esc(found.label) + '"></div><button class="btn gold block" data-act="useplace">Use this place</button>' : '') +
-      '<hr class="sep"><label class="f">Bank holidays for</label><div class="chips" role="group" aria-label="Bank holidays for">' + HOLS.map(function (k) { return '<button type="button" class="chipb' + (A.holidays === k[0] ? ' on' : '') + '" data-act="hols" data-v="' + k[0] + '" aria-pressed="' + (A.holidays === k[0]) + '">' + k[1] + '</button>'; }).join('') + '</div>' +
-      '<label class="sw" style="margin-top:12px"><input type="checkbox" data-chg="airq"' + (A.airq !== false ? ' checked' : '') + '><span class="tg"></span><span class="grow"><b>Show pollen and air quality</b><span class="xs muted" style="display:block">On the weather card</span></span></label>' +
-      '<label class="sw" style="margin-top:12px"><input type="checkbox" data-chg="power"' + (A.power !== false ? ' checked' : '') + '><span class="tg"></span><span class="grow"><b>Show power cuts</b><span class="xs muted" style="display:block">' + pwAdminLine(A) + '</span></span></label>' +
-      (A.fuelAvail ? '<label class="sw" style="margin-top:12px"><input type="checkbox" data-chg="fuel"' + (A.fuel !== false ? ' checked' : '') + '><span class="tg"></span><span class="grow"><b>Show fuel prices</b><span class="xs muted" style="display:block">On the Cars tab. Turn off if your cars are electric.' + admSent('fuel') + '</span></span></label>' +
+  function admAdults() { var a = adultsP(); return a.length ? a : ['Jo', 'Sam']; }   // v27.16: examples use the family's own grown-ups
+  function admSub(inner) { return inner ? '<div class="adm-sub">' + inner + '</div>' : ''; }
+  function admSw(chg, on, label, sub, extra) { return '<label class="sw" style="margin:8px 0"><input type="checkbox" data-chg="' + chg + '"' + (on ? ' checked' : '') + (extra || '') + '><span class="tg"></span><span class="grow"><b>' + label + '</b>' + (sub ? '<span class="xs muted" style="display:block">' + sub + '</span>' : '') + '</span></label>'; }
+  function admUnder(k) {   // v27.16: a tab's own family settings sit under its switch and go when it is off
+    if (k === 'house') return admSub(binsHtml());
+    if (k === 'food') return admSub(admSw('shlib', A.sharedLibrary !== false, 'Show shared meal ideas', 'Ideas to browse and copy into your own meals'));
+    if (k === 'fitness') return admSub(admSw('shwk', A.sharedWorkouts !== false, 'Show shared workouts', 'Videos and plans to browse and copy') +
+      '<div class="sm sp-b" style="margin-top:8px"><b>Who has a training plan</b></div><div class="chips">' +
+      A.members.filter(function (m) { return m.profile !== false; }).map(function (m) { return chip('fit', m.name, A.fitness.some(function (f) { return f.name === m.name; })); }).join('') + '</div>');
+    if (k === 'selfemp') return admSub('<div class="xs muted sp-b">Who uses Work: business income, expenses and mileage, or claiming expenses back from a job.</div><div class="chips">' +
+      A.members.filter(function (m) { return m.kind === 'adult' && m.profile !== false; }).map(function (m) { return chip('se', m.name, inList(A.selfemp.people, m.name)); }).join('') + '</div>');
+    if (k === 'pink') {   // v27.16: grown-ups start their own Pink; a kid only once switched on here
+      var pkKids = (A.members || []).filter(function (m) { return m.kind === 'kid' && m.profile; }).map(function (m) { return m.name; }), pkOn = A.pinkKids || [];
+      var pkH = ((A.pink || []).length ? '<p class="sm" style="margin:0 0 6px">' + A.pink.map(function (p) { return esc(p.owner); }).join(', ') + (A.pink.length === 1 ? ' has' : ' each have') + ' a Pink. Who sees a Pink is up to the person it belongs to.</p>' : '') +
+        (pkKids.length ? '<div class="sm"><b>Kids who can start their own Pink</b></div><div class="chips">' + pkKids.map(function (n) { var on = pkOn.indexOf(n) >= 0; return '<button type="button" class="chipb' + (on ? ' on' : '') + '" data-act="pkkid" data-n="' + esc(n) + '" aria-pressed="' + on + '">' + esc(n) + '</button>'; }).join('') + '</div>' : '');
+      return pkH ? admSub(pkH) : '';
+    }
+    if (k === 'cars') return admSub(
+      (A.fuelAvail ? '<label class="sw" style="margin:8px 0"><input type="checkbox" data-chg="fuel"' + (A.fuel !== false ? ' checked' : '') + '><span class="tg"></span><span class="grow"><b>Show fuel prices</b><span class="xs muted" style="display:block">On the Cars tab. Turn off if your cars are electric.' + admSent('fuel') + '</span></span></label>' +
         '<div class="fuel-adm"><label class="f">Look for fuel within</label><div class="chips" role="group" aria-label="Look for fuel within">' + [1, 2, 3, 5, 10].map(function (r) { var on = (A.fuelRadius || 3) === r; return '<button type="button" class="chipb' + (on ? ' on' : '') + '" data-act="fuelrad" data-v="' + r + '" aria-pressed="' + on + '">' + r + (r === 1 ? ' mile' : ' miles') + '</button>'; }).join('') + '</div>' +
         '<label class="f">Show first</label><div class="chips" role="group" aria-label="Show first">' + [['', 'The first car\u2019s fuel'], ['E10', 'Petrol'], ['B7', 'Diesel']].map(function (k) { var on = (A.fuelFirst || '') === k[0]; return '<button type="button" class="chipb' + (on ? ' on' : '') + '" data-act="fuelfirst" data-v="' + k[0] + '" aria-pressed="' + on + '">' + k[1] + '</button>'; }).join('') + '</div></div>' : '') +
-      '<label class="sw" style="margin-top:12px"><input type="checkbox" data-chg="chargers"' + (A.chargers !== false ? ' checked' : '') + '><span class="tg"></span><span class="grow"><b>Show chargers</b><span class="xs muted" style="display:block">On the Cars tab, once a car plugs in.' + admSent('chargers') + '</span></span></label>' +
-      (A.carsAvail ? '<label class="sw" style="margin-top:12px"><input type="checkbox" data-chg="carDates"' + (A.carDates !== false ? ' checked' : '') + '><span class="tg"></span><span class="grow"><b>Look up car dates</b><span class="xs muted" style="display:block">MOT and tax dates from the number plate. Off: type them in yourself.' + admSent('cars') + '</span></span></label>' : '') +
-      (A.trainsAvail ? '<label class="sw" style="margin-top:12px"><input type="checkbox" data-chg="trains"' + (A.trains !== false ? ' checked' : '') + '><span class="tg"></span><span class="grow"><b>Show train times</b><span class="xs muted" style="display:block">School and work trains on Home, with live times.' + admSent('trains') + '</span></span></label>' : '') + '</div>';
-    h += binsHtml();
-    h += '<div class="sech">People</div><div class="card">' + A.members.map(function (m, i) {
+      admSw('chargers', A.chargers !== false, 'Show chargers', 'On the Cars tab, once a car plugs in.' + admSent('chargers')) +
+      (A.carsAvail ? admSw('carDates', A.carDates !== false, 'Look up car dates', 'MOT and tax dates from the number plate. Off: type them in yourself.' + admSent('cars')) : ''));
+    if (k === 'quests' && hhSuper()) {   // 35w-9: Side Quests, who plays (two adults)
+      var qpr = (A.quests && A.quests.pair) || [], qad = adultsP(), qopt = function (sel) { return qad.map(function (n) { return '<option value="' + esc(n) + '"' + (n === sel ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join(''); };
+      return admSub('<div class="xs muted sp-b">Who plays: two grown-ups send each other cheeky quests.</div><div class="row" style="gap:8px"><select name="adm_qp0" data-chg="qpair" aria-label="First player" style="flex:1;min-width:0">' + qopt(qpr[0]) + '</select><select name="adm_qp1" data-chg="qpair" aria-label="Second player" style="flex:1;min-width:0">' + qopt(qpr[1]) + '</select></div>');
+    }
+    return '';
+  }
+  function holShown() { return CFG && String(CFG.bank_hols_on == null ? '' : CFG.bank_hols_on).trim() === '0' && !holTouched ? 'none' : A.holidays; }   // v27.16: the old Calendar switch, if it was off, shows as Don't show
+  function draw() {
+    var main = s.body.querySelector('#adm-main'); if (!main) return;
+    var y = s.body.scrollTop, h = '';
+    var nmStyle = A.nameStyle === 'names' ? 'names' : 'surname';
+    // v27.16 order: People, What the app shows (each tab's own settings under it), Who can open what, Your house, Where you live; Phones and password below (#adm-phones)
+    h += '<div class="sech" style="margin-top:0">People</div><div class="card">' + A.members.map(function (m, i) {
       var me = m.name === PROFILE;
       return '<div class="adm-p"><div class="row"><span class="' + dotCls(m.name) + '"></span><b class="grow">' + esc(m.name) + (me ? ' <span class="xs muted">(you)</span>' : '') + '</b>' +
         (me ? '' : '<button class="iconbtn" data-act="pdel" data-i="' + i + '" aria-label="Remove ' + esc(m.name) + '">✕</button>') + '</div>' +
         '<div class="row wrap" style="margin-top:6px"><div class="seg" style="margin:0">' + [['adult', 'Adult'], ['kid', 'Kid']].map(function (k) {
           return '<button class="' + (m.kind === k[0] ? 'on' : '') + '" data-act="pkind" data-i="' + i + '" data-v="' + k[0] + '"' + (me ? ' disabled' : '') + '>' + k[1] + '</button>';
-        }).join('') + '</div><label class="sw" style="margin:0 0 0 12px"><input type="checkbox" data-chg="pprof" data-i="' + i + '"' + (m.profile !== false ? ' checked' : '') + (me ? ' disabled' : '') + '><span class="tg"></span><span>Uses the app</span></label></div></div>';
+        }).join('') + '</div><label class="sw" style="margin:0 0 0 12px"><input type="checkbox" data-chg="pprof" data-i="' + i + '"' + (m.profile !== false ? ' checked' : '') + (me ? ' disabled' : '') + '><span class="tg"></span><span>Uses the app</span></label></div>' +
+        (m.kind === 'adult' && m.profile !== false ? '<label class="sw" style="margin:8px 0 0"><input type="checkbox" data-chg="own" data-n="' + esc(m.name) + '"' + (inList(A.owners, m.name) ? ' checked' : '') + '><span class="tg"></span><span class="sm">Can open Admin</span></label>' : '') + '</div>';
     }).join('') +
       '<div class="row" style="margin-top:12px"><input name="adm_new" type="text" maxlength="20" placeholder="Add a person, e.g. Jo" autocomplete="off" autocapitalize="words" data-enter="padd" style="flex:1;min-width:0"><button class="btn gold" data-act="padd">Add</button></div>' +
-      '<div class="xs muted" style="margin-top:8px">People who do not use the app still show on the calendar. Taking someone out keeps their events, notes and logs in the Sheet.</div></div>';
-    h += '<div class="sech">Owners</div><div class="card"><p class="sm muted sp-b">Owners can open Admin. There must be at least one.</p><div class="chips">' +
-      adultsP().map(function (n) { return chip('own', n, inList(A.owners, n)); }).join('') + '</div></div>';
-    h += '<div class="sech">What the app shows</div><div class="card">' + admFeats().filter(function (f) { return f[0] !== 'trains'; }).map(function (f) {   // trains: the "Show train times" switch
-      return '<label class="sw" style="margin:6px 0"><input type="checkbox" data-chg="feat" data-f="' + f[0] + '"' + (A.features[f[0]] !== false ? ' checked' : '') + '><span class="tg"></span><span>' + esc(f[1]) + '</span></label>';
+      '<div class="xs muted" style="margin-top:8px">People who do not use the app still show on the calendar. Taking someone out keeps their events, notes and logs in your family\u2019s Google Sheet. At least one grown-up can open Admin.</div></div>';
+    h += '<div class="sech">What the app shows</div><div class="card"><p class="sm muted sp-b">Switch a tab off and its settings go with it.</p>' + admFeats().map(function (f) {
+      var k = f[0];
+      if (k === 'trains') return A.trainsAvail ? admSw('trains', A.trains !== false, 'Show train times', 'Your trains on Home, with live times.' + admSent('trains')) : '';   // trains: its own switch, not a feature switch
+      var on = A.features[k] !== false;
+      return '<label class="sw" style="margin:8px 0"><input type="checkbox" data-chg="feat" data-f="' + k + '"' + (on ? ' checked' : '') + '><span class="tg"></span><span>' + esc(k === 'food' ? secLabel('food') : f[1]) + '</span></label>' + (on ? admUnder(k) : '');
     }).join('') + '</div>';
-    if (hhSuper() && A.features.quests !== false) {   // 35w-9: Side Quests, who plays (two adults)
-      var qpr = (A.quests && A.quests.pair) || [], qad = adultsP(), qopt = function (sel) { return qad.map(function (n) { return '<option value="' + esc(n) + '"' + (n === sel ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join(''); };
-      h += '<div class="card" style="margin-top:10px"><b class="sm">Side Quests</b><div class="xs muted sp-b">Who plays: two grown-ups send each other cheeky quests.</div><div class="row" style="gap:8px"><select name="adm_qp0" data-chg="qpair" aria-label="First player" style="flex:1;min-width:0">' + qopt(qpr[0]) + '</select><select name="adm_qp1" data-chg="qpair" aria-label="Second player" style="flex:1;min-width:0">' + qopt(qpr[1]) + '</select></div></div>';
-    }
-    h += '<div class="card" style="margin-top:10px"><label class="sw"><input type="checkbox" data-chg="shwk"' + (A.sharedWorkouts !== false ? ' checked' : '') + '><span class="tg"></span><span class="grow"><b>Show shared workouts</b><span class="xs muted" style="display:block">Videos and plans to browse and copy</span></span></label></div>';
-    h += '<div class="card" style="margin-top:10px"><label class="sw"><input type="checkbox" data-chg="shlib"' + (A.sharedLibrary !== false ? ' checked' : '') + '><span class="tg"></span><span class="grow"><b>Show shared meal ideas</b><span class="xs muted" style="display:block">Ideas to browse and copy into your own meals</span></span></label></div>';
     var grid = admFeats().filter(function (f) { return f[0] !== 'pink' && (f[0] === 'trains' ? A.trainsAvail && A.trains !== false : A.features[f[0]] !== false); });
-    h += '<div class="sech">Who can open what</div><div class="card"><p class="sm muted sp-b">Tap to switch something off or on for someone. Kids only ever get calendar, food, fitness, notes, cars, trains and pets. Cars and Trains are separate tabs on the bottom bar.</p>' +
+    var kidTabs = grid.filter(function (f) { return HH_KID_VIEW.indexOf(f[0]) >= 0; }).map(function (f) { return f[0] === 'food' ? secLabel('food') : f[1]; });
+    h += '<div class="sech">Who can open what</div><div class="card"><p class="sm muted sp-b">Tap to switch a tab off or on for one person.' + (kidTabs.length ? ' Kids can only have ' + esc(kidTabs.length > 1 ? kidTabs.slice(0, -1).join(', ') + ' and ' + kidTabs[kidTabs.length - 1] : kidTabs[0]) + '.' : '') + '</p>' +
       A.members.filter(function (m) { return m.profile !== false; }).map(function (m) {
         var fs = grid.filter(function (f) { return m.kind === 'adult' || HH_KID_VIEW.indexOf(f[0]) >= 0; });
         return '<div class="adm-g"><div class="xs muted" style="margin:8px 0 4px">' + esc(m.name) + '</div><div class="chips">' + fs.map(function (f) {
-          return '<button class="chipb' + (canOpen(m.name, f[0]) ? ' on' : '') + '" data-act="acc" data-n="' + esc(m.name) + '" data-f="' + f[0] + '">' + esc(f[1]) + '</button>';
+          return '<button class="chipb' + (canOpen(m.name, f[0]) ? ' on' : '') + '" data-act="acc" data-n="' + esc(m.name) + '" data-f="' + f[0] + '">' + esc(f[0] === 'food' ? secLabel('food') : f[1]) + '</button>';
         }).join('') + '</div></div>';
       }).join('') + '</div>';
-    if (A.features.fitness !== false) h += '<div class="sech">Training plans</div><div class="card"><p class="sm muted sp-b">Who has a plan on the Fitness tab.</p><div class="chips">' +
-      A.members.filter(function (m) { return m.profile !== false; }).map(function (m) { return chip('fit', m.name, A.fitness.some(function (f) { return f.name === m.name; })); }).join('') + '</div></div>';
-    if (A.features.selfemp !== false) h += '<div class="sech">Work</div><div class="card"><p class="sm muted sp-b">Who uses Work: business income, expenses and mileage, or claiming expenses back from a job.</p><div class="chips">' +
-      A.members.filter(function (m) { return m.kind === 'adult' && m.profile !== false; }).map(function (m) { return chip('se', m.name, inList(A.selfemp.people, m.name)); }).join('') + '</div></div>';
-    if ((A.pink || []).length && A.features.pink !== false) h += '<div class="sech">Pink</div><div class="card"><p class="sm">' + A.pink.map(function (p) { return esc(p.owner); }).join(', ') +
-      (A.pink.length === 1 ? ' has' : ' each have') + ' a Pink. Who sees a Pink is up to the person it belongs to.</p></div>';
-    h += '<div class="sheet-f"><button class="btn gold" data-act="save">Save</button></div>';
-    s.body.innerHTML = h; s.body.scrollTop = y;
+    h += '<div class="sech">Your house</div><div class="card"><div class="seg" style="margin:0 0 12px">' + [['surname', 'Family name'], ['names', 'First names']].map(function (k) {
+      return '<button class="' + (nmStyle === k[0] ? 'on' : '') + '" data-act="nmstyle" data-v="' + k[0] + '">' + k[1] + '</button>';
+    }).join('') + '</div>' +
+      '<div class="fld"><label class="f">Family name</label><input name="adm_sur" type="text" maxlength="30" autocapitalize="words" value="' + esc(A.surname || '') + '" data-inp="sur"></div>' +
+      '<div class="fld"><label class="f">First names</label><input name="adm_names" type="text" maxlength="40" autocapitalize="words" placeholder="e.g. ' + esc(admAdults().slice(0, 2).join(' and ')) + '" value="' + esc(A.names || '') + '" data-inp="nms"></div>' +
+      '<div id="adm-prev">' + admPreview() + '</div></div>';
+    h += '<div class="card" style="margin-top:10px"><button type="button" class="adm-crestrow" data-act="crestopen">' + crestSvg({ shield: hhShield(A), tier: 'small', text: crestLetters(), w: 40, h: 48 }) + '<span class="grow"><b>Shield, colour and letters</b><span class="xs">' + esc(crestStyle(hhShield(A)).name + ' \u00b7 ' + crestColName(hhCrestColour(A)) + ' \u00b7 ' + crestLetters()) + '</span></span><span class="chev" aria-hidden="true">\u203a</span></button></div>';
+    h += '<div class="sech">Where you live</div><div class="card"><div class="sm sp-b">' + (A.location && A.location.label ? 'Weather for <b>' + esc(A.location.label) + '</b>' : 'No place set yet, so there is no weather.') + '</div>' +
+      '<div class="row"><input name="adm_q" type="text" maxlength="60" placeholder="Postcode or town" autocomplete="off" data-enter="find" style="flex:1;min-width:0"><button class="btn" data-act="find">Find</button></div>' +
+      (found ? '<div class="fld" style="margin-top:10px"><label class="f">Found ' + esc(found.found || found.label) + '. Name it</label><input name="adm_lbl" type="text" maxlength="40" value="' + esc(found.label) + '"></div><button class="btn gold block" data-act="useplace">Use this place</button>' : '') +
+      '<hr class="sep"><label class="f">Bank holidays for</label><div class="chips" role="group" aria-label="Bank holidays for">' + HOLS.map(function (k) { var on = holShown() === k[0]; return '<button type="button" class="chipb' + (on ? ' on' : '') + '" data-act="hols" data-v="' + k[0] + '" aria-pressed="' + on + '">' + k[1] + '</button>'; }).join('') + '</div>' +
+      '<label class="sw" style="margin-top:12px"><input type="checkbox" data-chg="airq"' + (A.airq !== false ? ' checked' : '') + '><span class="tg"></span><span class="grow"><b>Show pollen and air quality</b><span class="xs muted" style="display:block">On the weather card</span></span></label>' +
+      '<label class="sw" style="margin-top:12px"><input type="checkbox" data-chg="power"' + (A.power !== false ? ' checked' : '') + '><span class="tg"></span><span class="grow"><b>Show power cuts</b><span class="xs muted" style="display:block">' + pwAdminLine(A) + '</span></span></label></div>';
+    main.innerHTML = h; s.body.scrollTop = y;
   }
   function dropName(n) {
     A.owners = (A.owners || []).filter(function (x) { return x !== n; });
@@ -18564,14 +18657,14 @@ async function openAdmin() {
     },
     pdel: async function (el) {
       var m = A.members[+el.getAttribute('data-i')]; if (!m || m.name === PROFILE) return;
-      if (!(await askConfirm('Take ' + m.name + ' out of the household? Their events, notes and logs stay in the Sheet.', 'Take out', true))) return;
+      if (!(await askConfirm('Take ' + m.name + ' out of the household? Their events, notes and logs stay in your family\u2019s Google Sheet.', 'Take out', true))) return;
       A.members = A.members.filter(function (x) { return x !== m; }); dropName(m.name); draw();
     },
     pkind: function (el) { var m = A.members[+el.getAttribute('data-i')]; if (!m || m.name === PROFILE) return; m.kind = el.getAttribute('data-v'); if (m.kind === 'kid') { A.owners = (A.owners || []).filter(function (x) { return x !== m.name; }); A.selfemp.people = (A.selfemp.people || []).filter(function (x) { return x !== m.name; }); } draw(); },
     pprof: function (el) { var m = A.members[+el.getAttribute('data-i')]; if (!m || m.name === PROFILE) return; m.profile = !!el.checked; if (!m.profile) A.owners = (A.owners || []).filter(function (x) { return x !== m.name; }); draw(); },
     own: function (el) {
       var n = el.getAttribute('data-n'), o = A.owners || [];
-      if (inList(o, n)) { if (o.length === 1) { toast('Keep at least one owner', 'err'); return; } A.owners = o.filter(function (x) { return x !== n; }); } else A.owners = o.concat([n]);
+      if (inList(o, n)) { if (o.length === 1) { toast('At least one grown-up has to be able to open Admin', 'err'); draw(); return; } A.owners = o.filter(function (x) { return x !== n; }); } else A.owners = o.concat([n]);
       draw();
     },
     feat: function (el) { A.features[el.getAttribute('data-f')] = !!el.checked; draw(); },
@@ -18589,6 +18682,11 @@ async function openAdmin() {
       if (A.fitness.some(function (f) { return f.name === n; })) A.fitness = A.fitness.filter(function (f) { return f.name !== n; }); else A.fitness.push({ name: n, style: '' });
       draw();
     },
+    pkkid: function (el) {   // v27.16
+      var n = el.getAttribute('data-n'), l = A.pinkKids || [];
+      A.pinkKids = inList(l, n) ? l.filter(function (x) { return x !== n; }) : l.concat([n]);
+      draw();
+    },
     se: function (el) {
       var n = el.getAttribute('data-n'), l = A.selfemp.people || [];
       A.selfemp.people = inList(l, n) ? l.filter(function (x) { return x !== n; }) : l.concat([n]);
@@ -18600,12 +18698,15 @@ async function openAdmin() {
       A.surname = String(val(s.body, 'adm_sur') || A.surname || '').trim();
       A.names = String(val(s.body, 'adm_names') || A.names || '').trim().replace(/\s+/g, ' ');
       if (!A.surname) { toast('Add the family surname', 'err'); return; }
-      if (A.names && !/^[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ '’&-]{0,39}$/.test(A.names)) { toast('First names: letters only, up to 40, like Mark and Rita', 'err'); return; }
+      if (A.names && !/^[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ '’&-]{0,39}$/.test(A.names)) { toast('First names: letters only, up to 40, like ' + admAdults().slice(0, 2).join(' and '), 'err'); return; }
       if (A.nameStyle === 'names' && !A.names) { toast('Add the first names to call the house by', 'err'); return; }
       saving = true;
       busy(btn, async function () {
         try {
-          var res = await call('saveHousehold', { surname: A.surname, nameStyle: A.nameStyle === 'names' ? 'names' : 'surname', names: A.names || '', crest: { colour: hhCrestColour(A), shield: hhShield(A), letters: (A.crest && A.crest.letters) || '' }, owners: A.owners, members: A.members, features: A.features, quests: A.quests, access: A.access, fitness: A.fitness, selfemp: A.selfemp, location: A.location, holidays: A.holidays, airq: A.airq !== false, power: A.power !== false, fuel: A.fuel !== false, chargers: A.chargers !== false, carDates: A.carDates !== false, fuelRadius: A.fuelRadius || 3, fuelFirst: A.fuelFirst || '', trains: A.trains !== false, sharedLibrary: A.sharedLibrary !== false, sharedWorkouts: A.sharedWorkouts !== false }, pwd, PROFILE);
+          var res = await call('saveHousehold', { surname: A.surname, nameStyle: A.nameStyle === 'names' ? 'names' : 'surname', names: A.names || '', crest: { colour: hhCrestColour(A), shield: hhShield(A), letters: (A.crest && A.crest.letters) || '' }, owners: A.owners, members: A.members, features: A.features, quests: A.quests, access: A.access, fitness: A.fitness, selfemp: A.selfemp, location: A.location, holidays: A.holidays, airq: A.airq !== false, power: A.power !== false, fuel: A.fuel !== false, chargers: A.chargers !== false, carDates: A.carDates !== false, fuelRadius: A.fuelRadius || 3, fuelFirst: A.fuelFirst || '', trains: A.trains !== false, sharedLibrary: A.sharedLibrary !== false, sharedWorkouts: A.sharedWorkouts !== false, pinkKids: A.pinkKids || [] }, pwd, PROFILE);
+          if (holTouched && A.holidays !== 'none' && CFG && String(CFG.bank_hols_on == null ? '' : CFG.bank_hols_on).trim() === '0') {   // v27.16: Admin is the one place for bank holidays now
+            try { await call('saveSettings', { bank_hols_on: '' }); CFG.bank_hols_on = ''; var sc0 = cacheGet('getSettings', []); if (sc0 && sc0.data && sc0.data.config) { sc0.data.config.bank_hols_on = ''; cachePut('getSettings', [], sc0.data); } } catch (e0) { /* the household is saved; the next Save tries again */ }
+          }
           hhApply(res.household); s.close(); toast('Household saved', 'ok');
           calReset(); cal7Reset(); cal7Stale(); wxSt('minster').at = 0; wxSt('minster').d = null; TR.at = 0; if (CARS_ST) { FUEL_ST.res = null; loadCars(true); }   // the fuel switch may have changed (the Cars tab asks again)
           // the bank holidays and the weather may have changed
@@ -18616,6 +18717,7 @@ async function openAdmin() {
     }
   });
   draw();
+  phonesInit(s.body.querySelector('#adm-phones'), s);
 }
 
 /* ---------- Settings > Clear calendar events ---------- */
@@ -18781,20 +18883,21 @@ if (config.runsInWidget) Script.setWidget(widget);
 else widget.presentMedium();   // run inside Scriptable: preview the wide widget
 Script.complete();`;
 function widgetScriptFor(token, profile) {
-  return WIDGET_SCRIPT.split('Tyler App').join(appName()).split('"__API_URL__"').join(JSON.stringify(API_URL)).split('"__TOKEN__"').join(JSON.stringify(token))
+  return WIDGET_SCRIPT.split('Tyler App').join(appName()).split('tyler-widget-').join(hhSuper() ? 'tyler-widget-' : 'crest-widget-')   // v27.16: another family's script names its own files.split('"__API_URL__"').join(JSON.stringify(API_URL)).split('"__TOKEN__"').join(JSON.stringify(token))
     .split('"__PROFILE__"').join(JSON.stringify(profile)).split('"__LOADER_URL__"').join(JSON.stringify(WIDGET_LOADER_URL));
 }
 function widgetHtml() {
   var tok = isToken(PW);
   return '<div id="wg-box"><div class="card"><p class="sm" style="margin:0 0 4px">Put today on your iPhone home screen.</p>' +
-    '<p class="sm muted" style="margin:0 0 4px">' + esc('It shows your reminders, today and tomorrow, the weather' + (can('energy') && hhSuper() ? (can('food') ? ', dinner,' : '') + ' and cheap power while it is on' : (can('food') ? ' and dinner' : '')) + '. A tap opens the app.') + '</p>' +
+    '<p class="sm muted" style="margin:0 0 4px">' + esc((can('house') ? 'It shows your reminders, ' : 'It shows ') + (can('calendar') ? 'today and tomorrow, ' : '') + 'the weather' +   // v27.16: only what this person has
+      (can('energy') && hhSuper() ? (can('food') ? ', dinner,' : '') + ' and cheap power while it is on' : (can('food') ? ' and dinner' : '')) + '. A tap opens the app.') + '</p>' +
     '<p class="sm muted sp-b" style="margin:0 0 12px">It signs in on its own, so it keeps working when the app is closed.</p>' +
     (tok ? '<button class="btn gold block" data-act="wgmake" id="wg-make">Make my widget</button>'
       : '<div class="xs muted">Open the app from its home screen icon on a signed-in phone to make a widget.</div>') + '</div>' +
     '<div id="wg-out" class="hide"><div class="sech">Your widget script</div><div class="card">' +
     '<textarea id="wg-ta" readonly rows="9" spellcheck="false" style="font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.35;min-height:160px;white-space:pre;overflow:auto" aria-label="Widget script"></textarea>' +
     '<button class="btn block" style="margin-top:10px" data-act="wgcopy">Copy script</button>' +
-    '<div class="xs muted" style="margin-top:10px">This script holds a sign-in token. It is like a password: only paste it on your own phone. If the phone is lost, sign it out under Signed-in phones, where it shows as Widget (' + esc(PROFILE) + ').</div></div>' +
+    '<div class="xs muted" style="margin-top:10px">This script holds a sign-in token. It is like a password: only paste it on your own phone. If the phone is lost, sign it out ' + (hhOwnerMe() ? 'in Admin, under Phones and password' : 'under Phones in Settings, You') + ', where it shows as Widget (' + esc(PROFILE) + ').</div></div>' +
     '<div class="sech">Set it up</div><div class="card">' +
     [['Install Scriptable', 'It is free in the App Store.'], ['Open Scriptable and tap +', 'A new empty script opens.'], ['Paste the script', 'Tap in the empty script and paste, then name it ' + (hhSurname() || 'Household') + '.'],
       ['Add it to the home screen', 'Long-press the home screen, tap +, choose Scriptable, pick Medium, tap Add.'], ['Choose the script', 'Tap the new widget, then next to Script choose ' + (hhSurname() || 'Household') + '.']].map(function (x, i) {
@@ -18959,18 +19062,21 @@ async function openSettings(want) {
   }
 
   var hasPin = !!(PINFLAGS && PINFLAGS[PROFILE]);
-  var SECS = [['general', 'General'], ['home', 'Home'], ['calendar', 'Calendar'], ['food', 'Food'], ['notes', 'Notes'], ['fitness', 'Fitness'], ['se', 'Work'], ['widget', 'Widget'], ['advanced', 'Advanced']];
-  SECS = SECS.filter(function (x) { return x[0] === 'se' ? can('selfemp') : true; });   // phase 35e: only what the family has switched on
+  var SECS = [['general', 'You'], ['home', 'Home'], ['calendar', 'Calendar'], ['food', secLabel('food')], ['notes', 'Notes'], ['fitness', 'Fitness'], ['se', 'Work'], ['widget', 'Widget'], ['advanced', 'Help']];   // v27.16: You and Help; Food reads as on the bar
+  SECS = SECS.filter(function (x) { return x[0] === 'se' ? can('selfemp') : (['calendar', 'food', 'notes', 'fitness'].indexOf(x[0]) >= 0 ? can(x[0]) : true); });   // phase 35e, v27.16: a tab's page goes when the tab is switched off
   KX.settings.forEach(function (x) {   // the Tyler kit's sections (Notifications, Energy, Money): each says where it goes and when it shows
     if (x.visible && !x.visible()) return;
     var at = -1; (x.after || []).forEach(function (a) { SECS.forEach(function (y, k) { if (at < 0 && y[0] === a) at = k; }); });
+    if (at < 0) SECS.forEach(function (y, k) { if (y[0] === 'widget') at = k - 1; });   // v27.16: its neighbour is switched off: next to the other tabs
     SECS.splice(at + 1, 0, [x.id, x.label]);
   });
-  if (pinkSetOn()) SECS.splice(SECS.length - 1, 0, ['pink', 'Pink']);   // whoever can change a Pink, owns one or may start one (35c)
+  var pkAt = SECS.length - 1; SECS.forEach(function (y, k) { if (y[0] === 'widget') pkAt = k; });   // v27.16: Pink sits with the other tabs, before Widget
+  if (pinkSetOn()) SECS.splice(pkAt, 0, ['pink', 'Pink']);   // whoever can change a Pink, owns one or may start one (35c)
   if (hhOwnerMe()) SECS.unshift(['admin', 'Admin']);   // phase 35b: the household's owners get Admin first
-  var SEC_DESC = { general: 'You, how the app looks, profiles, phones and your password.', home: 'What shows on your Home screen.', calendar: 'Bank holidays, schools and one-off calendar jobs.',
-    food: 'Meal planning, preferences and pantry.', notes: 'How tick boxes behave in your notes.', fitness: (hhProg() ? 'Marathon date, plan start dates and training plans.' : 'Plan start dates.'),
-    se: 'Your businesses and jobs: names, types, rates and order.', widget: 'Today on your iPhone home screen.', pink: 'Your cycle tracker, and who can see it.', advanced: 'Hide money amounts, diagnostics and app version.', admin: 'Who is in the family, what each person can open, and where you live.' };
+  var SEC_DESC = { general: 'You, how the app looks, your bar and your PIN.', home: 'What shows on your Home screen.', calendar: 'Schools and one-off calendar jobs. Bank holidays are in Admin.',
+    food: 'Meal planning, preferences and pantry.', notes: 'How tick boxes behave in your notes.', fitness: (hhProg() ? (hhSuper() ? 'Marathon date, plan start dates and training plans.' : 'Race date, plan start dates and units.') : 'Plan start dates and units.'),
+    se: 'Your businesses and jobs: names, types, rates and order.', widget: hhSuper() ? 'Today on your iPhone home screen.' : 'iPhone only: today on your home screen, with the free Scriptable app.',   // v27.16: Android phones see this too
+    pink: 'Your cycle tracker, and who can see it.', advanced: hhSuper() ? 'Hide money amounts, diagnostics and app version.' : 'Hide money amounts, updates and the app version.', admin: 'Who is in the family, what each person can open, and where you live.' };
   KX.settings.forEach(function (x) { SEC_DESC[x.id] = x.desc; });
   var sec = ls('tylerSetSec') || 'general';
   if (!want) want = SET_SEC_FOR[cur] || '';   // the section that goes with the tab you are on; an explicit want from a caller wins
@@ -18982,20 +19088,15 @@ async function openSettings(want) {
   P.general = '<div class="sech" style="margin-top:0">You</div><div class="card"><div class="row"><div class="grow"><b>' + esc(PROFILE) + '</b><div class="xs muted">Signed in on this phone</div></div><button class="btn" data-act="swprof">Switch profile</button></div></div>' +
     themeCardHtml() +
     '<div class="sech">Your bar</div><div class="card st-card"><div id="yt-host"></div></div>' +
-    '<div class="sech">Profiles and PINs</div><div class="card"><div class="sp-b"><b>My PIN</b><div class="xs muted">' + (hasPin ? 'A PIN is set. Other phones ask for it when switching to ' + esc(PROFILE) + '.' : (isKid() ? 'No PIN. Set one so nobody else can choose ' + esc(PROFILE) + ' on another phone.' : 'No PIN yet. Set one so only you can choose ' + esc(PROFILE) + ' on another phone.')) + '</div></div>' +
+    '<div class="sech">' + (HH && HH.saved ? 'Your PIN' : 'Profiles and PINs') + '</div><div class="card"><div class="sp-b"><b>My PIN</b><div class="xs muted">' + (hasPin ? 'A PIN is set. Other phones ask for it when switching to ' + esc(PROFILE) + '.' : (isKid() ? 'No PIN. Set one so nobody else can choose ' + esc(PROFILE) + ' on another phone.' : 'No PIN yet. Set one so only you can choose ' + esc(PROFILE) + ' on another phone.')) + '</div></div>' +
     '<div class="row wrap"><button class="btn grow" data-act="pinset">' + (hasPin ? 'Change PIN' : 'Set PIN') + '</button>' + (hasPin && isKid() ? '<button class="btn danger grow" data-act="pinclear">Remove PIN</button>' : '') + '</div>' +
     (HH && HH.saved ? '</div>' :   // phase 35b: once Admin has saved the household, people are added and taken out there
     '<hr class="sep"><div class="sp-b"><b>Kid profiles</b><div class="xs muted">Kids see a simpler app: their own events, shared notes, dinners and their own plan.</div></div>' +
     (KIDS.length ? KIDS.map(function (k) { return '<div class="prefrow"><div class="grow">' + esc(k) + '</div><button data-act="kiddel" data-n="' + esc(k) + '" aria-label="Remove ' + esc(k) + '">✕</button></div>'; }).join('') : '<div class="muted sm" style="margin-bottom:6px">No kid profiles yet.</div>') +
     '<div class="row" style="margin-top:10px"><input name="kid_new" type="text" maxlength="20" placeholder="Add a kid, e.g. Jo" autocomplete="off" autocapitalize="words" data-enter="kidadd" style="flex:1;min-width:0"><button class="btn gold" data-act="kidadd">Add</button></div></div>') +
-    (HH && HH.saved ? '<div class="xs muted" style="margin:8px 2px 0">Kids are added and taken out in Admin.</div>' : '') +
+    (HH && HH.saved ? '<div class="xs muted" style="margin:8px 2px 0">' + (hhOwnerMe() ? 'People, phones and the family password are in Admin.' : 'People and the family password are looked after by ' + esc((HH.owners || []).join(' and ')) + '.') + '</div>' : '') +
     installBlock() +
-    (IN_GAS ? '' : '<div class="sech">Phones signed in</div><div class="card"><p class="sm muted sp-b">Each phone signs in once with the password and is remembered. Signing one out asks for the password.</p><div id="dev-box">' + skel(2) + '</div></div>' +
-    '<div class="sech">Change password</div><div class="card"><p class="sm muted sp-b">At least 12 characters. Phones already signed in stay signed in; anything still using the old password will ask for the new one.</p>' +
-    '<div class="fld"><label class="f">Current password</label><input name="cpw_old" type="password" autocomplete="current-password"></div>' +
-    '<div class="fld"><label class="f">New password</label><input name="cpw_new" type="password" autocomplete="new-password"></div>' +
-    '<div class="fld"><label class="f">Confirm new password</label><input name="cpw_new2" type="password" autocomplete="new-password" data-enter="cpw"></div>' +
-    '<button class="btn gold block" data-act="cpw">Change password</button></div>');
+    (hhOwnerMe() || !phonesBlockHtml(false) ? '' : '<div class="sech">Phones</div><div class="card">' + phonesBlockHtml(!HH) + '</div>');   // v27.16: owners find phones and the password at the end of Admin
   P.home = '<div class="sech" style="margin-top:0">Arrange Home</div><div class="eh-root" id="eh-set"></div>' +   // v27.11: the list itself, not a button to it
     (H && H.trains ? '<div class="sech">Trains</div><div class="card"><p class="sm muted sp-b">The school and work trains on your Home screen.</p><button class="btn block" data-act="trnopen">My trains</button></div>' : '') +
     (!hhSuper() ? '' : '<div class="sech">Home links</div><div class="card">' +
@@ -19003,8 +19104,7 @@ async function openSettings(want) {
     ssave('csave_home', 'Save home settings') + '</div>');
   var schOn0 = !(cfg.school_on != null && String(cfg.school_on).trim() === '0'), schMode0 = String(cfg.school_mode || 'key') === 'all' ? 'all' : 'key';
   var schName0 = String(cfg.school_name || '').trim() || 'School', schUrl0 = String(cfg.school_ics_url || '');
-  P.calendar = '<div class="sech" style="margin-top:0">Bank holidays</div><div class="card"><label class="sw"><input type="checkbox" data-chg="bhon" aria-label="UK bank holidays"' + (String(cfg.bank_hols_on == null ? '' : cfg.bank_hols_on).trim() === '0' ? '' : ' checked') + '><span class="tg"></span><span class="grow"><b>UK bank holidays</b><span class="xs muted" style="display:block">Christmas, Easter and the other bank holidays in the calendar</span></span></label></div>' +
-    '<div class="sech">Schools</div><div id="sch-box"></div>' +
+  P.calendar = '<div class="sech" style="margin-top:0">Schools</div><div id="sch-box"></div>' +
     '<div class="sech">Calendar tidy-up</div><div class="card"><p class="sm muted sp-b">One-off jobs for the Calendar tab. Each one asks first.</p><div class="gap">' +
     '<button class="btn danger block" data-act="clearcal">Clear calendar events…</button></div></div>' +
     '<div class="sech">Copy a calendar in once</div><div class="card" id="ci-card"><p class="sm muted sp-b">Copies every date from another calendar feed into the ' + esc(appName()) + ' calendar, one time. It does not stay synced and nothing is saved about the address.</p>' +
@@ -19027,17 +19127,17 @@ async function openSettings(want) {
   P.notes = '<div class="sech" style="margin-top:0">Tick boxes</div><div class="card"><label class="sw"><input type="checkbox" data-chg="ntickbottom" aria-label="Move ticked to the bottom"' + (tickBottom() ? ' checked' : '') + '><span class="tg"></span><span class="grow"><b>Move ticked to the bottom</b><span class="xs muted" style="display:block">A ticked box drops to the bottom of its list. Untick it and it goes back. Just for ' + esc(PROFILE) + '.</span></span></label></div>';
   var hasProg = hhProg();   // phase 35e: race fields only where someone follows a programme plan
   P.fitness = '<div class="sech" style="margin-top:0">Plan dates</div><div class="card">' +
-    (hasProg ? '<div class="grid2"><div class="fld"><label class="f">Marathon date</label><input name="marathon_date" type="date" value="' + esc(cfg.marathon_date || '') + '"></div>' +
+    (hasProg ? '<div class="grid2"><div class="fld"><label class="f">' + (hhSuper() ? 'Marathon date' : 'Race date') + '</label><input name="marathon_date" type="date" value="' + esc(cfg.marathon_date || '') + '"></div>' +
     '<div class="fld"><label class="f">Race name</label><input name="race_name" type="text" maxlength="30" value="' + esc(cfg.race_name || '') + '" placeholder="e.g. London"></div></div>' : '') +
     hhFit().map(function (p, i) {
       var fp = fPerson(p);
-      return '<div class="grid2"><div class="fld"><label class="f">' + esc(p) + ' plan start (Mon)</label><input name="fstart_' + i + '" type="date" value="' + esc(fp.start || '') + '"></div>' +
-        '<div class="fld"><label class="f">' + esc(p) + ' cycle (weeks)</label><input name="fcycle_' + i + '" type="number" inputmode="numeric" min="0" value="' + esc(fp.cycle || 0) + '"><div class="help">0 = plain week numbers, no repeat</div></div></div>';
+      return '<div class="grid2"><div class="fld"><label class="f">' + esc(p) + '\u2019s plan starts (a Monday)</label><input name="fstart_' + i + '" type="date" value="' + esc(fp.start || '') + '"></div>' +
+        '<div class="fld"><label class="f">Repeats every (weeks)</label><input name="fcycle_' + i + '" type="number" inputmode="numeric" min="0" value="' + esc(fp.cycle || 0) + '"><div class="help">0 = it does not repeat</div></div></div>';
     }).join('') +
-    (hhFit().filter(function (p) { return !isKidPerson(p); }).length ? '<div class="sech" style="margin-top:14px">Units</div>' + hhFit().filter(function (p) { return !isKidPerson(p); }).map(function (p) {
+    (hhFit().filter(function (p) { return p === PROFILE; }).length ? '<div class="sech" style="margin-top:14px">Your units</div>' + hhFit().filter(function (p) { return p === PROFILE; }).map(function (p) {   // v27.16: just your own
       var u = fitUnits(p), i = hhFit().indexOf(p);
-      return '<div class="grid2"><div class="fld"><label class="f">' + esc(p) + ' weight</label><select name="fwu_' + i + '"><option value="kg"' + (u.w === 'kg' ? ' selected' : '') + '>kg</option><option value="st"' + (u.w === 'st' ? ' selected' : '') + '>st &amp; lb</option></select></div>' +
-        '<div class="fld"><label class="f">' + esc(p) + ' length</label><select name="flu_' + i + '"><option value="cm"' + (u.l === 'cm' ? ' selected' : '') + '>cm</option><option value="in"' + (u.l === 'in' ? ' selected' : '') + '>inches</option></select></div></div>';
+      return '<div class="grid2"><div class="fld"><label class="f">Weight</label><select name="fwu_' + i + '"><option value="kg"' + (u.w === 'kg' ? ' selected' : '') + '>kg</option><option value="st"' + (u.w === 'st' ? ' selected' : '') + '>st &amp; lb</option></select></div>' +
+        '<div class="fld"><label class="f">Length</label><select name="flu_' + i + '"><option value="cm"' + (u.l === 'cm' ? ' selected' : '') + '>cm</option><option value="in"' + (u.l === 'in' ? ' selected' : '') + '>inches</option></select></div></div>';
     }).join('') : '') +
     ssave('csave_fit', 'Save fitness settings') + '</div>' +
     fitShareCard() +
@@ -19049,7 +19149,7 @@ async function openSettings(want) {
   P.widget = widgetHtml();
   if (pinkSetOn()) P.pink = '<div id="pk-aset">' + pinkSetHtml(false) + '</div>';
   P.admin = (function () {   // phase 35b: a summary of the household, then Admin itself (password asked again)
-    var m = hhMembers(), feats = admFeats().filter(function (f) { return !HH || !HH.features || HH.features[f[0]] !== false; }).map(function (f) { return f[1]; });
+    var m = hhMembers(), feats = admFeats().filter(function (f) { return (!HH || !HH.features || HH.features[f[0]] !== false) && (f[0] !== 'trains' || (!!HH && HH.trains !== false && (hhSuper() || HH.trainsAvail === true))); }).map(function (f) { return f[0] === 'food' ? secLabel('food') : f[1]; });   // v27.16: no Trains where there are no train times
     return '<div class="card"><div class="lr"><span>Family</span><b>' + esc(hhSurname() || 'Not set') + '</b></div>' +
       '<div class="lr"><span>People</span><b>' + esc(m.map(function (x) { return x.name; }).join(', ') || '–') + '</b></div>' +
       '<div class="lr"><span>Owners</span><b>' + esc((HH && HH.owners || []).join(', ')) + '</b></div>' +
@@ -19058,7 +19158,7 @@ async function openSettings(want) {
       '<button class="btn gold block" data-act="openadmin">Open Admin</button><div class="xs muted" style="margin-top:8px">Asks for the password' + (HH && HH.saved ? '' : '. The first save keeps everything as it is now') + '.</div></div>' + superCardHtml();
   })();
   P.advanced = '<div class="sech" style="margin-top:0">Privacy</div><div class="card"><label class="sw"><input type="checkbox" data-chg="finblur" aria-label="Hide money amounts"' + (ls('tylerFinBlur') === '1' ? ' checked' : '') + '><span class="tg"></span><span class="grow"><b>Hide money amounts</b><span class="xs muted" style="display:block">Blurs balances, spending and income on this phone, for showing the app to others</span></span></label></div>' +
-    (typeof window.__tylerCheck === 'function' ? '<div class="sech">Updates</div><div class="card"><div class="row"><div class="grow xs muted">The app looks for a new version when you open it and every few minutes</div><button class="btn sm" data-act="updcheck">Check for update</button></div></div><div class="sech">Diagnostics</div>' : '<div class="sech">Diagnostics</div>') + '<div class="card"><div class="row sp-b"><div class="grow xs muted">Last 20 calls: server time and round trip</div><button class="btn sm" data-act="diagrefresh">Refresh</button></div><div class="xs muted sp-b" id="diag-ob"></div><div id="diag-box"></div></div>' +
+    (typeof window.__tylerCheck === 'function' ? '<div class="sech">Updates</div><div class="card"><div class="row"><div class="grow xs muted">The app looks for a new version when you open it and every few minutes</div><button class="btn sm" data-act="updcheck">Check for update</button></div></div>' : '') + (hhSuper() ? '<div class="sech">Diagnostics</div><div class="card"><div class="row sp-b"><div class="grow xs muted">Last 20 calls: server time and round trip</div><button class="btn sm" data-act="diagrefresh">Refresh</button></div><div class="xs muted sp-b" id="diag-ob"></div><div id="diag-box"></div></div>' : '') +   // v27.16: Diagnostics for the Superhost only
     '<div class="xs muted" style="text-align:center;margin-top:8px">' + esc(appVersion()) + '</div>';
   s.el.classList.add('setsheet');   // fixed tall height, so switching sections never changes the sheet or the chip row
   var h = '<div class="chips cal-chips set-chips" id="set-chips">' + SECS.map(function (x) {
@@ -19073,7 +19173,7 @@ async function openSettings(want) {
   SECS.forEach(function (x) { if (XK[x[0]] && XK[x[0]].init) Object.assign(xActs, XK[x[0]].init(s, cfg, sx) || {}); });
   bindActs(s.body, xActs);   // the kit sections' own buttons
   workSettingsInit(s);
-  widgetInit(s.body, function () { drawDevices(); });
+  widgetInit(s.body, function () { if (devRedraw) devRedraw(); });
   ytPicker(s.body.querySelector('#yt-host'));
   homeArrangeInto(s.body.querySelector('#eh-set'));   // v27.11: Arrange Home lives in Settings > Home
   function chipView() {
@@ -19084,32 +19184,7 @@ async function openSettings(want) {
   // On opening, the chip row starts at its left end (Admin first) and only moves if the open section's chip would be cut off
   setTimeout(function () { var on = s.body.querySelector('#set-chips .on'), row = s.body.querySelector('#set-chips'); if (on && row) { row.style.scrollBehavior = 'auto'; row.scrollLeft = Math.max(0, on.offsetLeft + on.offsetWidth + 16 - row.clientWidth); row.style.scrollBehavior = ''; } }, 0);
   settingsFocus = '';   // sections replace scroll-to: callers pass the section to openSettings()
-  var devMe = '';
-  function drawDevices() {
-    var b = s.body.querySelector('#dev-box'); if (!b) return;
-    call('listDevices').then(function (r) {
-      devMe = r.me || '';
-      var list = r.devices || [];
-      b.innerHTML = (list.length ? list.map(function (d) {
-        var me = d.id === devMe, when = d.seen ? ago(new Date(d.seen).toISOString()) : '';
-        var who = d.person || d.who || '';   // 36s B-1: whose phone it is (the person it was chosen for)
-        if (who && String(d.name).indexOf(who) < 0) d = Object.assign({}, d, { name: who + '’s ' + d.name });
-        return '<div style="padding:8px 0;border-bottom:1px solid var(--hair)"><div class="row"><div class="grow" style="min-width:0"><div class="trunc">' + esc(d.name) + '</div><div class="xs muted">' + (me ? '<span class="gold">This phone</span> · ' : '') + (who ? '' : 'Nobody chosen yet · ') + (when ? 'Last used ' + esc(when) : '') + '</div></div>' +
-          '<button class="btn sm' + (me ? '' : ' danger') + '" data-act="devout" data-id="' + esc(d.id) + '" data-name="' + esc(d.name) + '">Sign out</button></div>' +
-          (!isKid() && d.kind !== 'widget' ? '<label class="sw" style="margin-top:6px"><input type="checkbox" data-chg="devshared" data-id="' + esc(d.id) + '"' + (d.shared ? ' checked' : '') + '><span class="tg"></span><span class="sm">Shared device (ask for the PIN every time)</span></label>' : '') + '</div>';
-      }).join('') : '<div class="muted sm">No phones signed in yet.</div>') +
-        (list.length > 1 ? '<button class="btn danger block" style="margin-top:12px" data-act="devoutall">Sign out every other phone</button>' : '') +
-        '<div class="xs muted" style="margin-top:10px">A phone or widget nobody has used for 60 days is signed out on its own. It can sign in again with the password.</div>';
-    }, function (e) { b.innerHTML = '<div class="muted sm">Could not load: ' + esc(e.message) + '</div>'; });
-  }
-  function askSecret(title, label) {   // a one-field password sheet; resolves '' when closed
-    return new Promise(function (resolve) {
-      var done = false, p = openSheet(title, '<p class="muted sm" style="margin:4px 0 12px">' + esc(label) + '</p><div class="fld"><label class="f">Password</label><input name="spw" type="password" autocomplete="current-password" data-enter="go" style="width:100%"></div><button class="btn gold" data-act="go" style="width:100%;margin-top:14px">Continue</button>', { onClose: function () { if (!done) resolve(''); } });
-      bindActs(p.body, { go: function () { done = true; var v = String(val(p.body, 'spw') || ''); p.close(); resolve(v); } });
-      setTimeout(function () { var i = p.body.querySelector('input'); if (i) i.focus(); }, 320);
-    });
-  }
-  drawDevices();
+  var devRedraw = phonesInit(s.body, s);   // v27.16: only someone who is not an owner has the list here
   function drawDiag() {
     var ob = s.body.querySelector('#diag-ob');
     if (ob) { var lt = obLast ? new Date(obLast) : null; ob.textContent = 'Outbox: ' + getQueue().length + ' waiting · last drain ' + (lt ? pad(lt.getHours()) + ':' + pad(lt.getMinutes()) + ':' + pad(lt.getSeconds()) : 'none yet'); }
@@ -19275,21 +19350,6 @@ async function openSettings(want) {
   }
   bindActs(s.body, {
     theme: themePick,
-    devshared: function (el) {   // 36s B-1: a shared device asks for a grown-up's PIN every time someone chooses them on it
-      var on = el.checked;
-      call('setDeviceShared', el.getAttribute('data-id'), on).then(function () { toast(on ? 'Shared: it will ask for the PIN every time' : 'Not shared', 'ok'); }, function (e) { el.checked = !on; toast(e.message, 'err'); });
-    },
-    bhon: async function (el) {   // phase 31: bank holidays on / off, saved at once
-      var on = el.checked, v = on ? '1' : '0';
-      try {
-        await call('saveSettings', { bank_hols_on: v });
-        cfg.bank_hols_on = v; if (CFG) CFG.bank_hols_on = v;
-        var sc = cacheGet('getSettings', []); if (sc && sc.data && sc.data.config) { sc.data.config.bank_hols_on = v; cachePut('getSettings', [], sc.data); }
-        toast('Settings saved', 'ok');
-        calReset(); cal7Reset(); cal7Stale();   // the saved week copies on this phone are out of date too
-        if (H) loadHome(true);
-      } catch (e) { el.checked = !on; toast(e.message || 'Could not save', 'err'); }
-    },
     ntickbottom: async function (el) {   // phase 35j: Move ticked to the bottom, saved at once, per person
       var on = el.checked, v = on ? '1' : '0', k = 'notes_tick_bottom_' + PROFILE;
       try {
@@ -19457,38 +19517,6 @@ async function openSettings(want) {
         if (s.body.querySelector('[name="fwu_' + i + '"]')) fpatch['fit_units_' + p] = val(s.body, 'fwu_' + i) + '|' + val(s.body, 'flu_' + i);
       });
       saveKeys(btn, fpatch);
-    },
-    cpw: function (btn) {
-      var oldp = String(val(s.body, 'cpw_old') || ''), np = String(val(s.body, 'cpw_new') || ''), np2 = String(val(s.body, 'cpw_new2') || '');
-      if (!oldp) { toast('Type the current password', 'err'); return; }
-      if (np.length < 12) { toast('New password needs at least 12 characters', 'err'); return; }
-      if (np !== np2) { toast('New passwords do not match', 'err'); return; }
-      busy(btn, async function () {
-        try {
-          await call('changePassword', np, oldp);   // 36s B-1: this phone keeps its own sign-in; the new password is never stored
-          toast('Password changed. Phones already signed in stay signed in.', 'ok'); s.close();
-        } catch (e) { toast(e.message, 'err'); }
-      });
-    },
-    devout: async function (btn) {
-      var id = btn.getAttribute('data-id'), name = btn.getAttribute('data-name'), me = id === devMe;
-      var pwd = await askSecret(me ? 'Sign out this phone' : 'Sign out ' + name, me ? 'This phone will ask for the password next time it opens.' : 'That phone will be asked for the password next time it opens.');
-      if (!pwd) return;
-      busy(btn, async function () {
-        try {
-          await call('revokeDevice', id, pwd);
-          if (me) { PW = ''; ls('tylerPw', null); kitForget(); wipePhone(); toast('Signed out', 'ok'); s.close(); askPassword(); return; }
-          toast('Signed out ' + name, 'ok'); drawDevices();
-        } catch (e) { toast(e.message, 'err'); }
-      });
-    },
-    devoutall: async function (btn) {
-      var pwd = await askSecret('Sign out every other phone', 'Every phone except this one will ask for the password next time it opens.');
-      if (!pwd) return;
-      busy(btn, async function () {
-        try { var r = await call('revokeAllDevices', devMe, pwd); toast('Signed out ' + r.removed + ' phone' + (r.removed === 1 ? '' : 's'), 'ok'); drawDevices(); }
-        catch (e) { toast(e.message, 'err'); }
-      });
     },
     reseed: async function (btn) {
       if (!(await askConfirm('Rebuild both training plans from the templates? Any plan edits you made (moved or changed sessions) are replaced. Logs are kept.', 'Re-seed', true))) return;
