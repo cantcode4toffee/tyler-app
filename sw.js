@@ -1,5 +1,9 @@
 'use strict';
-var VERSION = 'tyler-app-v5';   // v5 (v27.14): only the site's own root is the offline copy (never start/ or privacy/); app.html and app.hash always come from the network
+var VERSION = 'tyler-app-v6';   // v5 (v27.14): only the site's own root is the offline copy (never start/ or privacy/); app.html and app.hash always come from the network
+// v6 (v27.17): a slow or dead connection opens the kept copy after 3 seconds instead of waiting for the network to give up; the two
+// fonts (Outfit, Playfair Display) are kept in their own cache, so the app looks the same with no signal
+var FONTS = 'crest-fonts-v1';
+var NAV_WAIT_MS = 3000;
 var PRECACHE = ['./', './index.html', './manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 var ROOT = (function () { try { return new URL('./', self.location.href).pathname; } catch (e) { return '/'; } })();   // '/tyler-app/' on the first house's site, '/' on housecrest.app
 
@@ -12,7 +16,7 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== VERSION; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return k !== VERSION && k !== FONTS; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
@@ -20,15 +24,23 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;   // script.google.com, fonts etc. pass straight through
+  if (url.host === 'fonts.googleapis.com' || url.host === 'fonts.gstatic.com') { e.respondWith(fontFetch(req, url.host === 'fonts.gstatic.com')); return; }
+  if (url.origin !== self.location.origin) return;   // script.google.com etc. pass straight through
   if (url.pathname === ROOT + 'app.html' || url.pathname === ROOT + 'app.hash') return;   // the screen: the loader keeps its own copy (IndexedDB) and checks the hash
   var root = url.pathname === ROOT || url.pathname === ROOT + 'index.html';
   if (req.mode === 'navigate' && !root) return;   // any other page (start/, privacy/) passes straight through
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(function (res) {
+    var net = fetch(req).then(function (res) {
       if (res && res.ok && res.type === 'basic') { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put('./index.html', copy); }); }   // never keep an error page as the offline copy
       return res;
-    }).catch(function () { return caches.match('./index.html'); }));
+    });
+    if (e.waitUntil) { try { e.waitUntil(net.catch(function () { })); } catch (x) { /* the fresh copy is kept when it can be */ } }
+    e.respondWith(new Promise(function (resolve) {
+      var done = false;
+      function give(r) { if (!done) { done = true; resolve(r); } }
+      net.then(give, function () { caches.match('./index.html').then(give, function () { give(undefined); }); });
+      if (typeof setTimeout === 'function') setTimeout(function () { caches.match('./index.html').then(function (hit) { if (hit) give(hit); }); }, NAV_WAIT_MS);   // v27.17: no answer yet: the kept copy (the loader then opens the kept screen)
+    }));
     return;
   }
   e.respondWith(caches.match(req).then(function (hit) {
@@ -38,3 +50,14 @@ self.addEventListener('fetch', function (e) {
     });
   }));
 });
+// v27.17: the Google fonts. The stylesheet: the kept copy at once, a fresh one fetched behind it; the font files never change, so a kept one is final.
+function fontFetch(req, final) {
+  return caches.open(FONTS).then(function (c) {
+    return c.match(req).then(function (hit) {
+      if (hit && final) return hit;
+      var net = fetch(req).then(function (res) { if (res && (res.ok || res.type === 'opaque')) c.put(req, res.clone()); return res; });
+      if (hit) { net.catch(function () { }); return hit; }
+      return net;
+    });
+  });
+}

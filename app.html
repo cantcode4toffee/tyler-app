@@ -305,6 +305,8 @@ body.bdragging{-webkit-user-select:none;user-select:none;-webkit-touch-callout:n
 @keyframes updin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 #probbar{display:none;position:sticky;top:var(--hdr);z-index:29;text-align:center;padding:5px 14px;background:var(--red-dim);color:var(--danger);border-bottom:1px solid var(--danger-bd);font-size:13px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #probbar.on{display:block}
+#offbar{display:none;position:sticky;top:var(--hdr);z-index:28;text-align:center;padding:4px 14px;background:var(--hdr-bg);color:var(--muted);border-bottom:1px solid var(--line);font-size:12.5px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#offbar.on{display:block}
 #probbar b{font-weight:700}
 #probbar button{color:var(--danger);font-weight:700;text-decoration:underline;min-height:32px;padding:0 6px}
 .prob{padding:12px 0;border-top:1px solid var(--hair)}.prob:first-child{border-top:0;padding-top:2px}
@@ -2457,6 +2459,7 @@ html[data-theme=light] .sky-card{background:radial-gradient(220px 120px at 100% 
 </header>
 <div id="demobar" role="status"></div>
 <div id="probbar" role="status"></div>
+<div id="offbar" role="status"></div>
 <div id="updpill" role="status"><button type="button" data-act="updnow">New version ready · <b>Tap to update</b></button></div>
 <div id="chip"></div>
 
@@ -3232,7 +3235,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.15 · Make a copy and Set up';
+var VERSION = 'House Crest v27.17 · Speed and offline';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -3694,13 +3697,21 @@ async function getCred() {
 var API_URL = CREST_API;   // 36f release 1: the loader names the house's backend; the first house's address only as the fallback
 var IN_GAS = !!(window.google && google.script && google.script.run);
 var READ_FNS = { getSpace: 1, getEnergy: 1, getMeals: 1, getDinnerLibrary: 1, getHome: 1, getWeekEvents: 1, getEvents: 1, getWorkoutLibrary: 1, getFitness: 1, getDinners: 1, getShopping: 1, getNotes: 1, getDeletedNotes: 1, getSelfEmployed: 1, getLists: 1, getPractice: 1, getSettings: 1, getPreferences: 1, getReminders: 1, getWeather: 1, getWeekAhead: 1, getWeekFrom: 1, getPink: 1, getCars: 1, getTrains: 1, getTrips: 1, getTrip: 1, getTripInfo: 1, getPets: 1, getPetSitter: 1 };
-var QUEUE_FNS = { seenCalChange: 1, saveReminder: 1, deleteReminder: 1, deleteNoteLine: 1, batchShopping: 1, clearShopping: 1, setEssential: 1, setHistoryHidden: 1, setShoppingChecked: 1, addShoppingItem: 1, deleteShoppingItem: 1, clearCheckedShopping: 1, updateShoppingItem: 1, toggleTodo: 1, addTodo: 1, logSession: 1, doneReminder: 1, undoReminder: 1, hideSchoolEvent: 1 };
+var QUEUE_FNS = { seenCalChange: 1, saveReminder: 1, deleteReminder: 1, deleteNoteLine: 1, batchShopping: 1, clearShopping: 1, setEssential: 1, setHistoryHidden: 1, setShoppingChecked: 1, addShoppingItem: 1, deleteShoppingItem: 1, clearCheckedShopping: 1, updateShoppingItem: 1, toggleTodo: 1, addTodo: 1, logSession: 1, doneReminder: 1, undoReminder: 1, hideSchoolEvent: 1, tickPackItem: 1, tickTripCheck: 1 };   // v27.17: packing ticks wait quietly with no signal (a trip is where the signal drops)
 var ID_FNS = { setShoppingChecked: 1, deleteShoppingItem: 1, updateShoppingItem: 1 };   // args[0] is a shopping item id
+/* v27.17: a read that was already on its way when a change was saved can come back AFTER the change's own answer, carrying the figures from
+   before it (Money's total went new, old, new after a card payment was marked). Every change is counted here, whether call() or the outbox
+   sends it; call() asks a read again when a change came back while the read was out, so an older answer never paints over a newer one.
+   (A change still out when the read lands is fine: its own answer paints last.) */
+var WR_GEN = 0;   // goes up each time the answer to a change comes back
+function isWriteFn(fn) { return !READ_FNS[fn] && !/^get/.test(fn) && fn !== 'deviceState'; }   // reads are named get…; anything else may change the Sheet
 function rawCall(fn, args, op) {   // v26.36: a reply that never comes counts as a network error after 90 s (a change is resent with the same op id, so never done twice)
-  var p = rawCall0(fn, args, op);
+  var w = isWriteFn(fn), ended = false, p;
+  function end() { if (!ended) { ended = true; if (w) WR_GEN++; } }
+  try { p = rawCall0(fn, args, op); } catch (e0) { p = Promise.reject(e0); }
   return new Promise(function (resolve, reject) {
-    var t = setTimeout(function () { reject(new TypeError('Network request timed out')); }, 90000);
-    p.then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    var t = setTimeout(function () { end(); reject(new TypeError('Network request timed out')); }, 90000);
+    p.then(function (v) { clearTimeout(t); end(); resolve(v); }, function (e) { clearTimeout(t); end(); reject(e); });
   });
 }
 function rawCall0(fn, args, op) {   // op: the outbox id of a change, so a resend after a lost reply is not done twice (v26.21)
@@ -3815,6 +3826,7 @@ if (DEMO) {
 /* ---------- read cache (both modes) + mutation queue (fetch mode only) ---------- */
 var NET_MSG = /network|connection|HTTP 0|timed? ?out|NetworkError/i;
 function isNetErr(e) {
+  if (e && e.offline === true) return true;   // v27.17: call()'s own plain "no signal" error
   if ((typeof TypeError !== 'undefined' && e instanceof TypeError) || navigator.onLine === false) return true;
   return IN_GAS && !!e && NET_MSG.test(String(e.message || e));   // google.script.run reports a dropped connection as a failure message
 }
@@ -3831,8 +3843,13 @@ function setQueue(q) {   // true when saved; a full phone loses caches first, th
   updateQueueChip(); return ok;
 }
 function updateQueueChip() { /* v26.38: changes waiting to send are never shown; they go when there is signal (35v step 2: the old chip is gone) */ }
-function showOffline(at) { /* v26.38: silent. The saved copy is shown without a banner and refreshed when the signal is back; the diamond stays gold (no offline state, 35v) */ }
-function hideOffline() { /* nothing to hide: there is no offline banner */ }
+/* v27.17: one quiet line under the header while the phone has no signal and a screen shows its saved copy ("Offline, showing what was
+   saved"). No pop-up and no colour alarm; changes keep waiting quietly and send once the signal is back, and the line goes at the first answer. */
+var OFFL = false;
+function showOffline(at) { if (OFFL) return; OFFL = true; offBar(); }
+function hideOffline() { if (!OFFL) return; OFFL = false; offBar(); }
+function offBar() { var b = $('offbar'); if (!b) return; b.textContent = OFFL ? 'Offline, showing what was saved' : ''; b.className = OFFL ? 'on' : ''; }
+function offMsg(what) { return 'No signal just now. ' + (what || 'This') + ' will load when you’re back online.'; }
 /* ---------- phase 21: a new version is ready (the phone loader sets __tylerUpdate and fires tyler-update) ---------- */
 var updChecked = Date.now();
 function updShow() { var p = $('updpill'); if (p) p.className = 'on'; }
@@ -3903,6 +3920,8 @@ function opLabel(fn, a) {
     case 'logBody': return 'Log your body numbers';
     case 'deleteBody': return 'Remove a body entry';
     case 'logTest': return 'Log a test';
+    case 'tickPackItem': return (a[1] ? 'Tick' : 'Untick') + ' an item on a packing list';
+    case 'tickTripCheck': return (a[1] ? 'Tick' : 'Untick') + ' a trip check';
     case 'pinkStart': return 'Pink: period start ' + (a[0] || '');
     case 'pinkEnd': return a[1] ? 'Pink: period end ' + a[1] : 'Pink: clear a period end';
     case 'pinkDeletePeriod': return 'Pink: remove a period';
@@ -4121,21 +4140,33 @@ function cachePut(fn, args, data) {
 // Diagnostics: last 20 calls (fn, server ms from the response's _ms, round trip ms)
 var DIAG = [];
 function diagAdd(fn, ms, rt, ok) { DIAG.push({ fn: fn, ms: ms, rt: rt, ok: ok, at: Date.now() }); if (DIAG.length > 20) DIAG.shift(); }
+// v27.17: the saved copy of a read, marked as saved (null when the phone has none), and the plain error when there is no signal
+function callCached(fn, args) { var c = cacheGet(fn, args); if (!c) return null; showOffline(c.at); c.data._cached = true; c.data._cachedAt = c.at; return c.data; }
+function callOffline(fn) {
+  showOffline();
+  var e = new Error(READ_FNS[fn] || /^get/.test(fn) ? offMsg() : 'No signal just now. Try again when you’re back online.');
+  e.offline = true; return e;
+}
 // call('getFitness', PROFILE) / call('logSession', entry): pw is appended as the LAST argument.
 async function call(fn) {
   var args = [].slice.call(arguments, 1), staleTries = 0, whoTries = 0;
   for (var attempt = 0; attempt < 2; attempt++) {
-    if (!PW) { await getCred(); if (!PW) throw new Error('Password needed'); }
+    if (!PW) {
+      try { await getCred(); }
+      catch (eC) { if (isNetErr(eC)) { var cc = READ_FNS[fn] ? callCached(fn, args) : null; if (cc) return cc; throw callOffline(fn); } throw eC; }   // v27.17: still signing in with no signal: show the saved copy
+      if (!PW) throw new Error('Password needed');
+    }
     if (getQueue().length && !obOffline) await outboxIdle(8000);
-    var res, t0 = Date.now(), gen0 = obSeq, op1 = QUEUE_FNS[fn] ? newOpId() : '';
+    var res, t0 = Date.now(), gen0 = obSeq, wg0 = WR_GEN, op1 = QUEUE_FNS[fn] ? newOpId() : '';
     try { res = await rawCall(fn, args.concat([PW]), op1); }
     catch (err) {
       diagAdd(fn, null, Date.now() - t0, false);
       if (isNetErr(err)) {
         if (READ_FNS[fn]) {
-          var c = cacheGet(fn, args);
-          if (c) { showOffline(c.at); c.data._cached = true; c.data._cachedAt = c.at; return c.data; }
+          var c = callCached(fn, args);
+          if (c) return c;
         } else if (QUEUE_FNS[fn]) return queueMutation(fn, args, op1);
+        throw callOffline(fn);   // v27.17: plain words instead of "Failed to fetch"
       }
       throw err;
     }
@@ -4150,6 +4181,7 @@ async function call(fn) {
     if (res && res.ok === false) { var er = new Error(res.msg || 'Something went wrong'); er.code = res.code; er.res = res; throw er; }
     hideOffline();
     if (READ_FNS[fn] && obSeq !== gen0 && staleTries < 2) { staleTries++; attempt--; continue; }   // a save was queued while this read was in flight: ask again so the answer includes it
+    if ((READ_FNS[fn] || fn === 'getBootstrap') && WR_GEN !== wg0 && staleTries < 2) { staleTries++; attempt--; continue; }   // v27.17: a change came back while this read was out: this answer may predate it, so ask again
     if (res && res.refresh === true && fn !== 'getBootstrap' && PROFILE && !BOOTING) setTimeout(function () { bootstrap(true); }, 0);
     if (READ_FNS[fn] && res && typeof res === 'object') cachePut(fn, args, res);
     if (!replaying && getQueue().length) setTimeout(drain, 0);
@@ -4714,7 +4746,7 @@ async function liveTick(force) {
   try {
     var res = await rawCall('getStamps', [PW]);
     if (!res || res.auth === false || res.ok === false || !res.s) throw new Error((res && res.msg) || 'no stamps');
-    LIVE.fails = 0; LIVE.on = true; LIVE.last = Date.now();
+    LIVE.fails = 0; LIVE.on = true; LIVE.last = Date.now(); hideOffline();
     if (await bkLearn(res)) { try { applyTabs(); } catch (eT) { /* the bar is drawn again next time */ } }   // 36f: this backend's functions
     var ns = res.s;
     if (!LIVE.s) { LIVE.s = ns; liveStampUI(); return; }   // the first answer only sets the baseline: no refetch storm at launch
@@ -5936,15 +5968,16 @@ function trEnsure() {
   trCacheLoad();
   if (TR.data && Date.now() - TR.at < 90000) { trFetch(); return; }
   if (TR.busy) return;
+  if (TR.fail && Date.now() - TR.at < 30000) return;   // v27.17: just failed: wait for Try again, the signal coming back or a later visit
   TR.busy = true;
   call('getTrains', PROFILE).then(function (r) {
-    TR.busy = false; TR.at = Date.now();
+    TR.busy = false; TR.at = Date.now(); TR.fail = '';
     var ch = changed('trains:' + PROFILE, r) || !TR.data;
     TR.data = r;
     if (ch && cur === 'home' && H) bgRender('home', renderHome);
     if (ch && cur === 'trains') renderTrainsTab();
     trFetch();
-  }, function () { TR.busy = false; TR.at = Date.now(); });
+  }, function (e) { TR.busy = false; TR.at = Date.now(); TR.fail = (e && e.message) || 'Could not load the trains'; if (!TR.data && cur === 'trains') renderTrainsTab(); });   // v27.17: nothing saved and no answer: say so instead of a shimmer that never ends
 }
 
 /* ---------- the station list (public, loaded once when the sheet opens) ---------- */
@@ -9358,6 +9391,7 @@ function fuelCardHtml() {
     else h += st.res.stations.map(function (s, i) { return fuelRow(s, i === 0 ? 'Cheapest' : '', i === 0); }).join('');
     if (st.res.dearest) h += fuelRow(st.res.dearest, 'Dearest', false);   // v26.83: the dearest in the radius, so the gap shows
     if (st.res.nearest) h += fuelRow(st.res.nearest, 'Nearest', false);
+    if (st.off || nearOld(st)) h += '<div class="muted sm fuel-msg">' + esc(st.off ? 'Offline, showing the prices we had. ' + nearOld(st) : nearOld(st)) + '</div>';
     if (st.res.stations.length) h += '<div class="fuel-fill"><label class="fuel-fl">Fill-up of <input name="fuel_l" type="number" inputmode="numeric" min="1" max="200" value="' + fuelLitres() + '" aria-label="Litres"> litres</label><div class="fuel-sum" id="fuel-sum">' + fuelSumHtml() + '</div></div>';
   }
   h += '<div class="fuel-where">' + (st.where === 'home' ? '' : '<button class="btn sm" data-act="fuelhome">Home</button>') + '<button class="btn sm" data-act="fuelnear">Near me</button></div>';
@@ -9365,20 +9399,36 @@ function fuelCardHtml() {
     (st.townErr ? '<div class="red sm">' + esc(st.townErr) + '</div>' : '') + '</div>';
   return h + '<div class="fuel-credit">Prices from Fuel Finder (GOV.UK, Open Government Licence v3.0). Stations update within 30 minutes. <a href="https://www.fuel-finder.service.gov.uk/motorist/price-report" target="_blank" rel="noopener">Wrong price?</a></div></div>';
 }
+/* v27.17: Fuel and Chargers start looking as soon as Cars opens (not when their view is tapped), and the last answer for HOME is kept on the
+   phone, so the card paints at once and still shows with no signal. A position (Near me, a town) is never kept. */
+function nearKey(kind, st) { return kind === 'fuel' ? ['home', st.fuel] : ['home']; }
+function nearKept(kind, st) {   // put the phone's copy for home on the card when it has nothing yet
+  if (st.res || st.where !== 'home') return;
+  var c = cacheGet(kind === 'fuel' ? 'getFuel' : 'getChargers', nearKey(kind, st)); if (!c) return;
+  st.res = c.data; st.at = 0; st.kept = c.at;   // at 0: shown, but still asked again
+}
+function nearRedraw() { if (cur === 'cars' && trvSec() === 'fuel') carRender(); }   // only the Fuel view shows these cards: My cars is not redrawn under the user
+function nearOld(st) { return st.kept && !st.at && Date.now() - st.kept >= 3600000 ? 'Saved ' + carAgo(new Date(st.kept).toISOString()) + '.' : ''; }   // a kept copy over an hour old says how old
 function fuelLoad(force) {
   var st = FUEL_ST;
   if (!fuelOn()) return Promise.resolve();
   if (!st.fuel) { var first = carOrderedList()[0]; st.fuel = (CARS_ST && CARS_ST.fuelFirst) || fuelFromCar(first); }   // v26.83: Admin's "Show first", else the first car's fuel
+  nearKept('fuel', st);
   if (!force && st.res && Date.now() - st.at < 10 * 60000) return Promise.resolve();
-  var seq = ++st.seq; st.busy = true; st.err = '';
-  carRender();
-  return call('getFuel', { where: st.where, fuel: st.fuel }).then(function (r) {
-    if (seq !== st.seq) return; st.busy = false; st.res = r; st.at = Date.now(); carRender();
+  if (st.busy && !force) return Promise.resolve();   // already looking
+  var seq = ++st.seq, ask = { where: st.where, fuel: st.fuel }; st.busy = true; st.err = '';
+  nearRedraw();
+  return call('getFuel', ask).then(function (r) {
+    if (seq !== st.seq) return; st.busy = false; st.res = r; st.at = Date.now(); st.kept = 0; st.off = false;
+    if (ask.where === 'home' && r && r.ok !== false) cachePut('getFuel', ['home', ask.fuel], r);
+    nearRedraw();
   }, function (e) {
-    if (seq !== st.seq) return; st.busy = false; st.res = null; st.err = isNetErr(e) ? 'Prices need a connection' : (e.message || 'Could not get prices just now'); carRender();
+    if (seq !== st.seq) return; st.busy = false;
+    if (isNetErr(e) && st.res) { st.off = true; nearRedraw(); return; }   // no signal: the kept prices stay, with a quiet line
+    st.res = null; st.err = isNetErr(e) ? 'Prices need a connection' : (e.message || 'Could not get prices just now'); nearRedraw();
   });
 }
-function fuelSetWhere(where, label) { FUEL_ST.where = where; FUEL_ST.label = label || ''; FUEL_ST.town = false; FUEL_ST.townErr = ''; FUEL_ST.res = null; return fuelLoad(true); }
+function fuelSetWhere(where, label) { FUEL_ST.where = where; FUEL_ST.label = label || ''; FUEL_ST.town = false; FUEL_ST.townErr = ''; FUEL_ST.res = null; FUEL_ST.kept = 0; FUEL_ST.off = false; return fuelLoad(true); }
 function fuelAskPosition() {
   if (!navigator.geolocation || !navigator.geolocation.getCurrentPosition) { FUEL_ST.town = true; carRender(); return; }
   var done = false;
@@ -9469,7 +9519,7 @@ function chargerCardHtml() {
       if (x.s.access === 'customers') tags.push(['Customers only', 'warn']); if (x.s.status === 'down') tags.push(['Out of order', 'danger']);
       return chgRow(x, tags);
     }).join('');
-    if (st.res.stale) h += '<div class="muted sm fuel-msg">Showing the last list we had.</div>';
+    if (st.res.stale || st.off) h += '<div class="muted sm fuel-msg">' + (st.off ? 'Offline, showing' : 'Showing') + ' the last list we had.</div>';
     h += '<div class="chg-live"><a href="' + esc(CHG_ZAP) + '" target="_blank" rel="noopener">Live availability in Zapmap ↗</a></div>';
   }
   h += '<div class="fuel-where">' + (st.where === 'home' ? '' : '<button class="btn sm" data-act="chghome">Home</button>') + '<button class="btn sm" data-act="chgnear">Near me</button></div>';
@@ -9480,16 +9530,23 @@ function chargerCardHtml() {
 function chgLoad(force) {
   var st = CHG_ST;
   if (!chargersOn()) return Promise.resolve();
+  nearKept('chg', st);
   if (!force && st.res && Date.now() - st.at < 10 * 60000) return Promise.resolve();
-  var seq = ++st.seq; st.busy = true; st.err = '';
-  carRender();
+  if (st.busy && !force) return Promise.resolve();
+  var seq = ++st.seq, home = st.where === 'home'; st.busy = true; st.err = '';
+  nearRedraw();
   return call('getChargers', { where: st.where }).then(function (r) {
-    if (seq !== st.seq) return; st.busy = false; st.res = r; st.at = Date.now(); carRender();
+    if (seq !== st.seq) return; st.busy = false; st.res = r; st.at = Date.now(); st.kept = 0; st.off = false;
+    if (home && r && r.ok !== false) cachePut('getChargers', ['home'], r);
+    nearRedraw();
   }, function (e) {
-    if (seq !== st.seq) return; st.busy = false; st.res = null; st.err = isNetErr(e) ? 'Chargers need a connection' : (e.message || 'Could not get chargers just now'); carRender();
+    if (seq !== st.seq) return; st.busy = false;
+    if (isNetErr(e) && st.res) { st.off = true; nearRedraw(); return; }
+    st.res = null; st.err = isNetErr(e) ? 'Chargers need a connection' : (e.message || 'Could not get chargers just now'); nearRedraw();
   });
 }
-function chgSetWhere(where, label) { CHG_ST.where = where; CHG_ST.label = label || ''; CHG_ST.town = false; CHG_ST.townErr = ''; CHG_ST.res = null; return chgLoad(true); }
+function chgSetWhere(where, label) { CHG_ST.where = where; CHG_ST.label = label || ''; CHG_ST.town = false; CHG_ST.townErr = ''; CHG_ST.res = null; CHG_ST.kept = 0; CHG_ST.off = false; return chgLoad(true); }
+function nearWarm() { if (!carsOn() || !CARS_ST) return; fuelLoad(false); chgLoad(false); }   // v27.17: both look-ups start when Cars opens
 function chgAskPosition() {
   if (!navigator.geolocation || !navigator.geolocation.getCurrentPosition) { CHG_ST.town = true; carRender(); return; }
   var done = false;
@@ -9565,7 +9622,7 @@ function trvTrainsOn() { return !!(H && H.trains && PROFILE) && canLevel('trains
 function trvSecs() { var a = []; if (carsOn()) { a.push(['cars', 'My cars']); var f = fuelOn(), c = chargersOn(); if (f || c) a.push(['fuel', f && c ? 'Fuel & charging' : c ? 'Charging' : 'Fuel']); } return a; }   // v26.97: Charging / Fuel & charging when a car plugs in
 function trvSec() { var v = ls('travelSec') || 'cars'; return trvSecs().some(function (x) { return x[0] === v; }) ? v : 'cars'; }
 function trvTrainsHtml() {
-  if (!TR.data) { trCacheLoad(); if (!TR.data) return skel(2); }
+  if (!TR.data) { trCacheLoad(); if (!TR.data) { if (TR.fail && !TR.busy) return errBox(TR.fail); return skel(2); } }
   var today = trCardHtml().replace('id="trn-card"', 'id="trn-card-t"').replace(' data-act="go" data-t="trains">Trains<', '>Today<');   // the same card as Home, with its own id (Home's stays in its screen)
   return (today || '<div class="card"><span class="muted">No trains to show today.</span></div>') + '<div class="sech">My trains</div><div class="card trv-list">' + trListHtml() + '</div>';
 }
@@ -9579,14 +9636,14 @@ function loadCars(force) {
   if (!carsOn()) { if (cur === 'cars') renderCarsTab(); return Promise.resolve(); }
   if (!CARS_ST) { var c0 = cacheGet('getCars', []); if (c0) { CARS_ST = c0.data; RK.cars = jsonKey(CARS_ST.cars); carRender(); } }
   if (cur === 'cars' && !CARS_ST) renderCarsTab();
+  if (cur === 'cars') nearWarm();   // v27.17: from the saved car list, before getCars answers
   if (!force && CARS_ST && TF.cars && Date.now() - TF.cars < FRESH_MS) return Promise.resolve();
   return call('getCars').then(function (r) {
     TF.cars = Date.now();
     var was = !CARS_ST, ch = changed('cars', r.cars), fuelCh = !!(CARS_ST && CARS_ST.fuel) !== !!r.fuel || !!(CARS_ST && CARS_ST.chargers) !== !!r.chargers;   // fuelCh: the fuel switch in Admin changed
     CARS_ST = r;
     if (ch || was || fuelCh) bgRender('cars', carRender);
-    if (r.fuel && cur === 'cars') fuelLoad(false);
-    if (r.chargers && cur === 'cars' && trvSec() === 'fuel') chgLoad(false);
+    if (cur === 'cars') nearWarm();   // v27.17: fuel and chargers both, whichever view is open
   }, function (e) { if (!CARS_ST && cur === 'cars') $('cars-body').innerHTML = chapterHtml('Cars', '', '') + errBox(e.message); });
 }
 LOADERS.cars = loadCars;
@@ -10056,6 +10113,7 @@ function openDocsSheet(c) {
   });
 }
 bindActs($('scr-trains'), {   // 35x: the Trains tab (these were on the Travel tab's Trains view)
+  retry: function () { TR.fail = ''; TR.at = 0; renderTrainsTab(); },   // v27.17
   trnedit: function () { openTrainsSheet(); },
   trnlive: function () { trFetch(); },
   trnnew: function () { openTrainsSheet('new'); },
@@ -10064,7 +10122,7 @@ bindActs($('scr-trains'), {   // 35x: the Trains tab (these were on the Travel t
 bindActs($('scr-cars'), {
   trvsec: function (el) { ls('travelSec', el.getAttribute('data-v')); renderCarsTab(); window.scrollTo(0, 0); },
   retry: function () { CARS_ST = null; loadCars(true); },
-  fuelchip: function (el) { FUEL_ST.fuel = el.getAttribute('data-v'); FUEL_ST.res = null; fuelLoad(true); },
+  fuelchip: function (el) { FUEL_ST.fuel = el.getAttribute('data-v'); FUEL_ST.res = null; FUEL_ST.kept = 0; FUEL_ST.off = false; fuelLoad(true); },
   fuelretry: function () { fuelLoad(true); },
   fuelhome: function () { fuelSetWhere('home', ''); },
   fuelnear: function () { fuelAskPosition(); },
@@ -11051,7 +11109,7 @@ async function loadFitness(force) {
   if (!needFetch(have, force, 'fitness')) return;
   try {
     var r = await call('getFitness', PROFILE);
-    if ((!r.workouts || !r.workouts.length) && !seedTried) {
+    if ((!r.workouts || !r.workouts.length) && !seedTried && !r._cached) {   // v27.17: never set plans up from a saved copy with no signal
       seedTried = true;
       toast('Setting up training plans…');
       await call('seedFitness', false);
@@ -22024,8 +22082,9 @@ HOME_ACTS.gotrip = function (el) { tpOpenTrip(el.getAttribute('data-id')); };
   demoBar();
   updateChip();
   updateQueueChip();
-  window.addEventListener('online', function () { obOffline = false; drain(); });
-  window.addEventListener('offline', function () { if (getQueue().length) { obOffline = true; updateQueueChip(); } });
+  window.addEventListener('online', function () { obOffline = false; drain(); setTimeout(function () { if (PROFILE && PW && navigator.onLine !== false) refreshCurrent(); }, 800); });   // v27.17: signal back: send what waited, then read everything again (the offline line goes at the first answer)
+  window.addEventListener('offline', function () { if (getQueue().length) { obOffline = true; updateQueueChip(); } showOffline(); });
+  if (navigator.onLine === false) showOffline();
   if (PW) drain();
   if (!IN_GAS) {
     window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__installEv = e; var b = document.getElementById('pwa-install-btn'); if (b) b.style.display = ''; });
