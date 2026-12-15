@@ -1457,6 +1457,7 @@ button.dbadge{min-height:44px;padding:0 12px;font-size:12px}
 .lib .lt{font-weight:600;overflow-wrap:anywhere}
 .lib .lm{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 .lib .tag.rc{margin-left:6px;color:var(--p5)}
+.iv-row{align-items:center}.iv-lab{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 2px 0 4px}   /* v27.21: the Ideas filters in labelled rows */
 .lib .lb{display:flex;gap:8px;margin-top:2px}
 .lib .lb .btn{min-height:44px;font-size:13px}
 .chipb.dim{opacity:.45}
@@ -3238,7 +3239,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.19 · Calendars from a link';
+var VERSION = 'House Crest v27.21 · Ideas newest first, more filters';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -13999,8 +14000,47 @@ function filtOk(x, f, idea) {
   if (f === 'veg') return tg.some(function (t) { return /^veg/.test(t); });
   if (f === 'kids') return tg.some(function (t) { return /^kid/.test(t); });
   if (f === 'batch') return tg.some(function (t) { return /^batch/.test(t); });
+  if (f === 'traybake') return tg.indexOf(f) >= 0 || /tray ?bake|sheet ?pan/i.test(String(x.title || ''));   // v27.21: early ideas say it in the name only
+  if (f === 'stir-fry') return tg.indexOf(f) >= 0 || /stir[- ]?fr/i.test(String(x.title || ''));
   return tg.indexOf(f) >= 0;
 }
+/* v27.21: the Ideas filters in rows (the Ideas tab and "Pick a dinner > Ideas" share them), newest ideas first */
+var IDEA_ROWS = [
+  ['', QF],
+  ['Meat and fish', [['chicken', 'Chicken'], ['beef', 'Beef'], ['pork', 'Pork'], ['lamb', 'Lamb'], ['fish', 'Fish'], ['eggs', 'Eggs']]],
+  ['Cooking', [['one-pot', 'One pot'], ['traybake', 'Traybake'], ['stir-fry', 'Stir fry'], ['slow-cooker', 'Slow cooker'], ['air-fryer', 'Air fryer'], ['no-cook', 'No cook'], ['freezer', 'Freezer']]],
+  ['Dish', [['pasta', 'Pasta'], ['rice', 'Rice'], ['curry', 'Curry'], ['soup', 'Soup'], ['salad', 'Salad'], ['spicy', 'Spicy'], ['healthy', 'Healthy'], ['comfort', 'Comfort food'], ['budget', 'Budget'], ['lunchbox', 'Lunchbox']]]
+];
+function ideaRows(meal) {   // the rows that have at least one idea for this meal; any other tag goes in "More"
+  var pool = (SL || []).filter(function (x) { return ideaFor(x, meal); }), used = {}, out = [];
+  IDEA_ROWS.forEach(function (r) {
+    var c = r[1].filter(function (q) { used[q[0]] = 1; return pool.some(function (x) { return filtOk(x, q[0], true); }); });
+    if (c.length) out.push([r[0], c]);
+  });
+  var cnt = {}; pool.forEach(function (x) { tagList(x).forEach(function (t) { if (!used[t] && !QF_RE.test(t)) cnt[t] = (cnt[t] || 0) + 1; }); });
+  var more = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a] || (a < b ? -1 : 1); }).map(function (t) { return [t, tagLabel(t)]; });
+  if (more.length) out.push(['More', more]);
+  return out;
+}
+function ideaChipsHtml(meal, fset, act) {
+  return ideaRows(meal).map(function (r) {
+    return '<div class="chips iv-row">' + (r[0] ? '<span class="iv-lab">' + esc(r[0]) + '</span>' : '') + r[1].map(function (q) { return '<button class="chipb' + (fset[q[0]] ? ' on' : '') + '" data-act="' + act + '" data-v="' + esc(q[0]) + '">' + esc(q[1]) + '</button>'; }).join('') + '</div>';
+  }).join('');
+}
+function ideaIsNew(x) { var a = String(x.added || ''); return /^\d{4}-\d{2}-\d{2}$/.test(a) && spanDays(a, todayStr()) <= 15; }   // added in the last two weeks
+function ideaNewest(list, term) {   // newest added first (the week's new ideas on top); a search puts name matches first
+  var low = String(term || '').toLowerCase().trim();
+  return list.map(function (x, i) { return { x: x, i: i }; }).sort(function (a, b) {
+    if (low) { var ta = a.x.title.toLowerCase().indexOf(low) >= 0 ? 0 : 1, tb = b.x.title.toLowerCase().indexOf(low) >= 0 ? 0 : 1; if (ta !== tb) return ta - tb; }
+    var da = String(a.x.added || ''), db = String(b.x.added || '');
+    return da < db ? 1 : (da > db ? -1 : a.i - b.i);
+  }).map(function (o) { return o.x; });
+}
+function ideaRowHtml(x, act, i) {
+  return '<div class="lib"><div class="row top"><div class="grow row" data-act="' + act + '" data-i="' + i + '" style="cursor:pointer;min-height:48px;gap:12px;align-items:center">' + mthHtml(/^https:\/\//i.test(String(x.image || '')) ? x.image : '', x.title, 48) +
+    '<div class="grow" style="min-width:0"><div class="lt">' + esc(x.title) + (ideaIsNew(x) ? '<span class="tag rc">New</span>' : '') + '</div><div class="lm">' + esc(ideaMeta(x)) + '</div></div></div></div></div>';
+}
+function libOwn(x) { var s = String(x.source || ''); return s !== 'planner' && s !== 'shared'; }   // v27.21: Our meals = what the family added themselves (not the planner's finds, not ideas they used)
 function filtAll(x, fset, idea) { return Object.keys(fset).every(function (f) { return !fset[f] || filtOk(x, f, idea); }); }
 function ownTags(items) {   // the family's own tags, most used first, leaving out the four ready-made chips
   var c = {};
@@ -14388,23 +14428,15 @@ function ivList() {
   if (!SL) return null;
   return SL.filter(function (x) { return ideaFor(x, iv.meal) && ideaMatch(x, iv.term) && filtAll(x, iv.f, true); });
 }
-function ivTagChips() {
-  var c = {}; (SL || []).forEach(function (x) { if (ideaFor(x, iv.meal)) (x.tags || []).forEach(function (t) { c[t] = (c[t] || 0) + 1; }); });
-  var rest = Object.keys(c).filter(function (t) { return !QF_RE.test(t); }).sort(function (a, b) { return c[b] - c[a] || (a < b ? -1 : 1); }).slice(0, 10);
-  return QF.map(function (q) { return [q[0], q[1]]; }).concat(rest.map(function (t) { return [t, tagLabel(t)]; }));
-}
 function ivDraw() {
   var box = $('iv-list'), chips = $('iv-chips'), mc = $('iv-meals'); if (!box) return;
   var on = mealsOn();
   if (mc) mc.innerHTML = on.length > 1 ? on.map(function (k) { return '<button class="chipb' + (iv.meal === k ? ' on' : '') + '" data-act="imeal" data-v="' + k + '">' + MEAL_LABEL[k] + '</button>'; }).join('') : '';
-  if (chips) chips.innerHTML = ivTagChips().map(function (t) { return '<button class="chipb' + (iv.f[t[0]] ? ' on' : '') + '" data-act="ifilt" data-v="' + esc(t[0]) + '">' + esc(t[1]) + '</button>'; }).join('');
+  if (chips) chips.innerHTML = ideaChipsHtml(iv.meal, iv.f, 'ifilt');
   if (!SL && !SL_DONE) { box.innerHTML = skel(4); return; }
   if (!SL) { box.innerHTML = '<div class="empty">Ideas aren\'t available right now</div>'; return; }
-  var list = ivList();
-  box.innerHTML = list.length ? list.slice(0, iv.n).map(function (x) {
-    var i = SL.indexOf(x);
-    return '<div class="lib"><div class="row top"><div class="grow row" data-act="iidea" data-i="' + i + '" style="cursor:pointer;min-height:48px;gap:12px;align-items:center">' + mthHtml(/^https:\/\//i.test(String(x.image || '')) ? x.image : '', x.title, 48) + '<div class="grow" style="min-width:0"><div class="lt">' + esc(x.title) + '</div><div class="lm">' + esc(ideaMeta(x)) + '</div></div></div></div></div>';
-  }).join('') + (list.length > iv.n ? '<button class="btn ghost block" data-act="imore" style="margin-top:8px">Show more (' + (list.length - iv.n) + ')</button>' : '') : '<div class="empty">No ideas match. Try fewer filters.</div>';
+  var list = ideaNewest(ivList(), iv.term);
+  box.innerHTML = list.length ? list.slice(0, iv.n).map(function (x) { return ideaRowHtml(x, 'iidea', SL.indexOf(x)); }).join('') + (list.length > iv.n ? '<button class="btn ghost block" data-act="imore" style="margin-top:8px">Show more (' + (list.length - iv.n) + ')</button>' : '') : '<div class="empty">No ideas match. Try fewer filters.</div>';
 }
 function renderIdeasView() {
   var on = mealsOn();
@@ -14412,7 +14444,7 @@ function renderIdeasView() {
   var pane = $('food-dinners');
   if ($('iv-list') && pane.contains($('iv-list'))) { ivDraw(); return; }
   pane.innerHTML = ideasHead() + '<div class="row" style="margin:4px 0 8px"><input name="iq" type="text" placeholder="Search ideas" autocomplete="off" data-inp="isearch" value="' + esc(iv.term) + '" style="flex:1;min-width:0"></div>' +
-    '<div class="chips" id="iv-meals"></div><div class="chips" id="iv-chips"></div><div id="iv-list"></div><div class="ml-ref"><button type="button" class="hb-link" data-act="irefresh">Check for new ideas</button></div>';
+    '<div class="chips" id="iv-meals"></div><div id="iv-chips"></div><div id="iv-list"></div><div class="ml-ref"><button type="button" class="hb-link" data-act="irefresh">Check for new ideas</button></div>';
   ribbonsSync(pane);
   ivDraw();
   if (!SL) slLoad().then(function () { if (cur === 'food' && dView === 'ideas') ivDraw(); });
@@ -14633,7 +14665,8 @@ function openLibrarySheet(d, extraClose, opts) {
   var s = openSheet('Pick a ' + meal, '<div class="row" style="margin-bottom:8px"><input name="lq" type="text" placeholder="Search ' + meal + 's" autocomplete="off" data-inp="lsearch" style="flex:1;min-width:0"><button class="btn gold" data-act="ladd">+ Add my own</button></div>' +
     '<div class="chips" id="lib-sort"></div><div class="chips" id="lib-filt"></div><div class="sech" id="lib-ourh" style="margin-top:6px">Our meals</div><div id="lib-list">' + skel(4) + '</div><div id="lib-ideas"></div>');
   if (opts.only === 'ideas') ['lib-sort', 'lib-filt', 'lib-ourh', 'lib-list'].forEach(function (i_) { var e_ = s.body.querySelector('#' + i_); if (e_) e_.style.display = 'none'; });
-  if (opts.only === 'ideas') { var ad_ = s.body.querySelector('[data-act="ladd"]'); if (ad_) ad_.style.display = 'none'; }
+  if (opts.only === 'ideas' || opts.only === 'recent') { var ad_ = s.body.querySelector('[data-act="ladd"]'); if (ad_) ad_.style.display = 'none'; }
+  if (opts.only === 'recent') { ['lib-sort', 'lib-filt'].forEach(function (i_) { var e_ = s.body.querySelector('#' + i_); if (e_) e_.style.display = 'none'; }); sort = 'recent'; s.body.querySelector('#lib-ourh').textContent = 'Recently had'; }   // v27.21
   function drawSort() {
     s.body.querySelector('#lib-sort').innerHTML = [['liked', 'Liked'], ['recent', 'Recent'], ['az', 'A-Z']].map(function (x) {
       return '<button class="chipb' + (sort === x[0] ? ' on' : '') + '" data-act="lsort" data-v="' + x[0] + '">' + x[1] + '</button>';
@@ -14644,8 +14677,10 @@ function openLibrarySheet(d, extraClose, opts) {
     s.body.querySelector('#lib-filt').innerHTML = all.map(function (t) { return '<button class="chipb' + (fset[t[0]] ? ' on' : '') + '" data-act="lfilt" data-v="' + esc(t[0]) + '">' + esc(t[1]) + '</button>'; }).join('');
   }
   function mine() {
-    var low = term.toLowerCase();
-    return (items || []).filter(function (x) { return libSuits(x, meal) && (!low || (String(x.title) + ' ' + String(x.tags || '')).toLowerCase().indexOf(low) >= 0) && filtAll(x, fset, false); });
+    var low = term.toLowerCase(), t = todayStr();
+    if (opts.only === 'recent') return (items || []).filter(function (x) { return libSuits(x, meal) && x.last_date && x.last_date <= t && (!low || String(x.title).toLowerCase().indexOf(low) >= 0); })
+      .sort(function (a, b) { return a.last_date < b.last_date ? 1 : (a.last_date > b.last_date ? -1 : 0); }).slice(0, 40);   // v27.21: every meal had, newest first
+    return (items || []).filter(function (x) { return libSuits(x, meal) && libOwn(x) && (!low || (String(x.title) + ' ' + String(x.tags || '')).toLowerCase().indexOf(low) >= 0) && filtAll(x, fset, false); });
   }
   function ideasNow() { return SL ? SL.filter(function (x) { return ideaFor(x, meal) && ideaMatch(x, term) && filtAll(x, fset, true); }) : null; }
   function draw() {
@@ -14658,20 +14693,18 @@ function openLibrarySheet(d, extraClose, opts) {
         '<div class="lm">' + tic('thumbup', 13) + ' ' + num(x.up) + ' · ' + tic('thumbdown', 13) + ' ' + num(x.down) + ' · ' + esc(last) + (host ? ' · ' + esc(host) : '') + '</div></div></div>' +
         '<button class="xbtn" data-act="lmore" data-i="' + i + '" aria-label="More options for ' + esc(x.title) + '">⋯</button></div>' +
         (isDin ? '<div class="lb"><button class="btn sm" data-act="lhad" data-i="' + i + '">Had this recently</button></div>' : '') + '</div>';
-    }).join('') : '<div class="empty">Nothing found. Try + Add my own.</div>';
+    }).join('') : '<div class="empty">' + (opts.only === 'recent' ? 'Nothing had yet.' : term || Object.keys(fset).some(function (k) { return fset[k]; }) ? 'Nothing found. Try + Add my own.' : 'Meals you add yourself show here. Tap + Add my own.') + '</div>';
     drawFilt(); drawIdeas();
   }
   function drawIdeas() {
     var box = s.body.querySelector('#lib-ideas'); if (!box) return;
-    if (!sharedOn() || opts.only === 'ours') { box.innerHTML = ''; return; }
-    if (!SL && !SL_DONE) { box.innerHTML = '<div class="sech">Ideas</div>' + skel(2); return; }
-    if (!SL) { box.innerHTML = '<div class="sech">Ideas</div><div class="empty">Ideas aren\'t available right now</div>'; return; }
-    var list = ideasNow(), low = term.toLowerCase();
-    if (low) list.sort(function (a, b) { return (a.title.toLowerCase().indexOf(low) >= 0 ? 0 : 1) - (b.title.toLowerCase().indexOf(low) >= 0 ? 0 : 1); });
+    if (!sharedOn() || opts.only === 'ours' || opts.only === 'recent') { box.innerHTML = ''; return; }
+    var only = opts.only === 'ideas', head = only ? '' : '<div class="sech">Ideas</div>';   // v27.21: Pick a dinner > Ideas is the Ideas tab: the same filter rows, newest first
+    if (!SL && !SL_DONE) { box.innerHTML = head + skel(2); return; }
+    if (!SL) { box.innerHTML = head + '<div class="empty">Ideas aren\'t available right now</div>'; return; }
+    var list = ideaNewest(ideasNow(), term);
     ideasCur = list;
-    box.innerHTML = '<div class="sech">Ideas</div>' + (list.length ? list.slice(0, shown).map(function (x, i) {
-      return '<div class="lib"><div class="row top"><div class="grow row" data-act="lidea" data-i="' + i + '" style="cursor:pointer;min-height:48px;gap:12px;align-items:center">' + thumbHtml(/^https:\/\//i.test(String(x.image || '')) ? x.image : '', x.title, 48) + '<div class="grow" style="min-width:0"><div class="lt">' + esc(x.title) + '</div><div class="lm">' + esc(ideaMeta(x)) + '</div></div></div></div></div>';
-    }).join('') + (list.length > shown ? '<button class="btn ghost block" data-act="lmoreideas" style="margin-top:8px">Show more (' + (list.length - shown) + ')</button>' : '') : '<div class="empty">No ideas match</div>');
+    box.innerHTML = head + (only ? ideaChipsHtml(meal, fset, 'lfilt') : '') + (list.length ? list.slice(0, shown).map(function (x, i) { return ideaRowHtml(x, 'lidea', i); }).join('') + (list.length > shown ? '<button class="btn ghost block" data-act="lmoreideas" style="margin-top:8px">Show more (' + (list.length - shown) + ')</button>' : '') : '<div class="empty">No ideas match</div>');
   }
   var ideasCur = [];
   async function load() {
@@ -14839,7 +14872,7 @@ function openDinnerEdit(d) {
   var photos = dPhotos(d).map(function (u) { return { url: u }; }), upN = 0, MAXPH = 5;
   var h = '<div class="muted sm" style="margin-bottom:10px">' + esc(fmtDayLong(d.date)) + '</div>' +
     '<div class="fld"><label class="f">Dinner</label><input name="title" type="text" value="' + esc(d.title || '') + '" placeholder="e.g. Takeaway kebab" autocomplete="off"' + (d.title ? '' : ' data-inp="dsug"') + '></div>' +
-    (d.title ? '' : '<div class="row wrap dpick" style="margin:-4px 0 10px"><button class="btn grow" data-act="dours">Our meals</button>' + (sharedOn() ? '<button class="btn grow" data-act="dideas">Ideas</button>' : '') + '</div><div id="dsug"></div>') +
+    (d.title ? '' : '<div class="row wrap dpick" style="margin:-4px 0 10px">' + (sharedOn() ? '<button class="btn grow" data-act="dideas">Ideas</button>' : '') + '<button class="btn grow" data-act="dours">Our meals</button><button class="btn grow" data-act="drecent">Recently had</button></div><div id="dsug"></div>') +
     '<div class="fld"><label class="f">Recipe link</label><div class="row"><input name="source_url" type="url" value="' + esc(d.source_url || '') + '" placeholder="https://…" autocomplete="off" autocapitalize="off" style="flex:1;min-width:0" data-enter="fetch"><button class="btn" data-act="fetch">Fetch details</button></div></div>' +
     '<div class="fld"><label class="f">Image URL (optional)</label><input name="image_url" type="url" value="' + esc(d.image_url || '') + '" placeholder="https://…"><div class="help">Leave blank for an automatic picture.</div></div>' +
     '<div class="fld"><label class="f">Ingredients (one per line)</label><textarea name="ingredients">' + esc(d.ingredients || '') + '</textarea></div>' +
@@ -14885,7 +14918,7 @@ function openDinnerEdit(d) {
     }
     sugList = out;
     box.innerHTML = out.map(function (o, i) {
-      return '<button class="item" style="width:100%;text-align:left" data-act="dsugpick" data-i="' + i + '"><span class="grow trunc">' + esc(o.x.title) + '</span><span class="muted xs">' + (o.k === 'o' ? 'Our meals' : 'Ideas') + '</span></button>';
+      return '<button class="item" style="width:100%;text-align:left" data-act="dsugpick" data-i="' + i + '"><span class="grow trunc">' + esc(o.x.title) + '</span><span class="muted xs">' + (o.k === 'o' ? (libOwn(o.x) ? 'Our meals' : 'Had before') : 'Ideas') + '</span></button>';
     }).join('');
   }
   if (!d.title) {
@@ -14897,6 +14930,7 @@ function openDinnerEdit(d) {
     dsug: function () { sugDraw(); },
     dours: function () { openLibrarySheet({ date: d.date }, function () { s.close(); }, { only: 'ours' }); },
     dideas: function () { openLibrarySheet({ date: d.date }, function () { s.close(); }, { only: 'ideas' }); },
+    drecent: function () { openLibrarySheet({ date: d.date }, function () { s.close(); }, { only: 'recent' }); },
     dsugpick: function (el) {
       var o = sugList[+el.getAttribute('data-i')]; if (!o) return;
       s.close();
