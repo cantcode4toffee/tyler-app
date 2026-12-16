@@ -3260,7 +3260,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.27 · Moving made simpler, your crest as the icon';
+var VERSION = 'House Crest v27.28 · Update your Home Screen icon';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -3579,10 +3579,22 @@ function hhCrestHtml(rec, tier, w, h) { return crestSvg({ shield: hhShield(rec),
    crest by crestIconPng, so Add to Home Screen offers the family's shield and letters under the family's name ("House Tyler", set in hhTitle).
    Drawn on the phone once per crest; nothing is sent anywhere. Not checked on a real phone yet: see SETUP 104. */
 var CREST_ICON = { key: '', busy: false };
+function crestIconKey() { return HH ? [hhShield(HH), hhCrestColour(HH), hhCrestText(HH), appName()].join('|') : ''; }   // what the icon shows: shield, colour, letters and its name
+/* v27.28 (16 Dec): a phone keeps the icon picture it was added with. So an icon notes the crest it was first opened with (hcIconCrest, in
+   that icon's own storage; never carried by a move), and once the household's crest or name has changed since, Settings > You offers
+   "Update the icon on this phone": the release 5 move to this same address (a new icon, a pasted link, delete the old one). Only on an icon. */
+function iconNoteCrest() { if (DEMO || SEEAS || !HH || !isStandalone()) return; try { if (!ls('hcIconCrest')) ls('hcIconCrest', crestIconKey()); } catch (e) { } }
+function iconStale() { if (DEMO || SEEAS || !HH || !isStandalone() || !hasFn('makeMoveCode')) return false; var had = ls('hcIconCrest'); return !!had && had !== crestIconKey(); }
+function iconUpdHtml() {
+  if (!iconStale()) return '';
+  return '<div class="sech">This phone\u2019s icon</div><div class="card" id="icon-upd"><div class="sp-b"><b>Your family\u2019s crest has changed</b><div class="xs muted">The icon on this phone still shows the old one. Updating takes a minute: add a new icon, paste a link, delete the old icon.</div></div>' +
+    '<button class="btn gold block" data-act="iconupd">Update the icon on this phone</button></div>';
+}
 function crestIconWire() {
+  iconNoteCrest();
   if (DEMO || !HH || typeof crestIconPng !== 'function' || !document.head) return;
   var o = { shield: hhShield(HH), colour: hhCrestColour(HH), text: hhCrestText(HH) }, n = appName();
-  var key = [o.shield, o.colour, o.text, n].join('|');
+  var key = crestIconKey();
   if (CREST_ICON.key === key || CREST_ICON.busy) return;
   CREST_ICON.busy = true;
   Promise.all([crestIconPng(180, o), crestIconPng(192, o), crestIconPng(512, o), crestIconPng(512, { shield: o.shield, colour: o.colour, text: o.text, maskable: true })]).then(function (u) {
@@ -18604,7 +18616,7 @@ function installBlock() {
    A phone that joined by QR in Safari (36f release 1) gets the same step. "Not now" leaves the app as it is for this start. */
 var MV = { to: '', skip: false, link: '', icon: '', at: 0, busy: false, t: 0, step: false, sup: null };
 var MV_RENEW = 25 * 60000;   // a move code lasts 30 minutes; a fresh pair after 25
-var MV_KEEP_OUT = /^(tylerPw|queue|crestApi|crestFns|bootAt|tylerHH|tylerKit.*|page:.*|cache:.*|sky.*|tripPic_.*|hcIconStep)$/;
+var MV_KEEP_OUT = /^(tylerPw|queue|crestApi|crestFns|bootAt|tylerHH|tylerKit.*|page:.*|cache:.*|sky.*|tripPic_.*|hcIconStep|hcIconCrest)$/;   // v27.28: each icon notes its own crest
 function mvIOS() { if (window.__mvIOS !== undefined) return !!window.__mvIOS; var u = navigator.userAgent || ''; return /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && (navigator.maxTouchPoints || 0) > 1); }
 function mvSite() { return typeof window.__crestSite === 'string' && /^https?:\/\//.test(window.__crestSite) ? window.__crestSite : location.origin + location.pathname.replace(/[^\/]*$/, ''); }
 function mvHere(to) { return !!to && mvSite().indexOf(to) === 0; }
@@ -18674,21 +18686,25 @@ function mvCopy(link, okMsg) {
   } catch (e) { byHand(); }
 }
 // the old address: "House Crest has moved" (force: Settings > Superhost > Move this phone now, whatever the switch says)
-function mvShow(force) {
+function mvShow(force, mode) {   // mode 'icon' (v27.28): Settings > Update the icon on this phone, the same move to this same address
   if (DEMO || SEEAS || $('mvd') || (!force && (MV.skip || !MV.to || mvHere(MV.to)))) return;
   mvCss();
-  var icon = isStandalone(), ios = mvIOS();
+  var icon = isStandalone(), ios = mvIOS(), upd = mode === 'icon';
+  MV.mode = upd ? 'icon' : '';
   var d = document.createElement('div'); d.id = 'mvd'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'mv-h');
-  d.innerHTML = mvCrest() + '<h1 id="mv-h">House Crest has moved</h1>' +
+  d.innerHTML = mvCrest() + (upd ? '<h1 id="mv-h">Update the icon</h1><p class="mv-lead">Add House Crest to your Home Screen again, with your family\u2019s crest as it is now. You and your settings come with it.</p>' +
+      mvSteps(ios ? ['Tap <b>Open in Safari</b>. It also copies a link for your new icon.', 'Safari opens. Do the steps it shows to add the new icon.', 'Open the new icon and tap <b>Paste the link</b>. Then delete this old one.']
+        : ['Tap <b>Open in the browser</b>.', 'Add House Crest to your home screen from the browser.', 'Open House Crest from the new icon. Then delete this old one.'])
+    : '<h1 id="mv-h">House Crest has moved</h1>' +
     '<p class="mv-lead">Your app now lives at <b>housecrest.app</b>. You, your settings and anything not sent yet come with you.</p>' +
     mvSteps(ios ? ['Tap <b>Move this phone</b>. It also copies a link for your new icon.', 'Safari opens. Do the steps it shows to add House Crest to your Home Screen.', 'Open the new icon and tap <b>Paste the link</b>. Then delete this old one.']
-      : ['Tap <b>' + (icon ? 'Move this phone' : 'Move to housecrest.app') + '</b>.', icon ? 'Add House Crest to your home screen from the browser.' : 'Bookmark housecrest.app, or add it to your home screen.', icon ? 'Open House Crest from the new icon. Then delete this old one.' : 'Delete your bookmark for the old address.']) +
+      : ['Tap <b>' + (icon ? 'Move this phone' : 'Move to housecrest.app') + '</b>.', icon ? 'Add House Crest to your home screen from the browser.' : 'Bookmark housecrest.app, or add it to your home screen.', icon ? 'Open House Crest from the new icon. Then delete this old one.' : 'Delete your bookmark for the old address.'])) +
     '<a class="mv-go" id="mv-go" aria-disabled="true" href="#">Getting ready\u2026</a>' +
     (ios || icon ? '<button type="button" class="mv-cp" id="mv-cp" aria-disabled="true">Copy link for the new icon</button>' : '') +
     '<p class="mv-note" id="mv-msg" role="status"></p>' +
-    '<button type="button" class="mv-lnk" id="mv-not">Not now</button><p class="mv-note">Not now opens the app here as usual. This screen comes back next time.</p>';
+    '<button type="button" class="mv-lnk" id="mv-not">Not now</button><p class="mv-note">' + (upd ? 'Not now keeps this icon as it is. Settings has this button until you update.' : 'Not now opens the app here as usual. This screen comes back next time.') + '</p>';
   document.body.appendChild(d);
-  $('mv-not').addEventListener('click', function () { MV.skip = true; mvClose(); });
+  $('mv-not').addEventListener('click', function () { if (!upd) MV.skip = true; mvClose(); });
   $('mv-go').addEventListener('click', function (ev) {
     var a = $('mv-go');
     if (a.getAttribute('aria-disabled') === 'true') { ev.preventDefault(); return; }
@@ -18710,10 +18726,11 @@ function mvReady(force) {   // sends the outbox, then gets the codes and arms th
   }).then(function (r) {
     if (!$('mv-go')) return;
     if (!r.ok) { a.setAttribute('aria-disabled', 'false'); a.setAttribute('data-retry', '1'); a.textContent = 'Try again'; msg.textContent = r.msg; msg.className = 'mv-note mv-err'; return; }
+    if (MV.mode === 'icon') { var here = mvSite(); r.link = here + r.link.slice(r.link.indexOf('#')); r.icon = here + r.icon.slice(r.icon.indexOf('#')); }   // v27.28: the same address, not the move's
     MV.link = r.link; MV.icon = r.icon; MV.at = Date.now();
     a.href = r.link; a.setAttribute('aria-disabled', 'false'); if ($('mv-cp')) $('mv-cp').setAttribute('aria-disabled', 'false');
     if (isStandalone()) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); }   // an icon hands the link to Safari; a browser tab just goes
-    a.textContent = isStandalone() || mvIOS() ? 'Move this phone' : 'Move to housecrest.app';
+    a.textContent = MV.mode === 'icon' ? (mvIOS() ? 'Open in Safari' : 'Open in the browser') : isStandalone() || mvIOS() ? 'Move this phone' : 'Move to housecrest.app';
     clearTimeout(MV.t); MV.t = setTimeout(function () { if ($('mvd')) mvReady(force); }, MV_RENEW);
   });
 }
@@ -19266,6 +19283,7 @@ async function openAdmin() {
     },
     save: async function (btn) {
       if (saving) return;
+      var crestWas = crestIconKey();   // v27.28: to say once that phones can update their icon
       A.surname = String(val(s.body, 'adm_sur') || A.surname || '').trim();
       A.names = String(val(s.body, 'adm_names') || A.names || '').trim().replace(/\s+/g, ' ');
       if (!A.surname) { toast('Add the family surname', 'err'); return; }
@@ -19278,7 +19296,7 @@ async function openAdmin() {
           if (holTouched && A.holidays !== 'none' && CFG && String(CFG.bank_hols_on == null ? '' : CFG.bank_hols_on).trim() === '0') {   // v27.16: Admin is the one place for bank holidays now
             try { await call('saveSettings', { bank_hols_on: '' }); CFG.bank_hols_on = ''; var sc0 = cacheGet('getSettings', []); if (sc0 && sc0.data && sc0.data.config) { sc0.data.config.bank_hols_on = ''; cachePut('getSettings', [], sc0.data); } } catch (e0) { /* the household is saved; the next Save tries again */ }
           }
-          hhApply(res.household); s.close(); toast('Household saved', 'ok');
+          hhApply(res.household); s.close(); toast(crestWas && crestIconKey() !== crestWas ? 'Household saved. Each phone can update its Home Screen icon in Settings.' : 'Household saved', 'ok');
           calReset(); cal7Reset(); cal7Stale(); wxSt('minster').at = 0; wxSt('minster').d = null; TR.at = 0; if (CARS_ST) { FUEL_ST.res = null; loadCars(true); }   // the fuel switch may have changed (the Cars tab asks again)
           // the bank holidays and the weather may have changed
           if (dView === 'ideas' && !sharedOn()) dView = 'next7'; if (loaded.food) { MC = {}; loadDinners(false); }
@@ -19604,7 +19622,7 @@ function garminTag(l) {
 
 async function openSettings(want) {
   if (isKid()) {
-    var ks = openSheet('Settings', '<div class="card"><p class="sm muted sp-b">You are <b>' + esc(PROFILE) + '</b>.</p><button class="btn gold block" data-act="swprof">Switch profile</button></div>' + themeCardHtml() +
+    var ks = openSheet('Settings', '<div class="card"><p class="sm muted sp-b">You are <b>' + esc(PROFILE) + '</b>.</p><button class="btn gold block" data-act="swprof">Switch profile</button></div>' + iconUpdHtml() + themeCardHtml() +
       (H && H.trains ? '<div class="sech">Trains</div><div class="card"><button class="btn block" data-act="trnopen">My trains</button></div>' : '') +
       (pinkSetOn() ? '<div id="pk-kset">' + pinkSetHtml(true) + '</div>' : '') +
       '<div class="sech">PIN</div><div class="card" id="kpin-card"></div>' +
@@ -19615,7 +19633,7 @@ async function openSettings(want) {
         '<div class="row wrap"><button class="btn grow" data-act="pinset">' + (has ? 'Change PIN' : 'Set PIN') + '</button>' + (has ? '<button class="btn danger grow" data-act="pinclear">Remove PIN</button>' : '') + '</div>';
     }
     if (PINFLAGS && PROFILE in PINFLAGS) kpin(); else devCall('deviceState').then(function (st) { if (st && st.ok) { PINFLAGS = PINFLAGS || {}; (st.people || []).forEach(function (x) { PINFLAGS[x.name] = !!x.pin; }); } kpin(); }, function () { kpin(); });
-    bindActs(ks.body, { theme: themePick, trnopen: function () { openTrainsSheet(); }, swprof: function () { ks.close(); openProfileSheet(false); },
+    bindActs(ks.body, { theme: themePick, trnopen: function () { openTrainsSheet(); }, swprof: function () { ks.close(); openProfileSheet(false); }, iconupd: function () { ks.close(); mvShow(true, 'icon'); },
       pinset: function () { pinSetFlow(kpin); }, pinclear: function () { pinRemoveFlow(kpin); } });
     pinkSetBind(ks);
     widgetInit(ks.body);
@@ -19659,7 +19677,7 @@ async function openSettings(want) {
   function ssave(act, label) { return '<button class="btn gold block" data-act="' + act + '">' + esc(label) + '</button>'; }
   var P = {};
   P.general = '<div class="sech" style="margin-top:0">You</div><div class="card"><div class="row"><div class="grow"><b>' + esc(PROFILE) + '</b><div class="xs muted">Signed in on this phone</div></div><button class="btn" data-act="swprof">Switch profile</button></div></div>' +
-    themeCardHtml() +
+    iconUpdHtml() + themeCardHtml() +
     '<div class="sech">Your bar</div><div class="card st-card"><div id="yt-host"></div></div>' +
     '<div class="sech">' + (HH && HH.saved ? 'Your PIN' : 'Profiles and PINs') + '</div><div class="card"><div class="sp-b"><b>My PIN</b><div class="xs muted">' + (hasPin ? 'A PIN is set. Other phones ask for it when switching to ' + esc(PROFILE) + '.' : (isKid() ? 'No PIN. Set one so nobody else can choose ' + esc(PROFILE) + ' on another phone.' : 'No PIN yet. Set one so only you can choose ' + esc(PROFILE) + ' on another phone.')) + '</div></div>' +
     '<div class="row wrap"><button class="btn grow" data-act="pinset">' + (hasPin ? 'Change PIN' : 'Set PIN') + '</button>' + (hasPin && isKid() ? '<button class="btn danger grow" data-act="pinclear">Remove PIN</button>' : '') + '</div>' +
@@ -20008,6 +20026,7 @@ async function openSettings(want) {
       sendLater('updatePreference', [p.id, { active: true }], { idArg: 0, onFail: function () { p.active = false; prefsPersist(); if (!s.closed) renderPrefs(); } });
     },
     swprof: function () { s.close(); openProfileSheet(false); },
+    iconupd: function () { s.close(); mvShow(true, 'icon'); },   // v27.28
     pinset: function () { pinSetFlow(function () { s.close(); openSettings(); }); },
     pinclear: function () { pinRemoveFlow(function () { s.close(); openSettings(); }); },
     openadmin: function () { s.close(); openAdmin(); },
