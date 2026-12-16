@@ -24,6 +24,20 @@ Object.defineProperty(MEMS, 'length', { get: function () { return Object.keys(ME
   if (DEMO.blur) MEM.tylerFinBlur = '1';
   try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return MEMS; } }); } catch (e) { /* the helpers below still use MEMS */ }
 })();
+/* 36k (v27.26): a grown-up "seeing as" one of the kids (Admin > People). While sessionStorage holds hoSeeAs, this screen is the kid's, signed in
+   with the grown-up's own phone token, every call carries `as` (the server answers reads only, as the kid) and, as in the demo, ALL phone storage
+   lives in memory: nothing of the kid's view stays on the phone and no change is ever queued. Back to me throws it away and restarts. */
+var SEEAS = null;
+(function () {
+  if (DEMO) return;
+  var raw = null;
+  try { raw = sessionStorage.getItem('hoSeeAs'); } catch (e) { /* frame without sessionStorage */ }
+  try { var d = raw ? JSON.parse(raw) : null; if (d && typeof d.as === 'string' && d.as && typeof d.pw === 'string' && /^dt_[0-9a-f]{40}$/.test(d.pw)) SEEAS = d; } catch (e) { SEEAS = null; }
+  if (!SEEAS || (window.google && google.script && google.script.run && !window.__previewSeeAs)) { SEEAS = null; try { sessionStorage.removeItem('hoSeeAs'); } catch (e) { /* ignore */ } return; }   // the Apps Script page itself never sees as a kid
+  MEM = { tylerTheme: SEEAS.theme === 'dark' || SEEAS.theme === 'auto' ? SEEAS.theme : 'light', tylerPw: SEEAS.pw, tylerProfile: SEEAS.as };
+  if (typeof SEEAS.hh === 'string' && SEEAS.hh.length < 200000) MEM.tylerHH = SEEAS.hh;
+  try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return MEMS; } }); } catch (e) { /* the helpers below still use MEMS */ }
+})();
 /* 36f release 1 (v27.12): which house's backend this screen talks to. The loader names it (window.__crestApi); the first house's address is only
    the fallback (the Apps Script page itself, the preview, an older loader). Every phone key of any other house starts with hc<8 hex>: made from
    its address, the same way the loader makes it, so two houses on one phone never read or wipe each other's keys. The first house keeps its exact
@@ -48,7 +62,7 @@ var PFXS = {   // this house's keys, seen without their prefix
   clear: function () { PFXS.own().forEach(function (k) { rawLs().removeItem(CREST_PFX + k); }); }
 };
 Object.defineProperty(PFXS, 'length', { get: function () { return PFXS.own().length; } });
-function store() { return DEMO ? MEMS : CREST_PFX ? PFXS : rawLs(); }
+function store() { return DEMO || SEEAS ? MEMS : CREST_PFX ? PFXS : rawLs(); }
 (function () {
   var t = 'light';
   try { t = store().getItem('tylerTheme') || 'light'; } catch (e) {}
@@ -3240,7 +3254,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.25 · Simpler meal filters';
+var VERSION = 'House Crest v27.26 · Admin update';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -3728,6 +3742,11 @@ function rawCall0(fn, args, op) {   // op: the outbox id of a change, so a resen
       });
     });
   }
+  if (SEEAS) {   // 36k: reads only, each marked as the kid's; nothing else ever leaves the phone
+    if (!SEEAS_READ[fn] || (IN_GAS && !window.__previewSeeAs)) return Promise.resolve({ ok: false, code: 'no', msg: '' });
+    if (!IN_GAS) return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args, pw: PW, as: SEEAS.as }), redirect: 'follow' })
+      .then(function (r) { return r.json(); });
+  }
   if (IN_GAS) {
     return new Promise(function (resolve, reject) {
       var r = google.script.run
@@ -3826,6 +3845,42 @@ if (DEMO) {
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('#demobar [data-act]'); if (!el) return;
     if (el.getAttribute('data-act') === 'demoback') demoExit(); else if (el.getAttribute('data-act') === 'demochange') demoChange();
+  });
+}
+/* ---------- 36k (v27.26): seeing the app as a kid ---------- */
+var SEEAS_READ = { getBootstrap: 1, getHome: 1, getStamps: 1, getSettings: 1, getExtras: 1, getWeekEvents: 1, getWeekFrom: 1, getWeekAhead: 1,
+  getEvents: 1, searchEvents: 1, getReminders: 1, getDinners: 1, getMeals: 1, getDinnerLibrary: 1, getLibraryEntry: 1, getDinnerIngredients: 1,
+  getPreferences: 1, getShopping: 1, getLists: 1, getNotes: 1, getDeletedNotes: 1, getFitness: 1, getWorkoutLibrary: 1, getPlanWeek: 1, getHouse: 1,
+  getWeather: 1, getSpace: 1, getCars: 1, getCarDoc: 1, getTrains: 1, getTrainLive: 1, getFuel: 1, getChargers: 1, getTrips: 1, getTrip: 1,
+  getTripInfo: 1, getTripPhoto: 1, getPets: 1, getPetPhoto: 1, getPetDoc: 1, getPetSitter: 1, getQuests: 1, getPink: 1, getSelfEmployed: 1, getPractice: 1 };   // the same list as SEEAS_READ_ in Code.gs
+var seeAsToldAt = 0;
+function seeAsNote() { if (Date.now() - seeAsToldAt < 1500) return; seeAsToldAt = Date.now(); toast('Seeing as ' + SEEAS.as + ': nothing is saved'); }
+function seeAsErr() { var e = new Error(''); e.code = 'no'; e.quiet = true; return e; }
+function seeAsCan() { return !DEMO && !SEEAS && (!IN_GAS || !!window.__previewSeeAs) && isToken(PW) && hhOwnerMe(); }   // Admin's "See as" button: a grown-up who can open Admin, through the loader
+function seeAsKid(n) { return seeAsCan() && !!(HH && (HH.members || []).some(function (x) { return x.name === n && x.kind === 'kid' && x.profile !== false; })); }   // a saved kid who uses the app
+function seeAsStart(name) {
+  if (!seeAsCan()) return;
+  var d = JSON.stringify({ as: String(name), pw: PW, theme: ls('tylerTheme') || 'light', hh: ls('tylerHH') || '' });
+  try { sessionStorage.setItem('hoSeeAs', d); } catch (e) { toast('That could not start here', 'err'); return; }
+  location.reload();
+}
+function seeAsBack() {
+  try { sessionStorage.removeItem('hoSeeAs'); } catch (e) { /* ignore */ }
+  MEM = {};   // the kid's view, kept only in memory, is thrown away
+  location.reload();
+}
+function seeAsBar() {
+  var b = $('demobar'); if (!b || !SEEAS) return;
+  b.innerHTML = '<span class="dm-t">Seeing as ' + esc(SEEAS.as) + ' \u00b7 nothing you do here is saved</span><span class="dm-b"><button type="button" data-act="seeasback">Back to me</button></span>';
+  b.className = 'on';
+}
+function seeAsSheet() {
+  var s = openSheet('Seeing as ' + SEEAS.as, '<p class="sm muted sp-b">This is the app as ' + esc(SEEAS.as) + ' sees it. Nothing you do here is saved.</p><button class="btn gold block" type="button" data-act="seeasback">Back to me</button>');
+  bindActs(s.body, { seeasback: function () { s.close(); seeAsBack(); } });
+}
+if (SEEAS) {
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('#demobar [data-act="seeasback"]'); if (el) seeAsBack();
   });
 }
 /* ---------- read cache (both modes) + mutation queue (fetch mode only) ---------- */
@@ -3995,6 +4050,7 @@ function newOpId() { return 'op' + Date.now().toString(36) + (++obSeq) + Math.ra
 // sendLater(fn, args, {tmp, idArg, onDone(res), onFail(err), realId(res), op}): queue, show "Saving…", kick the drain
 function sendLater(fn, args, opts) {
   opts = opts || {};
+  if (SEEAS) { seeAsNote(); if (opts.onFail) { try { opts.onFail(seeAsErr()); } catch (x) { /* ignore */ } } return null; }   // 36k: never queued
   var q = getQueue(), e = { id: opts.op || newOpId(), fn: fn, args: args, at: Date.now() };
   if (opts.tmp) e.tmp = opts.tmp;
   if (opts.idArg != null) e.idArg = opts.idArg;
@@ -4155,6 +4211,7 @@ function callOffline(fn) {
 // call('getFitness', PROFILE) / call('logSession', entry): pw is appended as the LAST argument.
 async function call(fn) {
   var args = [].slice.call(arguments, 1), staleTries = 0, whoTries = 0;
+  if (SEEAS && !SEEAS_READ[fn]) { seeAsNote(); throw seeAsErr(); }   // 36k: seeing as a kid: a change is never sent (and the server would refuse it)
   for (var attempt = 0; attempt < 2; attempt++) {
     if (!PW) {
       try { await getCred(); }
@@ -4222,7 +4279,7 @@ function askWho() {
 }
 // 36s B-1: at start, ask whose phone this is: not chosen yet -> the sheet; someone else than this phone last showed -> that person
 async function whoCheck() {
-  if (!PROFILE || whoPending) return;
+  if (!PROFILE || whoPending || SEEAS) return;
   var st; try { st = await devCall('deviceState'); } catch (e) { return; }
   if (!st || st.ok !== true || whoPending) return;
   if (!st.bound) { askWho(); return; }   // the person chosen there goes through pinNeedCheck from the sheet
@@ -4231,7 +4288,7 @@ async function whoCheck() {
 }
 // a bulk answer (getHome, getBootstrap, getWidget) says whose phone this is: a stale tylerProfile follows it
 function meCheck(me) {
-  if (!me || me === PROFILE || DEMO) return false;
+  if (!me || me === PROFILE || DEMO || SEEAS) return false;
   setProfile(me); ls('tylerFitSeg', null); fSeg = ''; reloadAll();
   return true;
 }
@@ -5149,6 +5206,7 @@ function profBtn(p, kid) {   // 35v step 2: a 56px row with the person's disc, a
     (kid ? '<span class="hb-cap">Kid</span>' : '') + (PINFLAGS && PINFLAGS[p] ? '<span class="xs muted">' + tic('lock', 12) + '</span>' : '') + (p === PROFILE ? '<span class="pf-tick" aria-label="You">' + ico('check', 14) + '</span>' : '') + '</button>';
 }
 async function openProfileSheet(first, onBound) {
+  if (SEEAS) { seeAsSheet(); return; }   // 36k: the person disc only offers Back to me
   // 36s B-1: deviceState says who is in the household, which grown-ups have a PIN and whose phone this is (replaces getHome(''))
   // It is waited for only on a phone that has never seen the household; otherwise the sheet opens at once and the locks are filled in when it lands.
   var st = null;
@@ -18675,7 +18733,8 @@ async function openAdmin() {
         '<div class="row wrap" style="margin-top:6px"><div class="seg" style="margin:0">' + [['adult', 'Adult'], ['kid', 'Kid']].map(function (k) {
           return '<button class="' + (m.kind === k[0] ? 'on' : '') + '" data-act="pkind" data-i="' + i + '" data-v="' + k[0] + '"' + (me ? ' disabled' : '') + '>' + k[1] + '</button>';
         }).join('') + '</div><label class="sw" style="margin:0 0 0 12px"><input type="checkbox" data-chg="pprof" data-i="' + i + '"' + (m.profile !== false ? ' checked' : '') + (me ? ' disabled' : '') + '><span class="tg"></span><span>Uses the app</span></label></div>' +
-        (m.kind === 'adult' && m.profile !== false ? '<label class="sw" style="margin:8px 0 0"><input type="checkbox" data-chg="own" data-n="' + esc(m.name) + '"' + (inList(A.owners, m.name) ? ' checked' : '') + '><span class="tg"></span><span class="sm">Can open Admin</span></label>' : '') + '</div>';
+        (m.kind === 'adult' && m.profile !== false ? '<label class="sw" style="margin:8px 0 0"><input type="checkbox" data-chg="own" data-n="' + esc(m.name) + '"' + (inList(A.owners, m.name) ? ' checked' : '') + '><span class="tg"></span><span class="sm">Can open Admin</span></label>' : '') +
+        (m.kind === 'kid' && m.profile !== false && seeAsKid(m.name) ? '<div class="row" style="margin-top:10px;gap:10px"><button class="btn sm" type="button" data-act="seeas" data-n="' + esc(m.name) + '">\uD83D\uDC41 See as ' + esc(m.name) + '</button><span class="xs muted grow">See the app exactly as ' + esc(m.name) + ' does. Nothing can be changed.</span></div>' : '') + '</div>';   // 36k
     }).join('') +
       '<div class="row" style="margin-top:12px"><input name="adm_new" type="text" maxlength="20" placeholder="Add a person, e.g. Jo" autocomplete="off" autocapitalize="words" data-enter="padd" style="flex:1;min-width:0"><button class="btn gold" data-act="padd">Add</button></div>' +
       '<div class="xs muted" style="margin-top:8px">People who do not use the app still show on the calendar. Taking someone out keeps their events, notes and logs in your family\u2019s Google Sheet. At least one grown-up can open Admin.</div></div>';
@@ -18716,6 +18775,7 @@ async function openAdmin() {
     Object.keys(A.access).forEach(function (f) { if (A.access[f]) delete A.access[f][n]; });
   }
   bindActs(s.body, {
+    seeas: function (el) { s.close(); seeAsStart(el.getAttribute('data-n')); },   // 36k
     invite: function () { openInvite(); },   // 36f release 1
     sur: function (el) { A.surname = el.value; admPrev(); },
     nms: function (el) { A.names = el.value; admPrev(); },
@@ -22242,6 +22302,7 @@ HOME_ACTS.gotrip = function (el) { tpOpenTrip(el.getAttribute('data-id')); };
 (function boot() {
   kitStart();   // a Tyler phone's kit goes in before the first tab bar and screen are drawn
   demoBar();
+  seeAsBar();   // 36k
   updateChip();
   updateQueueChip();
   window.addEventListener('online', function () { obOffline = false; drain(); setTimeout(function () { if (PROFILE && PW && navigator.onLine !== false) refreshCurrent(); }, 800); });   // v27.17: signal back: send what waited, then read everything again (the offline line goes at the first answer)
