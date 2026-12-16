@@ -3260,7 +3260,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.23 · Phone alerts for every family';
+var VERSION = 'House Crest v27.24 · Moving to housecrest.app';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -4972,6 +4972,7 @@ async function liveTick(force) {
     var res = await rawCall('getStamps', [PW]);
     if (!res || res.auth === false || res.ok === false || !res.s) throw new Error((res && res.msg) || 'no stamps');
     LIVE.fails = 0; LIVE.on = true; LIVE.last = Date.now(); hideOffline();
+    try { mvStamps(res); } catch (eM) { /* release 5: the moved screen is drawn again at the next answer */ }
     if (await bkLearn(res)) { try { applyTabs(); } catch (eT) { /* the bar is drawn again next time */ } }   // 36f: this backend's functions
     var ns = res.s;
     if (!LIVE.s) { LIVE.s = ns; liveStampUI(); return; }   // the first answer only sets the baseline: no refetch storm at launch
@@ -18565,6 +18566,176 @@ function installBlock() {
   return '<div class="sech">Install on your phone</div><div class="card"><p class="sm muted sp-b">iPhone: Safari &gt; Share &gt; Add to Home Screen.<br>Android: Chrome menu &gt; Install app.</p>' +
     '<button class="btn gold block" id="pwa-install-btn" style="' + (window.__installEv ? '' : 'display:none') + '">Install</button></div>';
 }
+/* ---------- release 5 (v27.24): moving to housecrest.app ----------
+   A phone keeps its sign-in per web address. When the backend says its phones now live elsewhere (getStamps moveTo, the superhost's switch),
+   this screen on any other address shows "House Crest has moved": it first sends anything waiting (the outbox), then asks the backend for a
+   one-time move code for this phone (makeMoveCode, with the small things the phone remembers) and links to <new address>#api=…&mv=<code>.
+   The new address's loader uses the code (the same person, no "Who is this?", no PIN). On an iPhone that link opens Safari, and an icon added
+   to the Home Screen does not share what Safari keeps, so Safari then shows "One last step": a fresh code for this Safari is kept in the
+   address bar, so the icon saved from it signs itself in (the loader's Finish moving takes the copied link if an iPhone drops it).
+   A phone that joined by QR in Safari (36f release 1) gets the same step. "Not now" leaves the app as it is for this start. */
+var MV = { to: '', skip: false, link: '', at: 0, busy: false, t: 0, step: false, sup: null };
+var MV_KEEP_OUT = /^(tylerPw|queue|crestApi|crestFns|bootAt|tylerHH|tylerKit.*|page:.*|cache:.*|sky.*|tripPic_.*|hcIconStep)$/;
+function mvIOS() { if (window.__mvIOS !== undefined) return !!window.__mvIOS; var u = navigator.userAgent || ''; return /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && (navigator.maxTouchPoints || 0) > 1); }
+function mvSite() { return typeof window.__crestSite === 'string' && /^https?:\/\//.test(window.__crestSite) ? window.__crestSite : location.origin + location.pathname.replace(/[^\/]*$/, ''); }
+function mvHere(to) { return !!to && mvSite().indexOf(to) === 0; }
+function mvPrefs() {   // the small things this phone remembers about how this person uses the app (never a sign-in, the outbox, caches or the screen)
+  var out = {}, n = 0;
+  try { (store().own ? store().own() : Object.keys(localStorage)).forEach(function (k) {
+    if (!k || MV_KEEP_OUT.test(k) || crestForeign(k)) return;
+    var v = store().getItem(k); if (typeof v !== 'string' || v.length > 20000 || n + v.length > 80000) return;
+    out[k] = v; n += v.length + k.length;
+  }); } catch (e) { /* storage blocked: the move still works */ }
+  return out;
+}
+function mvFlush() {   // resolves true once nothing is waiting to be sent
+  try { if (typeof pkFlush === 'function') pkFlush(); } catch (e) { }
+  try { if (SHQ.ops.length && typeof shFlush === 'function') { clearTimeout(SHQ.t); shFlush(); } } catch (e) { }
+  var until = Date.now() + 20000;
+  return new Promise(function (res) {
+    (function wait() {
+      if (!getQueue().length && !SHQ.ops.length && !replaying) { res(true); return; }
+      if (navigator.onLine === false || Date.now() > until) { res(false); return; }
+      if (!replaying) drain();
+      setTimeout(wait, 300);
+    })();
+  });
+}
+function mvLink(r) { return r.to + '#api=' + encodeURIComponent(CREST_API) + '&mv=' + r.code; }
+function mvCode() {   // a fresh move code for this phone; {ok, link, to} or {ok:false, msg}
+  return devCall('makeMoveCode', mvPrefs()).then(function (r) {
+    if (r && r.ok && /^[0-9a-f]{20}$/.test(r.code || '') && /^https:\/\/[a-z0-9.-]+\/$/.test(r.to || '')) return { ok: true, link: mvLink(r), to: r.to };
+    return { ok: false, msg: 'House Crest could not get ready to move. Try again in a minute.' };
+  }, function (e) { return { ok: false, msg: isNetErr(e) ? 'No signal. Connect to the internet first, so nothing is left behind.' : 'House Crest could not get ready to move. Try again in a minute.' }; });
+}
+function mvCss() {
+  if ($('mv-css')) return;
+  var st = document.createElement('style'); st.id = 'mv-css';
+  st.textContent = '#mvd{position:fixed;inset:0;z-index:9000;background:var(--ground);color:var(--ink);font-family:var(--sans);overflow:auto;padding:calc(44px + var(--sat)) 22px calc(28px + var(--sab));box-sizing:border-box;display:flex;flex-direction:column;align-items:center}' +
+    '#mvd h1{font-family:var(--serif);font-size:28px;line-height:1.15;margin:18px 0 10px;text-align:center;font-weight:700}' +
+    '#mvd .mv-lead{font-size:16px;line-height:1.45;text-align:center;color:var(--ink-soft);margin:0 0 18px;max-width:330px}' +
+    '#mvd .mv-steps{width:100%;max-width:346px;background:var(--card);border:1px solid var(--card-bd);box-shadow:var(--card-sh);border-radius:16px;padding:6px 16px;box-sizing:border-box}' +
+    '#mvd .mv-st{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--hair);font-size:15px;line-height:1.4}#mvd .mv-st:first-child{border-top:0}' +
+    '#mvd .mv-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold-soft);color:var(--gold-text);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}' +
+    '#mvd .mv-go{display:flex;align-items:center;justify-content:center;width:100%;max-width:346px;min-height:52px;margin-top:20px;border:0;border-radius:14px;background:linear-gradient(var(--gilt-top),var(--gilt-bot));color:var(--on-gold);font:600 17px var(--sans);text-decoration:none;box-sizing:border-box}' +
+    '#mvd .mv-go[aria-disabled=true]{opacity:.55;pointer-events:none}' +
+    '#mvd .mv-lnk{margin-top:14px;color:var(--muted);font-size:15px;background:none;border:0;font-family:var(--sans);text-decoration:underline;min-height:44px}' +
+    '#mvd .mv-note:empty{display:none}#mvd .mv-note{margin-top:12px;font-size:13px;color:var(--muted);text-align:center;max-width:320px;line-height:1.4}#mvd .mv-err{color:var(--danger)}' +
+    '#mvd .mv-shr{display:inline-block;vertical-align:-3px;width:18px;height:18px}';
+  document.head.appendChild(st);
+}
+var MV_SHARE = '<svg class="mv-shr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+function mvSteps(list) { return '<div class="mv-steps">' + list.map(function (t, i) { return '<div class="mv-st"><span class="mv-n">' + (i + 1) + '</span><span>' + t + '</span></div>'; }).join('') + '</div>'; }
+function mvCrest() { return '<span class="lv-' + hhCrestColour(HH) + '">' + crestSvg({ shield: hhShield(HH), tier: 'hero', text: hhLetter(), w: 92, h: 110 }) + '</span>'; }
+function mvClose() { clearTimeout(MV.t); var d = $('mvd'); if (d) d.remove(); }
+// the old address: "House Crest has moved" (force: Settings > Superhost > Move this phone now, whatever the switch says)
+function mvShow(force) {
+  if (DEMO || SEEAS || $('mvd') || (!force && (MV.skip || !MV.to || mvHere(MV.to)))) return;
+  mvCss();
+  var icon = isStandalone(), ios = mvIOS();
+  var d = document.createElement('div'); d.id = 'mvd'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'mv-h');
+  d.innerHTML = mvCrest() + '<h1 id="mv-h">House Crest has moved</h1>' +
+    '<p class="mv-lead">Your app now lives at <b>housecrest.app</b>. You, your settings and anything not sent yet come with you.</p>' +
+    mvSteps(ios ? ['Tap <b>Move this phone</b>.', 'Safari opens. Tap Share ' + MV_SHARE + ', then <b>Add to Home Screen</b>.', 'Open House Crest from the new icon. Then delete this old one.']
+      : ['Tap <b>' + (icon ? 'Move this phone' : 'Move to housecrest.app') + '</b>.', icon ? 'Add House Crest to your home screen from the browser.' : 'Bookmark housecrest.app, or add it to your home screen.', icon ? 'Open House Crest from the new icon. Then delete this old one.' : 'Delete your bookmark for the old address.']) +
+    '<a class="mv-go" id="mv-go" aria-disabled="true" href="#">Getting ready\u2026</a><p class="mv-note" id="mv-msg" role="status"></p>' +
+    '<button type="button" class="mv-lnk" id="mv-not">Not now</button><p class="mv-note">Not now opens the app here as usual. This screen comes back next time.</p>';
+  document.body.appendChild(d);
+  $('mv-not').addEventListener('click', function () { MV.skip = true; mvClose(); });
+  $('mv-go').addEventListener('click', function (ev) {
+    var a = $('mv-go');
+    if (a.getAttribute('aria-disabled') === 'true') { ev.preventDefault(); return; }
+    if (a.getAttribute('data-retry')) { ev.preventDefault(); mvReady(force); return; }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(MV.link).catch(function () { }); } catch (e) { }   // the new icon's Finish moving can paste it
+    $('mv-msg').textContent = icon ? 'Finish in Safari, then open the new icon.' : '';
+  });
+  mvReady(force);
+}
+function mvReady(force) {   // sends the outbox, then gets a code and arms the button; a fresh code every 8 minutes while the screen is up
+  var a = $('mv-go'), msg = $('mv-msg'); if (!a) return;
+  a.setAttribute('aria-disabled', 'true'); a.removeAttribute('data-retry'); a.textContent = 'Getting ready\u2026'; msg.textContent = ''; msg.className = 'mv-note';
+  mvFlush().then(function (sent) {
+    if (!sent) return { ok: false, msg: 'No signal. Connect to the internet first, so nothing is left behind.' };
+    return mvCode();
+  }).then(function (r) {
+    if (!$('mv-go')) return;
+    if (!r.ok) { a.setAttribute('aria-disabled', 'false'); a.setAttribute('data-retry', '1'); a.textContent = 'Try again'; msg.textContent = r.msg; msg.className = 'mv-note mv-err'; return; }
+    MV.link = r.link; MV.at = Date.now();
+    a.href = r.link; a.setAttribute('aria-disabled', 'false');
+    if (isStandalone()) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); }   // an icon hands the link to Safari; a browser tab just goes
+    a.textContent = isStandalone() || mvIOS() ? 'Move this phone' : 'Move to housecrest.app';
+    clearTimeout(MV.t); MV.t = setTimeout(function () { if ($('mvd')) mvReady(force); }, 8 * 60000);
+  });
+}
+// the new address, in Safari on an iPhone, just after joining here (by a move code or a QR): put House Crest on the Home Screen
+function mvStep() {
+  if (DEMO || SEEAS || $('mvd') || !mvIOS() || isStandalone()) return;
+  var at = +(ls('hcIconStep') || 0);
+  if (!at || Date.now() - at > 86400000) { if (at) ls('hcIconStep', null); return; }
+  mvCss();
+  var d = document.createElement('div'); d.id = 'mvd'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'mv-h');
+  d.innerHTML = mvCrest() + '<h1 id="mv-h">One last step</h1><p class="mv-lead">Put House Crest on your Home Screen from here.</p>' +
+    mvSteps(['Tap <b>Add to Home Screen</b> below.', 'Then tap Share ' + MV_SHARE + ' at the bottom of Safari, scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>.', 'Open House Crest from the new icon. It opens signed in as you.']) +
+    '<button type="button" class="mv-go" id="mv-go" aria-disabled="true">Getting ready\u2026</button><p class="mv-note" id="mv-msg" role="status"></p>' +
+    '<button type="button" class="mv-lnk" id="mv-not">Use it in Safari instead</button><p class="mv-note">Don\u2019t see Add to Home Screen? Tap the compass first to open this page in Safari.</p>';
+  document.body.appendChild(d);
+  try { var mf = document.querySelector('link[rel="manifest"]'); if (mf) mf.remove(); } catch (e) { }   // so the icon keeps this page's address (with its code), not the manifest's
+  $('mv-not').addEventListener('click', function () { ls('hcIconStep', null); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } mvClose(); });
+  $('mv-go').addEventListener('click', function () {
+    if ($('mv-go').getAttribute('aria-disabled') === 'true') return;
+    if ($('mv-go').getAttribute('data-retry')) { mvStepCode(); return; }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(MV.link).catch(function () { }); } catch (e) { }
+    $('mv-msg').textContent = 'Now tap Share at the bottom of Safari, then Add to Home Screen.';
+  });
+  mvStepCode();
+}
+function mvStepCode() {
+  var a = $('mv-go'); if (!a) return;
+  mvCode().then(function (r) {
+    if (!$('mv-go')) return;
+    if (!r.ok) { a.setAttribute('aria-disabled', 'false'); a.setAttribute('data-retry', '1'); a.textContent = 'Try again'; $('mv-msg').textContent = r.msg; return; }
+    MV.link = r.link; MV.at = Date.now(); a.removeAttribute('data-retry');
+    try { history.replaceState(null, '', location.pathname + location.search + r.link.slice(r.link.indexOf('#'))); } catch (e) { }
+    a.setAttribute('aria-disabled', 'false'); a.textContent = 'Add to Home Screen';
+    clearTimeout(MV.t); MV.t = setTimeout(function () { if ($('mvd')) mvStepCode(); }, 8 * 60000);
+  });
+}
+document.addEventListener('visibilitychange', function () {   // back from a while away: the code in hand may have run out
+  if (document.hidden || !$('mvd') || Date.now() - MV.at < 8 * 60000) return;
+  if ($('mv-h') && /last step/.test($('mv-h').textContent)) mvStepCode(); else mvReady(true);
+});
+function mvStamps(res) {   // each getStamps answer: whether this backend's phones now live somewhere else
+  MV.to = res && typeof res.moveTo === 'string' && /^https:\/\/[a-z0-9.-]+\/$/.test(res.moveTo) ? res.moveTo : '';
+  if (!PROFILE || DEMO || SEEAS) return;   // 36k: never inside "see as a child"
+  if (MV.to && !mvHere(MV.to)) mvShow(false);
+  else if (!MV.step) { MV.step = true; mvStep(); }
+}
+function mvWelcome() {   // the loader has just signed this phone in with a move code
+  if (!window.__crestMoved) return;
+  window.__crestMoved = false;
+  if (!(mvIOS() && !isStandalone() && ls('hcIconStep'))) toast('You\u2019re on housecrest.app now. Everything came with you.');
+}
+window.addEventListener('load', function () { setTimeout(mvWelcome, 1500); });
+// Settings > Superhost: try it on this phone first, then the switch for every old icon
+function mvSuperHtml() {
+  if (DEMO || !hasFn('makeMoveCode')) return '';
+  var here = mvHere('https://housecrest.app/'), on = MV.sup && MV.sup.on;
+  if (!MV.sup) devCall('getMove').then(function (r) { if (r && r.ok) { MV.sup = r; var b = $('mv-super'); if (b) b.innerHTML = mvSuperHtml(); } }, function () { });
+  return '<hr class="sep"><div class="sm sp-b"><b>Moving to housecrest.app</b></div>' +
+    (here ? '<p class="sm muted sp-b">This phone is on housecrest.app.</p>' : '<p class="sm muted sp-b">Move this phone first and try it. Your sign-in, settings and anything not sent yet come with it.</p><button class="btn gold block" data-mv="go">Move this phone now</button>') +
+    '<label class="sw" style="margin-top:12px"><input type="checkbox" id="mv-on"' + (on ? ' checked' : '') + (MV.sup ? '' : ' disabled') + '><span class="tg"></span><span class="grow"><b>Ask every old icon to move</b>' +
+    '<span class="xs muted" style="display:block">' + (on ? 'On: phones on the old address show House Crest has moved.' : 'Off: the old address opens the app as usual.') + '</span></span></label>';
+}
+document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-mv="go"]'); if (b) mvShow(true); });
+document.addEventListener('change', function (e) {
+  if (!e.target || e.target.id !== 'mv-on') return;
+  var want = !!e.target.checked; e.target.disabled = true;
+  devCall('setMoveOn', want).then(function (r) {
+    if (r && r.ok) { MV.sup = r; toast(r.on ? 'Old icons will ask to move' : 'Old icons open as usual'); }
+    else toast((r && r.msg) || 'Could not change that', 'err');
+    var b = $('mv-super'); if (b) b.innerHTML = mvSuperHtml();
+  }, function () { toast('No signal. Try again when you are back online.', 'err'); var b = $('mv-super'); if (b) b.innerHTML = mvSuperHtml(); });
+});
 /* ---------- phase 35b: Admin (the household's owners, the password asked again) ---------- */
 var ADM_FEATS = [['calendar', 'Calendar'], ['food', 'Food'], ['shopping', 'Shopping'], ['fitness', 'Fitness'], ['notes', 'Notes'], ['house', 'Reminders'], ['selfemp', 'Work'], ['pink', 'Pink'], ['trips', 'Trips'], ['money', 'Money'], ['energy', 'Energy'], ['cars', 'Cars'], ['trains', 'Trains'], ['pets', 'Pets'], ['space', 'Space'], ['quests', 'Side Quests']];   // v26.84: cars and trains, so a person can have one without the other
 var ADM_NAME_RE = /^[A-Za-z][A-Za-z' -]{0,19}$/;
@@ -18583,6 +18754,7 @@ function superCardHtml() {   // phase 35d: only the superhost, never inside the 
     '<div class="sc-list">' + rows + '</div><p class="xs muted" style="margin:6px 0 12px">Each family can still switch tabs off for themselves in Admin.</p>' +
     '<div class="row wrap"><button class="btn gold grow" data-act="demolived">Lived-in family</button><button class="btn grow" data-act="demonew">Brand new family</button></div>' +
     '<div class="xs muted" style="margin-top:8px">Opens the app as the Smiths. Nothing is saved, and your own copy stays as it is.</div>' +
+    '<div id="mv-super">' + mvSuperHtml() + '</div>' +   // release 5
     (KX.superPanel ? '<hr class="sep">' + KX.superPanel.html() : '') + '</div>';
 }
 function hhOwnerMe() { return !!(HH && HH.owners && HH.owners.indexOf(PROFILE) >= 0); }

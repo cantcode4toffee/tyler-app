@@ -67,6 +67,11 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
 .fam #hc{display:block}
 #nh{display:none;max-width:320px;text-align:center;font-size:16px;line-height:1.45}
 #nh a{color:var(--text)}
+#fm{display:none;width:100%;max-width:320px;text-align:center}
+#fm p{font-size:16px;line-height:1.45;margin:0 0 6px}
+#fm .sm{font-size:14px;color:var(--muted);margin-top:14px}
+#fm a{color:var(--text)}
+#fmx{margin-top:12px}
 </style>
 </head>
 <body>
@@ -76,6 +81,7 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
 <div id="j" role="alert"><p id="jt"></p><button type="button" id="jy">OK</button><button type="button" id="jn" class="alt">Not now</button></div>
 <form id="f"><input id="p" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><button type="submit">Unlock</button><div id="e"></div></form>
 <div id="nh"><p>Open House Crest from the link or the QR code your family gave you.</p><p><a href="start/">What is House Crest?</a></p></div>
+<div id="fm"><p>Tap the button. If your phone asks, tap <b>Paste</b>.</p><button type="button" id="fmb">Finish moving</button><input id="fmx" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Or paste the link here" aria-label="The link from your old icon"><div id="fme" role="status" class="sm"></div><p class="sm">No link? Open your old House Crest icon and tap Move this phone again, or scan your family&#8217;s QR code.</p><p class="sm"><a href="start/">New to House Crest? See what it is</a></p></div>
 <div class="sweep" role="status"><span class="sr-only">Opening…</span></div>
 <div id="s"></div>
 <script>
@@ -84,16 +90,24 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* quota or blocked */ } }
   // 36f release 1: an invite link (#api=<web address>&inv=<code>) is read and taken out of the address bar before anything else happens
+  // release 5 (v27.24): a move link (#api=…&mv=<code>) is read the same way: a one-time code that signs this phone in as the person who moved
+  function parseJoin(h) {   // null when the text holds no join link; {bad:true} when it holds a broken one
+    h = String(h || '');
+    var at = h.indexOf('#'); if (at >= 0) h = h.slice(at + 1);
+    if (!/(^|&)(api|inv|mv)=/.test(h)) return null;
+    var q = {};
+    h.split('&').forEach(function (p) { var i = p.indexOf('='); if (i > 0) { try { q[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)).trim(); } catch (e) { } } });
+    var inv = String(q.inv || q.mv || '').toLowerCase();
+    return L.ok(q.api) && /^[0-9a-f]{20}$/.test(inv) ? { api: q.api, inv: inv, move: !q.inv } : { bad: true };   // only a Google Apps Script web address is ever used
+  }
   var JOIN = null;
   (function () {
     var h = String(location.hash || '');
-    if (!/(^#|&)(api|inv)=/.test(h)) return;
+    if (!/(^#|&)(api|inv|mv)=/.test(h)) return;
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { try { location.hash = ''; } catch (e2) { } }
-    var q = {};
-    h.replace(/^#/, '').split('&').forEach(function (p) { var i = p.indexOf('='); if (i > 0) { try { q[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)); } catch (e) { } } });
-    var inv = String(q.inv || '').toLowerCase();
-    JOIN = L.ok(q.api) && /^[0-9a-f]{20}$/.test(inv) ? { api: q.api, inv: inv } : { bad: true };   // only a Google Apps Script web address is ever used
+    JOIN = parseJoin(h) || { bad: true };
   })();
+  function standalone() { try { return navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches); } catch (e) { return false; } }
   var API = '', PFX = '';
   function crestName() { $('h').textContent = 'House Crest'; document.title = 'House Crest'; $('mk').style.display = 'none'; }   // another house: the plain name, not the first house's mark
   // housecrest.app has no default house: a phone opens only the house it joined (API stays '' until then)
@@ -267,13 +281,34 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
   }
   $('jy').addEventListener('click', function () { var f = jAct; jAct = null; $('j').style.display = 'none'; if (f) f(true); });
   $('jn').addEventListener('click', function () { var f = jAct; jAct = null; $('j').style.display = 'none'; if (f) f(false); });
+  // release 5: an icon on the Home Screen keeps nothing Safari kept. One that opens with no house (its address lost the code) finishes the move or the
+  // QR join from the link the old icon or Safari copied: one tap reads it (the phone asks "Paste"), or it is pasted into the box.
+  function finish() {
+    status(''); document.querySelector('.sweep').style.display = 'none';
+    $('h').textContent = 'Finish moving'; $('fm').style.display = 'block';
+  }
+  function finishWith(text) {
+    var j = parseJoin(text);
+    if (!j) { $('fme').textContent = 'That is not a House Crest link. Open your old icon and tap Move this phone again.'; return; }
+    if (j.bad) { $('fme').textContent = 'That link is not complete. Open your old icon and tap Move this phone again.'; return; }
+    $('fm').style.display = 'none'; $('h').textContent = 'House Crest'; document.querySelector('.sweep').style.display = '';
+    join(j);
+  }
+  $('fmb').addEventListener('click', function () {
+    $('fme').textContent = '';
+    try {
+      navigator.clipboard.readText().then(finishWith, function () { $('fme').textContent = 'Paste the link into the box instead.'; try { $('fmx').focus(); } catch (e) { } });
+    } catch (e) { $('fme').textContent = 'Paste the link into the box instead.'; }
+  });
+  $('fmx').addEventListener('input', function () { var v = $('fmx').value; if (/#.*(inv|mv)=/.test(v)) finishWith(v); });
   function noHouse() {   // housecrest.app with no house joined yet: a visitor, so show them what House Crest is (the line below stays as the fallback)
     status(''); $('nh').style.display = 'block'; document.querySelector('.sweep').style.display = 'none';
     try { location.replace('start/'); } catch (e) { /* the message and its link are already on screen */ }
   }
-  function go() { if (!API) { noHouse(); return; } var pw = kget('tylerPw'); if (pw) launch(pw); else show(); }
+  function go() { if (!API) { if (standalone()) finish(); else noHouse(); return; } var pw = kget('tylerPw'); if (pw) launch(pw); else show(); }
   function joinFailed(j, msg) {
     if (API && isTok(kget('tylerPw'))) { ask(msg, 'OK', '', go); return; }   // this phone already opens a house: back to it
+    if (j.move) { if (standalone()) { finish(); $('fme').textContent = msg; } else ask(msg, 'OK', '', go); return; }   // release 5: a move code is never a password question
     useApi(j.api); show(msg + ' Or type the family password.');   // a new phone: the password for the house it was invited to
   }
   function redeem(j) {
@@ -282,8 +317,18 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
     fetch(j.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'redeemInvite', args: [j.inv, deviceName()] }), redirect: 'follow' })
       .then(function (r) { return r.json(); })
       .then(function (r) {
-        if (r && r.ok && isTok(r.token)) { useApi(j.api); remember(); kput('tylerPw', r.token); start(r.token); return; }
-        joinFailed(j, r && /Too many/.test(String(r.msg || '')) ? 'Too many tries. Wait 10 minutes, then ask for a new code.' : 'That code has been used or has run out. Ask for a new one.');
+        if (r && r.ok && isTok(r.token)) {
+          useApi(j.api); remember(); kput('tylerPw', r.token);
+          if (r.move === true) {   // release 5: the same person as on the old address, with the small things that phone remembered
+            var pf = r.prefs && typeof r.prefs === 'object' ? r.prefs : {};
+            Object.keys(pf).forEach(function (k) { if (typeof pf[k] === 'string' && /^[A-Za-z][A-Za-z0-9_:.\- ]{0,79}$/.test(k) && !/^(tylerPw|queue|crestApi)$/.test(k)) kput(k, pf[k]); });
+            if (typeof r.me === 'string' && r.me) kput('tylerProfile', r.me);
+            window.__crestMoved = true;
+          }
+          if (!standalone()) kput('hcIconStep', String(Date.now()));   // joined in a browser: on an iPhone the screen then helps put it on the Home Screen
+          start(r.token); return;
+        }
+        joinFailed(j, r && /Too many/.test(String(r.msg || '')) ? 'Too many tries. Wait 10 minutes, then ask for a new code.' : j.move ? 'That link has been used or has run out. Open your old icon and tap Move this phone again.' : 'That code has been used or has run out. Ask for a new one.');
       }).catch(function () { joinFailed(j, 'No connection. Scan the code again when you are online.'); });
   }
   function join(j) {
