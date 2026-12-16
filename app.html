@@ -561,6 +561,12 @@ button.item:disabled{opacity:.4}
 .nt-links a,.nt-open{color:var(--gold);font-weight:600;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .nt-hint{display:flex;align-items:flex-start;gap:6px;margin-top:-6px;margin-bottom:14px;font-size:12px;color:var(--muted)}
 .nt-hint svg{flex:none;margin-top:1px}
+.pa-state{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.pa-state svg{flex:none;color:var(--muted)}
+.pa-state.on svg{color:var(--green,#2e9d5b)}
+.pa-sw{padding:10px 0}
+.pa-last{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--muted)}
+.pa-last.bad{color:var(--soft-red)}
 .prefrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--hair)}
 .prefrow:last-child{border-bottom:0}
 .prefrow .grow{overflow-wrap:anywhere;font-size:14px}
@@ -3254,7 +3260,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.26 · Admin update';
+var VERSION = 'House Crest v27.23 · Phone alerts for every family';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -3289,7 +3295,164 @@ function kitScreen(id) {   // a kit tab's screen: made by the kit before its own
   return s;
 }
 function sheetNil() { return { html: function () { return ''; }, mount: function () {}, acts: {}, check: function () { return ''; }, apply: function () {}, extra: function () { return null; }, vis: function () {} }; }
-function sheetX(kind) { return (KX.sheet && KX.sheet(kind)) || sheetNil(); }   // the kit's extra rows for the 'event' or 'reminder' sheet
+function sheetX(kind) { return (KX.sheet && KX.sheet(kind)) || (paOn() ? paSheet(kind) : sheetNil()); }   // the kit's extra rows for the 'event' or 'reminder' sheet (36n: every other family's own)
+
+/* ---------- 36n (v27.23, SETUP 103): phone alerts for every family. The Superhost's family keeps its own Notifications (the kit's); every other
+ * family's grown-ups get alerts straight to the House Crest app on their phone (web push, sent by their own backend through the shared relay).
+ * This phone's push address goes to the server once (addAlertPhone) and is never shown or sent back. ---------- */
+function paOn() { return !!HH && !hhSuper() && !isKid() && !KX.sec.notify && !KX.sheet; }
+var PA = null;   // {who, phones, here, prefs, last}: this person's answer from getPhoneAlerts, for the sheets; dropped when the person changes
+var paDev = window.__paDev || {   // the phone's own push switch (the preview swaps in a pretend one)
+  support: function () {
+    var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var fromIcon = navigator.standalone === true || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    if (ios && !fromIcon) return 'home';   // an iPhone delivers alerts (even with every app swiped away) only to the app opened from its Home Screen icon
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return 'none';
+    return Notification.permission === 'denied' ? 'blocked' : 'ok';
+  },
+  reg: function () { return navigator.serviceWorker.getRegistration().then(function (r) { if (!r) throw new Error('Open House Crest from its icon, then try again'); return r; }); },
+  current: function () { return paDev.reg().then(function (r) { return r.pushManager.getSubscription(); }).then(function (x) { return x ? x.toJSON() : null; }, function () { return null; }); },
+  ask: function () { return Notification.requestPermission(); },
+  subscribe: function (key) {
+    var b = atob(String(key).replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((String(key).length + 3) % 4)), raw = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) raw[i] = b.charCodeAt(i);
+    return paDev.reg().then(function (r) { return r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: raw }); }).then(function (x) { return x.toJSON(); });
+  },
+  unsubscribe: function () { return paDev.reg().then(function (r) { return r.pushManager.getSubscription(); }).then(function (x) { return x ? x.unsubscribe().then(function () { return x.toJSON(); }) : null; }); }
+};
+function paLoad() {   // this person's alerts, with whether this very phone is one of theirs
+  var who = PROFILE;
+  return paDev.current().then(function (sub) { return call('getPhoneAlerts', sub ? sub.endpoint : ''); }).then(function (r) {
+    if (who !== PROFILE) throw new Error('Changed person');
+    PA = { who: who, key: String(r.key || ''), phones: +r.phones || 0, here: !!r.here, prefs: r.prefs || {}, last: r.last || null, ready: r.ready !== false };
+    return PA;
+  });
+}
+function paOthers() { return hhMembers().filter(function (m) { return m.kind === 'adult' && m.profile !== false && m.name !== PROFILE; }).map(function (m) { return m.name; }); }
+function paSheet(kind) {   // "Also message someone" on events and reminders, "Alert my phone" on reminders: the same rows the Superhost's kit draws
+  var nf = { on: false, to: paOthers() }, rem = kind === 'reminder', root = null, on0 = '';
+  function draw() {
+    var w = root && root.querySelector('#nf-who'); if (!w) return;
+    w.classList.toggle('hide', !nf.on);
+    w.innerHTML = paOthers().map(function (p) {
+      var on = nf.to.indexOf(p) >= 0;
+      return '<button class="chipb' + (on ? ' on' : '') + '" data-act="nfwho" data-p="' + esc(p) + '" aria-pressed="' + on + '"><span class="' + dotCls(p) + '"></span>' + esc(p) + '</button>';
+    }).join('');
+  }
+  return {
+    html: function () {
+      return (paOthers().length ? '<div class="fld" id="nf-box"><label class="sw"><input type="checkbox" name="nfon" data-chg="nfon"><span class="tg"></span><span class="grow">Also message someone<span class="xs muted" style="display:block">Sends an alert to the people you tick when you save, if they have alerts on.</span></span></label>' +
+        '<div class="whochips hide" id="nf-who" style="margin-top:8px"></div></div>' : '') +
+        (rem ? '<div class="fld hide" id="al-box"><label class="sw"><input type="checkbox" name="alerton"><span class="tg"></span><span class="grow">Alert my phone<span class="xs muted" style="display:block">Sends this one to your phone when it starts or is due. Just for you.</span></span></label></div>' : '');
+    },
+    mount: function (r, base) {
+      root = r; on0 = base ? base.alert_on : ''; draw();
+      if (!rem) return;
+      var show = function (p) { var box = r.querySelector('#al-box'); if (!box || !r.isConnected || !(p && p.phones > 0)) return; box.classList.remove('hide'); box.querySelector('input').checked = remList(on0).indexOf(PROFILE) >= 0; };
+      if (PA && PA.who === PROFILE) show(PA); else paLoad().then(show, function () { /* no switch */ });
+    },
+    acts: {
+      nfon: function (el) { nf.on = !!el.checked; draw(); },
+      nfwho: function (el) { var p = el.getAttribute('data-p'), i = nf.to.indexOf(p); if (i >= 0) nf.to.splice(i, 1); else nf.to.push(p); draw(); }
+    },
+    check: function (vis) { return nf.on && (rem || vis !== 'private') && !nf.to.length ? 'Pick who to tell, or switch it off' : ''; },
+    apply: function (o) {
+      var box = root && root.querySelector('#al-box'); if (!rem || !box || box.classList.contains('hide')) return;
+      var list = remList(on0).filter(function (p) { return p !== PROFILE; });
+      if (box.querySelector('input').checked) list.push(PROFILE);
+      o.alert_on = list.join(',');
+    },
+    extra: function (vis) { if ((!rem && vis === 'private') || !nf.on || !nf.to.length) return null; return { notify: { to: nf.to.slice(), nonce: Math.random().toString(36).slice(2, 10) + Date.now().toString(36), from: PROFILE } }; },
+    vis: function (v) { var nb = root && root.querySelector('#nf-box'); if (nb) nb.classList.toggle('hide', v === 'private'); }   // a private event is never announced
+  };
+}
+function paSectionHtml() { return '<div id="pa-box">' + skel(3) + '</div>'; }
+function paSection(s) {   // Settings > Notifications for every family but the Superhost's
+  var st = null, seq = 0;   // st: {err} | PA plus {sup}
+  function box() { return s.body.querySelector('#pa-box'); }
+  function lastLine(l) {
+    if (!l || !l.at) return '<div class="pa-last">' + ico('bell', 16) + '<span>Nothing sent yet</span></div>';
+    var t = String(l.at), tm = /(\d{1,2}:\d{2})/.exec(t), day = /^(\d{4}-\d{2}-\d{2})/.exec(t), when = tm ? (day && day[1] !== todayStr() ? fmtDay(day[1]) + ' ' + tm[1] : tm[1]) : t;
+    return l.ok === false ? '<div class="pa-last bad">' + ico('bell', 16) + '<span>Last problem: ' + esc(l.msg || 'unknown') + ' (' + esc(when) + ')</span></div>'
+      : '<div class="pa-last">' + ico('check', 16) + '<span>Last sent ' + esc(when) + '</span></div>';
+  }
+  function phoneCard() {
+    var sup = st.sup, others = st.phones - (st.here ? 1 : 0);
+    var also = others > 0 ? '<div class="xs muted" style="margin-top:10px">Also on ' + (others === 1 ? '1 other phone' : others + ' other phones') + ' of yours.</div>' : '';
+    if (st.here) return '<div class="card"><div class="pa-state on">' + ico('check', 18) + '<b>On for this phone</b></div>' +
+      '<div class="xs muted sp-b">Alerts arrive as House Crest, even when the app is closed.</div>' +
+      '<div class="row wrap"><button class="btn gold grow" data-act="patest">Send a test</button><button class="btn grow" data-act="paoff">Turn off</button></div>' + also + '</div>';
+    if (sup === 'home') return '<div class="card"><div class="pa-state">' + ico('bell', 18) + '<b>Add House Crest to your Home Screen first</b></div>' +
+      '<div class="sm muted">On an iPhone, alerts work once the app is on your Home Screen. In Safari tap Share, then Add to Home Screen, and open House Crest from its icon. Then come back here.</div>' + also + '</div>';
+    if (sup === 'blocked') return '<div class="card"><div class="pa-state">' + ico('bell', 18) + '<b>Alerts are blocked on this phone</b></div>' +
+      '<div class="sm muted">Allow them in your phone’s Settings › Notifications › House Crest, then come back here.</div>' + also + '</div>';
+    if (sup === 'none') return '<div class="card"><div class="pa-state">' + ico('bell', 18) + '<b>This browser can’t show alerts</b></div>' +
+      '<div class="sm muted">Open House Crest from its icon on your Home Screen, or in Chrome or Safari, to turn alerts on.</div>' + also + '</div>';
+    return '<div class="card"><div class="pa-state">' + ico('bell', 18) + '<b>Off on this phone</b></div>' +
+      '<div class="xs muted sp-b">Your phone will ask to allow notifications. Tap Allow.</div>' +
+      '<button class="btn gold block" data-act="paon"' + (st.ready ? '' : ' disabled') + '>Turn on alerts on this phone</button>' + (st.ready ? '' : '<div class="xs muted" style="margin-top:8px">Alerts are not ready yet. Try again later.</div>') + also + '</div>';
+  }
+  function draw() {
+    var b = box(); if (!b) return;
+    if (!st) { b.innerHTML = skel(3); return; }
+    if (st.err) { b.innerHTML = errBox(st.err); return; }
+    var pr = st.prefs, any = st.phones > 0;
+    b.innerHTML = '<div class="card"><p class="sm muted" style="margin:0">Get your reminders as alerts on your phone. Only you get yours.</p></div>' +
+      '<div class="sech" style="margin-top:6px">This phone</div>' + phoneCard() +
+      '<div class="sech">Choose what you get</div><div class="card"' + (any ? '' : ' style="opacity:.55"') + '>' +
+      '<label class="sw pa-sw"><input type="checkbox" data-chg="pasw" data-k="sent"' + (pr.sent !== false ? ' checked' : '') + (any ? '' : ' disabled') + '><span class="tg"></span><span class="grow">Someone sent you a message<span class="xs muted" style="display:block">When someone ticks Also message someone on an event or reminder and picks you</span></span></label>' +
+      '<div class="xs muted" style="margin-top:8px">Reminders: each reminder has its own Alert my phone switch, off until you switch it on.</div>' +
+      '<hr class="sep"><div class="sp-b"><b>Quiet hours</b><div class="xs muted">Anything in this window waits and is sent when it ends.</div></div>' +
+      '<div class="grid2"><div class="fld" style="margin:0"><label class="f">From</label><input name="pa_from" type="time" value="' + esc(pr.quiet_from || '22:30') + '" data-chg="paq"' + (any ? '' : ' disabled') + '></div>' +
+      '<div class="fld" style="margin:0"><label class="f">To</label><input name="pa_to" type="time" value="' + esc(pr.quiet_to || '07:00') + '" data-chg="paq"' + (any ? '' : ' disabled') + '></div></div>' +
+      (any ? lastLine(st.last) : '') + '</div>';
+  }
+  function load() {
+    var my = ++seq; st = null; draw();
+    paLoad().then(function (p) { if (my !== seq || s.closed) return; st = Object.assign({ sup: paDev.support() }, p); draw(); },
+      function (e) { if (my !== seq || s.closed) return; st = { err: e.message }; draw(); });
+  }
+  function savePrefs(patch) {
+    if (!st || st.err) return;
+    var was = Object.assign({}, st.prefs); Object.assign(st.prefs, patch); draw();
+    call('savePhoneAlerts', patch).then(function (r) { if (st && !s.closed && r && r.prefs) { st.prefs = r.prefs; if (PA) PA.prefs = r.prefs; draw(); } },
+      function (e) { if (st) { st.prefs = was; draw(); } toast(e.message, 'err'); });
+  }
+  load();
+  return {
+    paon: function (btn) {
+      var asked = paDev.ask();   // first, while the tap still counts: the phone asks "Allow notifications?"
+      busy(btn, async function () {
+        try {
+          var perm = await asked;
+          if (perm !== 'granted') { toast(perm === 'denied' ? 'Alerts are blocked. Allow them in your phone’s settings.' : 'Alerts stay off', 'err'); load(); return; }
+          var sub = await paDev.subscribe(st.key);
+          await call('addAlertPhone', sub);
+          toast('Alerts are on for this phone', 'ok'); load();
+        } catch (e) { toast(e.message || 'Could not turn alerts on', 'err'); }
+      });
+    },
+    paoff: async function (btn) {
+      if (!(await askConfirm('Turn off alerts on this phone? Your other phones keep theirs.', 'Turn off', true))) return;
+      busy(btn, async function () {
+        try { var sub = await paDev.unsubscribe(); await call('dropAlertPhone', sub ? sub.endpoint : ''); toast('Alerts are off for this phone', 'ok'); load(); }
+        catch (e) { toast(e.message, 'err'); }
+      });
+    },
+    patest: function (btn) {
+      busy(btn, async function () {
+        try { var r = await call('testPhoneAlerts'); toast(r && r.sent ? 'Sent. It should arrive in a few seconds.' : 'Could not send it just now', r && r.sent ? 'ok' : 'err'); load(); }
+        catch (e) { toast(e.message, 'err'); }
+      });
+    },
+    pasw: function (el) { var p = {}; p[el.getAttribute('data-k')] = !!el.checked; savePrefs(p); },
+    paq: function () {
+      var a = String(val(s.body, 'pa_from') || ''), b = String(val(s.body, 'pa_to') || '');
+      if (!/^\d{2}:\d{2}$/.test(a) || !/^\d{2}:\d{2}$/.test(b)) { toast('Pick both times', 'err'); draw(); return; }
+      savePrefs({ quiet_from: a, quiet_to: b });
+    }
+  };
+}
 function registerExtras(x) {
   x = x || {};
   Object.keys(x.icons || {}).forEach(function (n) { ICONS[n] = x.icons[n]; });
@@ -13777,7 +13940,7 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
     [].forEach.call($s('rs-days').children, function (b) { var on = A.days.indexOf(+b.getAttribute('data-d')) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     $s('ad-x').classList.toggle('hide', !A.more);
     $s('ad-moreb').classList.toggle('open', A.more); $s('ad-moreb').setAttribute('aria-expanded', A.more);
-    var kit = !!KX.sheet, parts = isEv ? ['Notes', 'who can see it'].concat(!ed && A.rep !== 'none' ? ['repeat details'] : []).concat(kit ? ['message someone'] : []) : ['Due by a date', 'keep showing until done', 'notes'].concat(kit ? ['alert my phone'] : []);
+    var kit = !!KX.sheet || paOn(), parts = isEv ? ['Notes', 'who can see it'].concat(!ed && A.rep !== 'none' ? ['repeat details'] : []).concat(kit ? ['message someone'] : []) : ['Due by a date', 'keep showing until done', 'notes'].concat(kit ? ['alert my phone'] : []);
     $s('ad-mhint').textContent = parts.join(', ').replace(/^./, function (c) { return c.toUpperCase(); });
   }
   function drawFoot() {
@@ -19257,6 +19420,7 @@ async function openSettings(want) {
     if (at < 0) SECS.forEach(function (y, k) { if (y[0] === 'widget') at = k - 1; });   // v27.16: its neighbour is switched off: next to the other tabs
     SECS.splice(at + 1, 0, [x.id, x.label]);
   });
+  if (paOn()) { var paAt = -1; SECS.forEach(function (y, k) { if (y[0] === 'general') paAt = k; }); SECS.splice(paAt + 1, 0, ['notify', 'Notifications']); }   // 36n: every other family's grown-ups (the Superhost's kit has its own)
   var pkAt = SECS.length - 1; SECS.forEach(function (y, k) { if (y[0] === 'widget') pkAt = k; });   // v27.16: Pink sits with the other tabs, before Widget
   if (pinkSetOn()) SECS.splice(pkAt, 0, ['pink', 'Pink']);   // whoever can change a Pink, owns one or may start one (35c)
   if (hhOwnerMe()) SECS.unshift(['admin', 'Admin']);   // phase 35b: the household's owners get Admin first
@@ -19265,6 +19429,7 @@ async function openSettings(want) {
     se: 'Your businesses and jobs: names, types, rates and order.', widget: hhSuper() ? 'Today on your iPhone home screen.' : 'iPhone only: today on your home screen, with the free Scriptable app.',   // v27.16: Android phones see this too
     pink: 'Your cycle tracker, and who can see it.', advanced: hhSuper() ? 'Hide money amounts, diagnostics and app version.' : 'Hide money amounts, updates and the app version.', admin: 'Who is in the family, what each person can open, and where you live.' };
   KX.settings.forEach(function (x) { SEC_DESC[x.id] = x.desc; });
+  if (!SEC_DESC.notify) SEC_DESC.notify = 'Reminders as alerts on this phone, just for you.';   // 36n
   var sec = ls('tylerSetSec') || 'general';
   if (!want) want = SET_SEC_FOR[cur] || '';   // the section that goes with the tab you are on; an explicit want from a caller wins
   if (want) sec = want;
@@ -19326,6 +19491,7 @@ async function openSettings(want) {
     (!HH || HH.legacyCals ? '<div class="sech">Training plans</div><div class="card"><p class="sm muted sp-b">Rebuilds the built-in marathon and home dumbbell plans from their templates. Logged sessions are kept.</p><button class="btn danger block" data-act="reseed">Re-seed fitness plans</button></div>' : '');
   var sx = { cfg: cfg, ssave: ssave }, XK = {};   // sx: what a kit section may use from this sheet
   SECS.forEach(function (x) { var k = KX.sec[x[0]]; if (k) { XK[x[0]] = k; P[x[0]] = k.html(cfg, sx); } });
+  if (paOn()) P.notify = paSectionHtml();   // 36n
   P.se = workSettingsHtml();
   P.widget = widgetHtml();
   if (pinkSetOn()) P.pink = '<div id="pk-aset">' + pinkSetHtml(false) + '</div>';
@@ -19352,6 +19518,7 @@ async function openSettings(want) {
   sx.saveKeys = function (b, p) { return saveKeys(b, p); };   // defined further down this function
   var xActs = {};
   SECS.forEach(function (x) { if (XK[x[0]] && XK[x[0]].init) Object.assign(xActs, XK[x[0]].init(s, cfg, sx) || {}); });
+  if (paOn()) Object.assign(xActs, paSection(s));   // 36n
   bindActs(s.body, xActs);   // the kit sections' own buttons
   workSettingsInit(s);
   widgetInit(s.body, function () { if (devRedraw) devRedraw(); });

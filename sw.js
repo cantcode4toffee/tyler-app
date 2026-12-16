@@ -61,3 +61,22 @@ function fontFetch(req, final) {
     });
   });
 }
+
+// v27.23 (36n, SETUP 103): phone alerts. Each family's backend sends {t: title, b: line, u: the app's address, g: tag} through the shared relay,
+// locked for this phone. Shown as a House Crest alert; a tap opens (or brings forward) the app. Nothing is kept.
+self.addEventListener('push', function (e) {
+  var d = null;
+  try { d = e.data ? e.data.json() : null; } catch (x) { d = null; }
+  d = d && typeof d === 'object' ? d : {};
+  var title = String(d.t || 'House Crest').slice(0, 80), opts = { body: String(d.b || '').slice(0, 240), icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { u: String(d.u || '') } };
+  if (d.g) opts.tag = String(d.g).slice(0, 60);
+  e.waitUntil(self.registration.showNotification(title, opts));
+});
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var home = new URL('./', self.location.href).href;   // only ever this site's own app
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
+    for (var i = 0; i < cs.length; i++) { if (cs[i].url.indexOf(home) === 0 && 'focus' in cs[i]) return cs[i].focus(); }
+    return self.clients.openWindow ? self.clients.openWindow(home) : null;
+  }));
+});
