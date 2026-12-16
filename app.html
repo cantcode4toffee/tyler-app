@@ -1457,7 +1457,7 @@ button.dbadge{min-height:44px;padding:0 12px;font-size:12px}
 .lib .lt{font-weight:600;overflow-wrap:anywhere}
 .lib .lm{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 .lib .tag.rc{margin-left:6px;color:var(--p5)}
-.iv-row{align-items:center}.iv-lab{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 2px 0 4px}   /* v27.21: the Ideas filters in labelled rows */
+.iv-line{flex-wrap:wrap;overflow:visible}.iv-x span{font-size:12px;opacity:.75;margin-left:2px}.iv-fb{flex:none;gap:6px;padding:0 14px}.iv-fb .ico,.iv-fb svg{flex:none}.iv-sum{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin:0 2px 6px}.iv-any{font-weight:500;letter-spacing:0;text-transform:none;font-size:12px}.iv-ff{position:sticky;bottom:calc(-24px - var(--sab));background:var(--sheet);padding:12px 0 calc(24px + var(--sab));margin:14px 0 calc(-24px - var(--sab))}   /* v27.25: the Ideas filters: one line, a Filters sheet that wraps */
 .lib .lb{display:flex;gap:8px;margin-top:2px}
 .lib .lb .btn{min-height:44px;font-size:13px}
 .chipb.dim{opacity:.45}
@@ -3026,6 +3026,7 @@ var ICONS = {
   pin: '<path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/>',
   chev: '<path d="M9 6l6 6-6 6"/>',
   sort: '<path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/>',
+  sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',   // v27.25: the Ideas Filters button
   drop: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',   // 26.92: the rain line on the weather medal
   list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".8"/><circle cx="4.5" cy="12" r=".8"/><circle cx="4.5" cy="18" r=".8"/>',   // Notes: show as a list
   grid: '<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',   // Notes: show as tiles
@@ -3239,7 +3240,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.22 · Keys in one list';
+var VERSION = 'House Crest v27.25 · Simpler meal filters';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -14004,28 +14005,49 @@ function filtOk(x, f, idea) {
   if (f === 'stir-fry') return tg.indexOf(f) >= 0 || /stir[- ]?fr/i.test(String(x.title || ''));
   return tg.indexOf(f) >= 0;
 }
-/* v27.21: the Ideas filters in rows (the Ideas tab and "Pick a dinner > Ideas" share them), newest ideas first */
-var IDEA_ROWS = [
-  ['', QF],
-  ['Meat and fish', [['chicken', 'Chicken'], ['beef', 'Beef'], ['pork', 'Pork'], ['lamb', 'Lamb'], ['fish', 'Fish'], ['eggs', 'Eggs']]],
-  ['Cooking', [['one-pot', 'One pot'], ['traybake', 'Traybake'], ['stir-fry', 'Stir fry'], ['slow-cooker', 'Slow cooker'], ['air-fryer', 'Air fryer'], ['no-cook', 'No cook'], ['freezer', 'Freezer']]],
-  ['Dish', [['pasta', 'Pasta'], ['rice', 'Rice'], ['curry', 'Curry'], ['soup', 'Soup'], ['salad', 'Salad'], ['spicy', 'Spicy'], ['healthy', 'Healthy'], ['comfort', 'Comfort food'], ['budget', 'Budget'], ['lunchbox', 'Lunchbox']]]
+/* v27.25: the Ideas filters (the Ideas tab and "Pick a dinner > Ideas" share them). Three chips on one line; the rest in a Filters sheet whose groups wrap.
+   Filters combine: every chosen filter must match, except Meat and fish, where any chosen one will do (chicken or fish). */
+var IDEA_TOP = [['quick', 'Quick'], ['veg', 'Vegetarian'], ['kids', 'Kids like it']];   // the three most-used, always on the Ideas screen
+var IDEA_GROUPS = [
+  ['Good for', [['quick', 'Quick'], ['veg', 'Vegetarian'], ['vegan', 'Vegan'], ['gluten-free', 'Gluten free'], ['kids', 'Kids like it'], ['healthy', 'Healthy'], ['budget', 'Budget'], ['lunchbox', 'Lunchbox']]],
+  ['Meat and fish', [['chicken', 'Chicken'], ['beef', 'Beef'], ['pork', 'Pork'], ['lamb', 'Lamb'], ['fish', 'Fish'], ['eggs', 'Eggs']], 'any'],
+  ['How it\'s cooked', [['one-pot', 'One pot'], ['traybake', 'Traybake'], ['stir-fry', 'Stir fry'], ['slow-cooker', 'Slow cooker'], ['air-fryer', 'Air fryer'], ['no-cook', 'No cook'], ['batch', 'Batch cook'], ['freezer', 'Freezes well']]],
+  ['Type of dish', [['pasta', 'Pasta'], ['rice', 'Rice'], ['curry', 'Curry'], ['soup', 'Soup'], ['salad', 'Salad'], ['spicy', 'Spicy'], ['comfort', 'Comfort food']]]
 ];
-function ideaRows(meal) {   // the rows that have at least one idea for this meal; any other tag goes in "More"
-  var pool = (SL || []).filter(function (x) { return ideaFor(x, meal); }), used = {}, out = [];
-  IDEA_ROWS.forEach(function (r) {
-    var c = r[1].filter(function (q) { used[q[0]] = 1; return pool.some(function (x) { return filtOk(x, q[0], true); }); });
-    if (c.length) out.push([r[0], c]);
-  });
-  var cnt = {}; pool.forEach(function (x) { tagList(x).forEach(function (t) { if (!used[t] && !QF_RE.test(t)) cnt[t] = (cnt[t] || 0) + 1; }); });
-  var more = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a] || (a < b ? -1 : 1); }).map(function (t) { return [t, tagLabel(t)]; });
-  if (more.length) out.push(['More', more]);
-  return out;
+var IDEA_ANY = {}; IDEA_GROUPS.forEach(function (g) { if (g[2] === 'any') g[1].forEach(function (q) { IDEA_ANY[q[0]] = 1; }); });
+function ideaLabel(f) { var l = ''; IDEA_GROUPS.forEach(function (g) { g[1].forEach(function (q) { if (q[0] === f) l = q[1]; }); }); return l || tagLabel(f); }
+function ideaGroups(meal) {   // the groups and chips that have at least one idea for this meal (a chip that would show nothing is left out)
+  var pool = (SL || []).filter(function (x) { return ideaFor(x, meal); });
+  return IDEA_GROUPS.map(function (g) { return [g[0], g[1].filter(function (q) { return pool.some(function (x) { return filtOk(x, q[0], true); }); })]; }).filter(function (g) { return g[1].length; });
 }
-function ideaChipsHtml(meal, fset, act) {
-  return ideaRows(meal).map(function (r) {
-    return '<div class="chips iv-row">' + (r[0] ? '<span class="iv-lab">' + esc(r[0]) + '</span>' : '') + r[1].map(function (q) { return '<button class="chipb' + (fset[q[0]] ? ' on' : '') + '" data-act="' + act + '" data-v="' + esc(q[0]) + '">' + esc(q[1]) + '</button>'; }).join('') + '</div>';
-  }).join('');
+function ideaOn(fset) { return Object.keys(fset).filter(function (k) { return fset[k]; }); }
+function ideaChipsHtml(meal, fset, act, count, total) {   // the line under the search: the three chips, then any other chosen filter as a chip with a cross, then the count
+  var top = {}, h = IDEA_TOP.map(function (q) { top[q[0]] = 1; return '<button class="chipb' + (fset[q[0]] ? ' on' : '') + '" data-act="' + act + '" data-v="' + esc(q[0]) + '" aria-pressed="' + (fset[q[0]] ? 'true' : 'false') + '">' + esc(q[1]) + '</button>'; }).join('');
+  ideaOn(fset).forEach(function (k) { if (!top[k]) h += '<button class="chipb on iv-x" data-act="' + act + '" data-v="' + esc(k) + '" aria-label="Remove ' + esc(ideaLabel(k)) + '">' + esc(ideaLabel(k)) + '<span aria-hidden="true">✕</span></button>'; });
+  var sum = count == null || (count === total && !ideaOn(fset).length) ? '' : '<div class="iv-sum"><span>' + (count === total ? esc(total + ' ideas') : esc(count + ' of ' + total + ' ideas')) + '</span>' + (ideaOn(fset).length ? '<button type="button" class="hb-link" data-act="' + act + 'clr">Clear filters</button>' : '') + '</div>';
+  return '<div class="chips iv-line">' + h + '</div>' + sum;
+}
+function ideaFiltBtn(act, fset) {   // the Filters button beside the search, with how many are chosen
+  var n = ideaOn(fset).length;
+  return '<button type="button" class="chipb iv-fb' + (n ? ' on' : '') + '" data-act="' + act + '" aria-label="Filters' + (n ? ', ' + n + ' chosen' : '') + '">' + ico('sliders', 18) + '<span>Filters' + (n ? ' · ' + n : '') + '</span></button>';
+}
+function openIdeaFilters(meal, fset, countNow, onChange) {   // the Filters sheet: groups that wrap, a live count, Clear and Show
+  var s = openSheet('Filters', '<div id="if-b"></div>');
+  function draw() {
+    var n = countNow();
+    s.body.querySelector('#if-b').innerHTML = ideaGroups(meal).map(function (g) {
+      return '<div class="sech">' + esc(g[0]) + (IDEA_ANY[g[1][0][0]] ? '<span class="iv-any">any of these</span>' : '') + '</div><div class="chips wrapc">' + g[1].map(function (q) {
+        return '<button class="chipb' + (fset[q[0]] ? ' on' : '') + '" data-act="iff" data-v="' + esc(q[0]) + '" aria-pressed="' + (fset[q[0]] ? 'true' : 'false') + '">' + esc(q[1]) + '</button>';
+      }).join('') + '</div>';
+    }).join('') + '<div class="sheet-f iv-ff"><button class="btn" data-act="iffclr"' + (ideaOn(fset).length ? '' : ' disabled') + '>Clear all</button><button class="btn gold" data-act="iffgo">' + esc(n ? 'Show ' + n + (n === 1 ? ' idea' : ' ideas') : 'No ideas match') + '</button></div>';
+  }
+  draw();
+  bindActs(s.body, {
+    iff: function (el) { var f = el.getAttribute('data-v'); fset[f] = !fset[f]; if (!fset[f]) delete fset[f]; onChange(); draw(); },
+    iffclr: function () { Object.keys(fset).forEach(function (k) { delete fset[k]; }); onChange(); draw(); },
+    iffgo: function () { s.close(); }
+  });
+  return s;
 }
 function ideaIsNew(x) { var a = String(x.added || ''); return /^\d{4}-\d{2}-\d{2}$/.test(a) && spanDays(a, todayStr()) <= 15; }   // added in the last two weeks
 function ideaNewest(list, term) {   // newest added first (the week's new ideas on top); a search puts name matches first
@@ -14041,7 +14063,10 @@ function ideaRowHtml(x, act, i) {
     '<div class="grow" style="min-width:0"><div class="lt">' + esc(x.title) + (ideaIsNew(x) ? '<span class="tag rc">New</span>' : '') + '</div><div class="lm">' + esc(ideaMeta(x)) + '</div></div></div></div></div>';
 }
 function libOwn(x) { var s = String(x.source || ''); return s !== 'planner' && s !== 'shared'; }   // v27.21: Our meals = what the family added themselves (not the planner's finds, not ideas they used)
-function filtAll(x, fset, idea) { return Object.keys(fset).every(function (f) { return !fset[f] || filtOk(x, f, idea); }); }
+function filtAll(x, fset, idea) {   // every chosen filter must match; v27.25: of the Meat and fish ones, any one will do
+  var any = Object.keys(fset).filter(function (f) { return fset[f] && IDEA_ANY[f]; });
+  return Object.keys(fset).every(function (f) { return !fset[f] || IDEA_ANY[f] || filtOk(x, f, idea); }) && (!any.length || any.some(function (f) { return filtOk(x, f, idea); }));
+}
 function ownTags(items) {   // the family's own tags, most used first, leaving out the four ready-made chips
   var c = {};
   (items || []).forEach(function (x) { tagList(x).forEach(function (t) { if (!QF_RE.test(t)) c[t] = (c[t] || 0) + 1; }); });
@@ -14432,10 +14457,11 @@ function ivDraw() {
   var box = $('iv-list'), chips = $('iv-chips'), mc = $('iv-meals'); if (!box) return;
   var on = mealsOn();
   if (mc) mc.innerHTML = on.length > 1 ? on.map(function (k) { return '<button class="chipb' + (iv.meal === k ? ' on' : '') + '" data-act="imeal" data-v="' + k + '">' + MEAL_LABEL[k] + '</button>'; }).join('') : '';
-  if (chips) chips.innerHTML = ideaChipsHtml(iv.meal, iv.f, 'ifilt');
-  if (!SL && !SL_DONE) { box.innerHTML = skel(4); return; }
-  if (!SL) { box.innerHTML = '<div class="empty">Ideas aren\'t available right now</div>'; return; }
+  var fb = $('iv-fb'); if (fb) fb.innerHTML = ideaFiltBtn('ifilters', iv.f);
+  if (!SL && !SL_DONE) { if (chips) chips.innerHTML = ideaChipsHtml(iv.meal, iv.f, 'ifilt'); box.innerHTML = skel(4); return; }
+  if (!SL) { if (chips) chips.innerHTML = ''; box.innerHTML = '<div class="empty">Ideas aren\'t available right now</div>'; return; }
   var list = ideaNewest(ivList(), iv.term);
+  if (chips) chips.innerHTML = ideaChipsHtml(iv.meal, iv.f, 'ifilt', list.length, SL.filter(function (x) { return ideaFor(x, iv.meal); }).length);
   box.innerHTML = list.length ? list.slice(0, iv.n).map(function (x) { return ideaRowHtml(x, 'iidea', SL.indexOf(x)); }).join('') + (list.length > iv.n ? '<button class="btn ghost block" data-act="imore" style="margin-top:8px">Show more (' + (list.length - iv.n) + ')</button>' : '') : '<div class="empty">No ideas match. Try fewer filters.</div>';
 }
 function renderIdeasView() {
@@ -14443,7 +14469,7 @@ function renderIdeasView() {
   if (on.indexOf(iv.meal) < 0) iv.meal = on.indexOf('dinner') >= 0 ? 'dinner' : on[0];
   var pane = $('food-dinners');
   if ($('iv-list') && pane.contains($('iv-list'))) { ivDraw(); return; }
-  pane.innerHTML = ideasHead() + '<div class="row" style="margin:4px 0 8px"><input name="iq" type="text" placeholder="Search ideas" autocomplete="off" data-inp="isearch" value="' + esc(iv.term) + '" style="flex:1;min-width:0"></div>' +
+  pane.innerHTML = ideasHead() + '<div class="row" style="margin:4px 0 8px"><input name="iq" type="text" placeholder="Search ideas" autocomplete="off" data-inp="isearch" value="' + esc(iv.term) + '" style="flex:1;min-width:0"><span id="iv-fb"></span></div>' +
     '<div class="chips" id="iv-meals"></div><div id="iv-chips"></div><div id="iv-list"></div><div class="ml-ref"><button type="button" class="hb-link" data-act="irefresh">Check for new ideas</button></div>';
   ribbonsSync(pane);
   ivDraw();
@@ -14662,7 +14688,7 @@ function openLibrarySheet(d, extraClose, opts) {
   opts = opts || {};
   var meal = opts.meal || 'dinner', date = opts.date || (d && d.date) || '', isDin = meal === 'dinner';
   var sort = ls('tylerLibSort') || 'liked', term = '', items = null, seq = 0, tmr = 0, fset = {}, shown = 20;
-  var s = openSheet('Pick a ' + meal, '<div class="row" style="margin-bottom:8px"><input name="lq" type="text" placeholder="Search ' + meal + 's" autocomplete="off" data-inp="lsearch" style="flex:1;min-width:0"><button class="btn gold" data-act="ladd">+ Add my own</button></div>' +
+  var s = openSheet('Pick a ' + meal, '<div class="row" style="margin-bottom:8px"><input name="lq" type="text" placeholder="Search ' + meal + 's" autocomplete="off" data-inp="lsearch" style="flex:1;min-width:0"><button class="btn gold" data-act="ladd">+ Add my own</button><span id="lib-fb"></span></div>' +
     '<div class="chips" id="lib-sort"></div><div class="chips" id="lib-filt"></div><div class="sech" id="lib-ourh" style="margin-top:6px">Our meals</div><div id="lib-list">' + skel(4) + '</div><div id="lib-ideas"></div>');
   if (opts.only === 'ideas') ['lib-sort', 'lib-filt', 'lib-ourh', 'lib-list'].forEach(function (i_) { var e_ = s.body.querySelector('#' + i_); if (e_) e_.style.display = 'none'; });
   if (opts.only === 'ideas' || opts.only === 'recent') { var ad_ = s.body.querySelector('[data-act="ladd"]'); if (ad_) ad_.style.display = 'none'; }
@@ -14704,7 +14730,8 @@ function openLibrarySheet(d, extraClose, opts) {
     if (!SL) { box.innerHTML = head + '<div class="empty">Ideas aren\'t available right now</div>'; return; }
     var list = ideaNewest(ideasNow(), term);
     ideasCur = list;
-    box.innerHTML = head + (only ? ideaChipsHtml(meal, fset, 'lfilt') : '') + (list.length ? list.slice(0, shown).map(function (x, i) { return ideaRowHtml(x, 'lidea', i); }).join('') + (list.length > shown ? '<button class="btn ghost block" data-act="lmoreideas" style="margin-top:8px">Show more (' + (list.length - shown) + ')</button>' : '') : '<div class="empty">No ideas match</div>');
+    var fb_ = s.body.querySelector('#lib-fb'); if (fb_) fb_.innerHTML = only ? ideaFiltBtn('lfilters', fset) : '';   // v27.25: Filters beside the search
+    box.innerHTML = head + (only ? ideaChipsHtml(meal, fset, 'lfilt', list.length, SL.filter(function (x) { return ideaFor(x, meal); }).length) : '') + (list.length ? list.slice(0, shown).map(function (x, i) { return ideaRowHtml(x, 'lidea', i); }).join('') + (list.length > shown ? '<button class="btn ghost block" data-act="lmoreideas" style="margin-top:8px">Show more (' + (list.length - shown) + ')</button>' : '') : '<div class="empty">No ideas match</div>');
   }
   var ideasCur = [];
   async function load() {
@@ -14726,7 +14753,9 @@ function openLibrarySheet(d, extraClose, opts) {
     retry: function () { items = null; draw(); load(); },
     lsearch: function (el) { term = el.value.trim(); shown = 20; draw(); clearTimeout(tmr); tmr = setTimeout(load, 350); },
     lsort: function (el) { sort = el.getAttribute('data-v'); ls('tylerLibSort', sort); items = null; drawSort(); draw(); load(); },
-    lfilt: function (el) { var f = el.getAttribute('data-v'); fset[f] = !fset[f]; shown = 20; draw(); },
+    lfilt: function (el) { var f = el.getAttribute('data-v'); fset[f] = !fset[f]; if (!fset[f]) delete fset[f]; shown = 20; draw(); },
+    lfiltclr: function () { Object.keys(fset).forEach(function (k) { delete fset[k]; }); shown = 20; draw(); },   // v27.25
+    lfilters: function () { openIdeaFilters(meal, fset, function () { return (ideasNow() || []).length; }, function () { shown = 20; draw(); }); },
     lmoreideas: function () { shown += 30; drawIdeas(); },
     lpick: function (el) {
       var x = items[+el.getAttribute('data-i')]; if (!x) return;
@@ -15693,7 +15722,9 @@ bindActs($('scr-food'), {
   dmonth: function () { dEndMode(); dView = 'month'; dAnchor = todayStr(); dBusy = ''; loadDinners(false); },
   dideas: function () { dEndMode(); dView = 'ideas'; dBusy = ''; window.scrollTo(0, 0); renderDinners(); },
   imeal: function (el) { iv.meal = el.getAttribute('data-v'); iv.n = 30; ivDraw(); },
-  ifilt: function (el) { var f = el.getAttribute('data-v'); iv.f[f] = !iv.f[f]; iv.n = 30; ivDraw(); },
+  ifilt: function (el) { var f = el.getAttribute('data-v'); iv.f[f] = !iv.f[f]; if (!iv.f[f]) delete iv.f[f]; iv.n = 30; ivDraw(); },
+  ifiltclr: function () { Object.keys(iv.f).forEach(function (k) { delete iv.f[k]; }); iv.n = 30; ivDraw(); },   // v27.25
+  ifilters: function () { openIdeaFilters(iv.meal, iv.f, function () { return ivList() ? ivList().length : 0; }, function () { iv.n = 30; ivDraw(); }); },
   imore: function () { iv.n += 30; ivDraw(); },
   isearch: function (el) { iv.term = el.value.trim(); iv.n = 30; ivDraw(); },
   iidea: function (el) {
