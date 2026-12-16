@@ -3260,7 +3260,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.24 · Moving to housecrest.app';
+var VERSION = 'House Crest v27.27 · Moving made simpler, your crest as the icon';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -3574,12 +3574,39 @@ function hhCrestText(rec) {   // the 1 to 3 characters on the shield: the family
   return hhNameOf(rec) ? (CrestText.auto(hhDisplayName(rec)) || 'H') : 'H';
 }
 function hhCrestHtml(rec, tier, w, h) { return crestSvg({ shield: hhShield(rec), tier: tier, text: hhCrestText(rec), w: w, h: h }); }
+/* v27.27: the phone icon is the family's own crest (HOUSEHOLD_PLAN: "the phone icon is the family's shield with its letters"; phase 36 wires it).
+   Once signed in, the page's Home Screen icon (apple-touch-icon for an iPhone, the manifest's icons for Android) is drawn from this household's
+   crest by crestIconPng, so Add to Home Screen offers the family's shield and letters under the family's name ("House Tyler", set in hhTitle).
+   Drawn on the phone once per crest; nothing is sent anywhere. Not checked on a real phone yet: see SETUP 104. */
+var CREST_ICON = { key: '', busy: false };
+function crestIconWire() {
+  if (DEMO || !HH || typeof crestIconPng !== 'function' || !document.head) return;
+  var o = { shield: hhShield(HH), colour: hhCrestColour(HH), text: hhCrestText(HH) }, n = appName();
+  var key = [o.shield, o.colour, o.text, n].join('|');
+  if (CREST_ICON.key === key || CREST_ICON.busy) return;
+  CREST_ICON.busy = true;
+  Promise.all([crestIconPng(180, o), crestIconPng(192, o), crestIconPng(512, o), crestIconPng(512, { shield: o.shield, colour: o.colour, text: o.text, maskable: true })]).then(function (u) {
+    CREST_ICON.busy = false; CREST_ICON.key = key;
+    var links = document.querySelectorAll('link[rel="apple-touch-icon"]');
+    if (!links.length) { var l = document.createElement('link'); l.rel = 'apple-touch-icon'; document.head.appendChild(l); links = [l]; }
+    Array.prototype.forEach.call(links, function (x) { x.setAttribute('href', u[0]); x.setAttribute('sizes', '180x180'); });
+    var mf = document.querySelector('link[rel="manifest"]');
+    if (mf && !IN_GAS) {   // Android: the same crest in a manifest made here (absolute addresses, since a data: manifest has no folder of its own)
+      var base = location.origin + location.pathname.replace(/[^\/]*$/, '');
+      var m = { name: n, short_name: n.length > 12 ? n.replace(/^House (of )?/, '') : n, start_url: base, scope: base, display: 'standalone', orientation: 'portrait',
+        background_color: '#0b0f17', theme_color: '#0b0f17',
+        icons: [{ src: u[1], sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: u[2], sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: u[3], sizes: '512x512', type: 'image/png', purpose: 'maskable' }] };
+      mf.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(m)));
+    }
+  }, function () { CREST_ICON.busy = false; });
+}
 var tryNoLogo = 0;
 function hhTitle() {   // 35f: size by length, then step down until the name fits beside the person chip (never cut mid-word); 35n: crest and house words; v26.70: Playfair name
   try { if (typeof mealsLabels === 'function') mealsLabels(); } catch (e0) { /* tab label only */ }
   try {
     var t = document.querySelector('.top-in .title'), n = appName(); document.title = n;
     try { var am = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (am) am.setAttribute('content', n); } catch (eM) { /* old browser */ }   // 35m: Add to Home Screen offers "House Tyler"
+    try { crestIconWire(); } catch (eI) { /* the plain House Crest icon stays */ }   // v27.27: and the family's crest as its icon
     if (!t) return;
     if (HH) crestApply(hhCrestColour(HH));
     var cr = document.getElementById('crest'); if (cr) cr.innerHTML = hhCrestHtml(HH, 'small', 40, 48);
@@ -18571,10 +18598,12 @@ function installBlock() {
    this screen on any other address shows "House Crest has moved": it first sends anything waiting (the outbox), then asks the backend for a
    one-time move code for this phone (makeMoveCode, with the small things the phone remembers) and links to <new address>#api=…&mv=<code>.
    The new address's loader uses the code (the same person, no "Who is this?", no PIN). On an iPhone that link opens Safari, and an icon added
-   to the Home Screen does not share what Safari keeps, so Safari then shows "One last step": a fresh code for this Safari is kept in the
-   address bar, so the icon saved from it signs itself in (the loader's Finish moving takes the copied link if an iPhone drops it).
+   to the Home Screen does not share what Safari keeps, and an iPhone gives it a plain address, so its one way in is a copied link (the loader's
+   Finish moving: Paste the link). Fix (v27.27, 16 Dec): every tap makes two codes; the one copied for the icon is never the one Safari uses, the
+   old icon and Safari's "One last step" both have Copy link for the new icon, and codes last 30 minutes, four open per phone.
    A phone that joined by QR in Safari (36f release 1) gets the same step. "Not now" leaves the app as it is for this start. */
-var MV = { to: '', skip: false, link: '', at: 0, busy: false, t: 0, step: false, sup: null };
+var MV = { to: '', skip: false, link: '', icon: '', at: 0, busy: false, t: 0, step: false, sup: null };
+var MV_RENEW = 25 * 60000;   // a move code lasts 30 minutes; a fresh pair after 25
 var MV_KEEP_OUT = /^(tylerPw|queue|crestApi|crestFns|bootAt|tylerHH|tylerKit.*|page:.*|cache:.*|sky.*|tripPic_.*|hcIconStep)$/;
 function mvIOS() { if (window.__mvIOS !== undefined) return !!window.__mvIOS; var u = navigator.userAgent || ''; return /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && (navigator.maxTouchPoints || 0) > 1); }
 function mvSite() { return typeof window.__crestSite === 'string' && /^https?:\/\//.test(window.__crestSite) ? window.__crestSite : location.origin + location.pathname.replace(/[^\/]*$/, ''); }
@@ -18602,9 +18631,12 @@ function mvFlush() {   // resolves true once nothing is waiting to be sent
   });
 }
 function mvLink(r) { return r.to + '#api=' + encodeURIComponent(CREST_API) + '&mv=' + r.code; }
-function mvCode() {   // a fresh move code for this phone; {ok, link, to} or {ok:false, msg}
+function mvCode() {   // fresh move codes for this phone: link (opened in Safari or this browser) and icon (copied for the new icon's Paste the link); {ok, link, icon, to} or {ok:false, msg}
   return devCall('makeMoveCode', mvPrefs()).then(function (r) {
-    if (r && r.ok && /^[0-9a-f]{20}$/.test(r.code || '') && /^https:\/\/[a-z0-9.-]+\/$/.test(r.to || '')) return { ok: true, link: mvLink(r), to: r.to };
+    if (r && r.ok && /^[0-9a-f]{20}$/.test(r.code || '') && /^https:\/\/[a-z0-9.-]+\/$/.test(r.to || '')) {
+      var spare = /^[0-9a-f]{20}$/.test(r.spare || '') ? r.spare : r.code;
+      return { ok: true, link: mvLink(r), icon: mvLink({ to: r.to, code: spare }), to: r.to };
+    }
     return { ok: false, msg: 'House Crest could not get ready to move. Try again in a minute.' };
   }, function (e) { return { ok: false, msg: isNetErr(e) ? 'No signal. Connect to the internet first, so nothing is left behind.' : 'House Crest could not get ready to move. Try again in a minute.' }; });
 }
@@ -18621,13 +18653,26 @@ function mvCss() {
     '#mvd .mv-go[aria-disabled=true]{opacity:.55;pointer-events:none}' +
     '#mvd .mv-lnk{margin-top:14px;color:var(--muted);font-size:15px;background:none;border:0;font-family:var(--sans);text-decoration:underline;min-height:44px}' +
     '#mvd .mv-note:empty{display:none}#mvd .mv-note{margin-top:12px;font-size:13px;color:var(--muted);text-align:center;max-width:320px;line-height:1.4}#mvd .mv-err{color:var(--danger)}' +
-    '#mvd .mv-shr{display:inline-block;vertical-align:-3px;width:18px;height:18px}';
+    '#mvd .mv-shr{display:inline-block;vertical-align:-3px;width:18px;height:18px}' +
+    '#mvd .mv-cp{display:flex;align-items:center;justify-content:center;width:100%;max-width:346px;min-height:48px;margin-top:12px;border:1px solid var(--card-bd);border-radius:14px;background:var(--card);color:var(--ink);font:600 16px var(--sans);box-sizing:border-box}' +
+    '#mvd .mv-cp[aria-disabled=true]{opacity:.55;pointer-events:none}#mvd .mv-ok{color:var(--ink)}' +
+    '#mvd .mv-raw{display:block;width:100%;margin-top:8px;font-size:13px;padding:8px;border-radius:10px;border:1px solid var(--card-bd);background:var(--card);color:var(--ink);box-sizing:border-box}';
   document.head.appendChild(st);
 }
 var MV_SHARE = '<svg class="mv-shr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
 function mvSteps(list) { return '<div class="mv-steps">' + list.map(function (t, i) { return '<div class="mv-st"><span class="mv-n">' + (i + 1) + '</span><span>' + t + '</span></div>'; }).join('') + '</div>'; }
 function mvCrest() { return '<span class="lv-' + hhCrestColour(HH) + '">' + crestSvg({ shield: hhShield(HH), tier: 'hero', text: hhLetter(), w: 92, h: 110 }) + '</span>'; }
 function mvClose() { clearTimeout(MV.t); var d = $('mvd'); if (d) d.remove(); }
+// fix (16 Dec): the new icon's only way in is a copied link that nothing else uses (an iPhone gives the icon a plain address and none of Safari's storage).
+// Copied straight from the tap (iPhones refuse a copy made later); if the phone still refuses, the link is shown to copy by hand.
+function mvCopy(link, okMsg) {
+  var msg = $('mv-msg'); if (!msg || !link) return;
+  function byHand() { msg.className = 'mv-note'; msg.innerHTML = 'Copy did not work. Press and hold the link below, tap <b>Select All</b>, then <b>Copy</b>.<input id="mv-raw" class="mv-raw" readonly value="' + esc(link) + '">'; }
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) { byHand(); return; }
+    navigator.clipboard.writeText(link).then(function () { MV.copied = Date.now(); msg.className = 'mv-note mv-ok'; msg.textContent = okMsg; }, byHand);
+  } catch (e) { byHand(); }
+}
 // the old address: "House Crest has moved" (force: Settings > Superhost > Move this phone now, whatever the switch says)
 function mvShow(force) {
   if (DEMO || SEEAS || $('mvd') || (!force && (MV.skip || !MV.to || mvHere(MV.to)))) return;
@@ -18636,9 +18681,11 @@ function mvShow(force) {
   var d = document.createElement('div'); d.id = 'mvd'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'mv-h');
   d.innerHTML = mvCrest() + '<h1 id="mv-h">House Crest has moved</h1>' +
     '<p class="mv-lead">Your app now lives at <b>housecrest.app</b>. You, your settings and anything not sent yet come with you.</p>' +
-    mvSteps(ios ? ['Tap <b>Move this phone</b>.', 'Safari opens. Tap Share ' + MV_SHARE + ', then <b>Add to Home Screen</b>.', 'Open House Crest from the new icon. Then delete this old one.']
+    mvSteps(ios ? ['Tap <b>Move this phone</b>. It also copies a link for your new icon.', 'Safari opens. Do the steps it shows to add House Crest to your Home Screen.', 'Open the new icon and tap <b>Paste the link</b>. Then delete this old one.']
       : ['Tap <b>' + (icon ? 'Move this phone' : 'Move to housecrest.app') + '</b>.', icon ? 'Add House Crest to your home screen from the browser.' : 'Bookmark housecrest.app, or add it to your home screen.', icon ? 'Open House Crest from the new icon. Then delete this old one.' : 'Delete your bookmark for the old address.']) +
-    '<a class="mv-go" id="mv-go" aria-disabled="true" href="#">Getting ready\u2026</a><p class="mv-note" id="mv-msg" role="status"></p>' +
+    '<a class="mv-go" id="mv-go" aria-disabled="true" href="#">Getting ready\u2026</a>' +
+    (ios || icon ? '<button type="button" class="mv-cp" id="mv-cp" aria-disabled="true">Copy link for the new icon</button>' : '') +
+    '<p class="mv-note" id="mv-msg" role="status"></p>' +
     '<button type="button" class="mv-lnk" id="mv-not">Not now</button><p class="mv-note">Not now opens the app here as usual. This screen comes back next time.</p>';
   document.body.appendChild(d);
   $('mv-not').addEventListener('click', function () { MV.skip = true; mvClose(); });
@@ -18646,12 +18693,15 @@ function mvShow(force) {
     var a = $('mv-go');
     if (a.getAttribute('aria-disabled') === 'true') { ev.preventDefault(); return; }
     if (a.getAttribute('data-retry')) { ev.preventDefault(); mvReady(force); return; }
-    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(MV.link).catch(function () { }); } catch (e) { }   // the new icon's Finish moving can paste it
-    $('mv-msg').textContent = icon ? 'Finish in Safari, then open the new icon.' : '';
+    if (ios || icon) mvCopy(MV.icon, 'Copied a link for your new icon. Finish in Safari, then open the new icon and tap Paste the link.');   // never the link Safari uses
+  });
+  if ($('mv-cp')) $('mv-cp').addEventListener('click', function () {
+    if ($('mv-cp').getAttribute('aria-disabled') === 'true') return;
+    mvCopy(MV.icon, 'Copied. Open the new icon and tap Paste the link.');
   });
   mvReady(force);
 }
-function mvReady(force) {   // sends the outbox, then gets a code and arms the button; a fresh code every 8 minutes while the screen is up
+function mvReady(force) {   // sends the outbox, then gets the codes and arms the buttons; fresh ones after 25 minutes while the screen is up
   var a = $('mv-go'), msg = $('mv-msg'); if (!a) return;
   a.setAttribute('aria-disabled', 'true'); a.removeAttribute('data-retry'); a.textContent = 'Getting ready\u2026'; msg.textContent = ''; msg.className = 'mv-note';
   mvFlush().then(function (sent) {
@@ -18660,11 +18710,11 @@ function mvReady(force) {   // sends the outbox, then gets a code and arms the b
   }).then(function (r) {
     if (!$('mv-go')) return;
     if (!r.ok) { a.setAttribute('aria-disabled', 'false'); a.setAttribute('data-retry', '1'); a.textContent = 'Try again'; msg.textContent = r.msg; msg.className = 'mv-note mv-err'; return; }
-    MV.link = r.link; MV.at = Date.now();
-    a.href = r.link; a.setAttribute('aria-disabled', 'false');
+    MV.link = r.link; MV.icon = r.icon; MV.at = Date.now();
+    a.href = r.link; a.setAttribute('aria-disabled', 'false'); if ($('mv-cp')) $('mv-cp').setAttribute('aria-disabled', 'false');
     if (isStandalone()) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); }   // an icon hands the link to Safari; a browser tab just goes
     a.textContent = isStandalone() || mvIOS() ? 'Move this phone' : 'Move to housecrest.app';
-    clearTimeout(MV.t); MV.t = setTimeout(function () { if ($('mvd')) mvReady(force); }, 8 * 60000);
+    clearTimeout(MV.t); MV.t = setTimeout(function () { if ($('mvd')) mvReady(force); }, MV_RENEW);
   });
 }
 // the new address, in Safari on an iPhone, just after joining here (by a move code or a QR): put House Crest on the Home Screen
@@ -18675,7 +18725,7 @@ function mvStep() {
   mvCss();
   var d = document.createElement('div'); d.id = 'mvd'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'mv-h');
   d.innerHTML = mvCrest() + '<h1 id="mv-h">One last step</h1><p class="mv-lead">Put House Crest on your Home Screen from here.</p>' +
-    mvSteps(['Tap <b>Add to Home Screen</b> below.', 'Then tap Share ' + MV_SHARE + ' at the bottom of Safari, scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>.', 'Open House Crest from the new icon. It opens signed in as you.']) +
+    mvSteps(['Tap <b>Copy link for the new icon</b> below.', 'Tap Share ' + MV_SHARE + ' at the bottom of Safari, scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>.', 'Open the new icon and tap <b>Paste the link</b>.']) +
     '<button type="button" class="mv-go" id="mv-go" aria-disabled="true">Getting ready\u2026</button><p class="mv-note" id="mv-msg" role="status"></p>' +
     '<button type="button" class="mv-lnk" id="mv-not">Use it in Safari instead</button><p class="mv-note">Don\u2019t see Add to Home Screen? Tap the compass first to open this page in Safari.</p>';
   document.body.appendChild(d);
@@ -18684,8 +18734,7 @@ function mvStep() {
   $('mv-go').addEventListener('click', function () {
     if ($('mv-go').getAttribute('aria-disabled') === 'true') return;
     if ($('mv-go').getAttribute('data-retry')) { mvStepCode(); return; }
-    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(MV.link).catch(function () { }); } catch (e) { }
-    $('mv-msg').textContent = 'Now tap Share at the bottom of Safari, then Add to Home Screen.';
+    mvCopy(MV.icon, 'Copied. Now tap Share at the bottom of Safari, then Add to Home Screen.');
   });
   mvStepCode();
 }
@@ -18694,14 +18743,14 @@ function mvStepCode() {
   mvCode().then(function (r) {
     if (!$('mv-go')) return;
     if (!r.ok) { a.setAttribute('aria-disabled', 'false'); a.setAttribute('data-retry', '1'); a.textContent = 'Try again'; $('mv-msg').textContent = r.msg; return; }
-    MV.link = r.link; MV.at = Date.now(); a.removeAttribute('data-retry');
-    try { history.replaceState(null, '', location.pathname + location.search + r.link.slice(r.link.indexOf('#'))); } catch (e) { }
-    a.setAttribute('aria-disabled', 'false'); a.textContent = 'Add to Home Screen';
-    clearTimeout(MV.t); MV.t = setTimeout(function () { if ($('mvd')) mvStepCode(); }, 8 * 60000);
+    MV.link = r.link; MV.icon = r.icon; MV.at = Date.now(); a.removeAttribute('data-retry');
+    try { history.replaceState(null, '', location.pathname + location.search + r.link.slice(r.link.indexOf('#'))); } catch (e) { }   // if the phone keeps the address, the icon uses this one; the copied link is a second code
+    a.setAttribute('aria-disabled', 'false'); a.textContent = 'Copy link for the new icon';
+    clearTimeout(MV.t); MV.t = setTimeout(function () { if ($('mvd')) mvStepCode(); }, MV_RENEW);
   });
 }
 document.addEventListener('visibilitychange', function () {   // back from a while away: the code in hand may have run out
-  if (document.hidden || !$('mvd') || Date.now() - MV.at < 8 * 60000) return;
+  if (document.hidden || !$('mvd') || Date.now() - MV.at < MV_RENEW) return;
   if ($('mv-h') && /last step/.test($('mv-h').textContent)) mvStepCode(); else mvReady(true);
 });
 function mvStamps(res) {   // each getStamps answer: whether this backend's phones now live somewhere else

@@ -72,6 +72,8 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
 #fm .sm{font-size:14px;color:var(--muted);margin-top:14px}
 #fm a{color:var(--text)}
 #fmx{margin-top:12px}
+#fm ol{margin:0 0 4px;padding:0 0 0 22px;text-align:left;font-size:16px;line-height:1.45}
+#fm li{margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -81,7 +83,7 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
 <div id="j" role="alert"><p id="jt"></p><button type="button" id="jy">OK</button><button type="button" id="jn" class="alt">Not now</button></div>
 <form id="f"><input id="p" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><button type="submit">Unlock</button><div id="e"></div></form>
 <div id="nh"><p>Open House Crest from the link or the QR code your family gave you.</p><p><a href="start/">What is House Crest?</a></p></div>
-<div id="fm"><p>Tap the button. If your phone asks, tap <b>Paste</b>.</p><button type="button" id="fmb">Finish moving</button><input id="fmx" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Or paste the link here" aria-label="The link from your old icon"><div id="fme" role="status" class="sm"></div><p class="sm">No link? Open your old House Crest icon and tap Move this phone again, or scan your family&#8217;s QR code.</p><p class="sm"><a href="start/">New to House Crest? See what it is</a></p></div>
+<div id="fm"><p>This icon needs the link for your new icon.</p><ol><li>Open your old House Crest icon. On <b>House Crest has moved</b>, tap <b>Copy link for the new icon</b>.</li><li>Come back to this icon and tap <b>Paste the link</b>. If your phone asks, tap <b>Paste</b>.</li></ol><button type="button" id="fmb">Paste the link</button><input id="fmx" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Or paste the link here" aria-label="The link from your old icon"><div id="fme" role="status" class="sm"></div><p class="sm">Added this icon from Safari? Go back to Safari, tap <b>Copy link for the new icon</b> there, then come back here.</p><p class="sm">Old icon gone? Ask a grown-up in your family to open Admin, tap Invite a phone, and scan the code it shows.</p><p class="sm"><a href="start/">New to House Crest? See what it is</a></p></div>
 <div class="sweep" role="status"><span class="sr-only">Opening…</span></div>
 <div id="s"></div>
 <script>
@@ -104,9 +106,10 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
   (function () {
     var h = String(location.hash || '');
     if (!/(^#|&)(api|inv|mv)=/.test(h)) return;
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { try { location.hash = ''; } catch (e2) { } }
+    clearHash();
     JOIN = parseJoin(h) || { bad: true };
   })();
+  function clearHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { try { location.hash = ''; } catch (e2) { } } }
   function standalone() { try { return navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches); } catch (e) { return false; } }
   var API = '', PFX = '';
   function crestName() { $('h').textContent = 'House Crest'; document.title = 'House Crest'; $('mk').style.display = 'none'; }   // another house: the plain name, not the first house's mark
@@ -289,8 +292,8 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
   }
   function finishWith(text) {
     var j = parseJoin(text);
-    if (!j) { $('fme').textContent = 'That is not a House Crest link. Open your old icon and tap Move this phone again.'; return; }
-    if (j.bad) { $('fme').textContent = 'That link is not complete. Open your old icon and tap Move this phone again.'; return; }
+    if (!j) { $('fme').textContent = 'That is not a House Crest link. Do the two steps above.'; return; }
+    if (j.bad) { $('fme').textContent = 'That link is not complete. Do the two steps above.'; return; }
     $('fm').style.display = 'none'; $('h').textContent = 'House Crest'; document.querySelector('.sweep').style.display = '';
     join(j);
   }
@@ -308,7 +311,11 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
   function go() { if (!API) { if (standalone()) finish(); else noHouse(); return; } var pw = kget('tylerPw'); if (pw) launch(pw); else show(); }
   function joinFailed(j, msg) {
     if (API && isTok(kget('tylerPw'))) { ask(msg, 'OK', '', go); return; }   // this phone already opens a house: back to it
-    if (j.move) { if (standalone()) { finish(); $('fme').textContent = msg; } else ask(msg, 'OK', '', go); return; }   // release 5: a move code is never a password question
+    if (j.move) {   // release 5: a move code is never a password question
+      var used = /^That link/.test(msg);
+      if (standalone()) { finish(); $('fme').textContent = msg + (used ? ' Copy a fresh one: do the two steps above.' : ''); } else ask(msg + (used ? ' Open your old icon and tap Move this phone again.' : ''), 'OK', '', go);
+      return;
+    }
     useApi(j.api); show(msg + ' Or type the family password.');   // a new phone: the password for the house it was invited to
   }
   function redeem(j) {
@@ -328,12 +335,16 @@ button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;ba
           if (!standalone()) kput('hcIconStep', String(Date.now()));   // joined in a browser: on an iPhone the screen then helps put it on the Home Screen
           start(r.token); return;
         }
-        joinFailed(j, r && /Too many/.test(String(r.msg || '')) ? 'Too many tries. Wait 10 minutes, then ask for a new code.' : j.move ? 'That link has been used or has run out. Open your old icon and tap Move this phone again.' : 'That code has been used or has run out. Ask for a new one.');
-      }).catch(function () { joinFailed(j, 'No connection. Scan the code again when you are online.'); });
+        joinFailed(j, r && /Too many/.test(String(r.msg || '')) ? 'Too many tries. Wait 10 minutes, then ask for a new code.' : j.move ? 'That link has been used or has run out.' : 'That code has been used or has run out. Ask for a new one.');
+      }).catch(function () { joinFailed(j, j.move ? (standalone() ? 'No connection. Connect to the internet, then close this icon and open it again.' : 'No connection. Try again when you are online.') : 'No connection. Scan the code again when you are online.'); });
   }
   function join(j) {
     var had = get(L.pfx(j.api) + 'tylerPw');
-    if (isTok(had)) { useApi(j.api); remember(); launch(had); return; }   // this phone already opens that house
+    if (isTok(had)) {   // this phone already opens that house
+      useApi(j.api); remember();
+      if (j.move && !standalone()) kput('hcIconStep', String(Date.now()));   // v27.27: a move link in a browser that is already signed in still gets One last step
+      launch(had); return;
+    }
     if (API && isTok(kget('tylerPw')) && j.api !== API) {   // a phone that opens another house: only with a yes (a link can be sent by anyone)
       crestName();
       ask('This phone already opens House Crest for another house. Join this one too? Only join if you know who gave you the code.', 'Join', 'Not now', function (yes) { if (yes) redeem(j); else go(); });
